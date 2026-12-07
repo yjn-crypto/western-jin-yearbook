@@ -99,7 +99,8 @@
   function setReaderLayout(layout) {
     if(layout==='split'&&readerLayout!=='split') {
       textMapLinkToggle.checked=true;
-      results.classList.toggle('text-map-link-enabled',!yearMapPanel.hidden&&!textMapLinkControl.hidden);
+      for(const name of results.querySelectorAll('[data-chen-map-name]:disabled'))name.disabled=false;
+      results.classList.toggle('text-map-link-enabled',!textMapLinkControl.hidden);
     }
     readerLayout=layout;
     document.body.dataset.layout=layout;
@@ -1329,7 +1330,9 @@
   function makeNameSpan(item,className='',info=null) {
     const wrap=document.createElement('span'); wrap.className='name-with-citation';
     if (item.id) wrap.dataset.entityId=item.id;
-    const name=document.createElement(info?'button':'span');
+    const chenMapName=currentDynasty.key==='chen' && item.id && !info;
+    const name=document.createElement(info||chenMapName?'button':'span');
+    if(chenMapName){name.type='button';name.dataset.chenMapName=itemDisplayName(item);name.disabled=!textMapLinkToggle.checked;}
     if (info) { name.type='button'; name.dataset.info=registerAuxInfo(info); name.title='查看本州都督/刺史與方鎮考證'; }
     name.textContent=itemDisplayName(item); name.className=[className,info?'state-governor-name':'',itemDisplaysAsKingdom(item)?'kingdom':'',item.change?'changed':'',item.uncertain?'uncertain':'',item.qiao===true?'qiao':'',item.timeless&&!item.qiao?'no-date':''].filter(Boolean).join(' '); wrap.appendChild(name);
     if(['liu-song','southern-qi'].includes(currentDynasty.key)&&item.qiao===null){const badge=document.createElement('small');badge.className=`${currentDynasty.key}-status-badge`;badge.textContent='僑性未定';wrap.appendChild(badge);}
@@ -1386,7 +1389,7 @@
     const article=document.createElement('article'); article.className='state-card';
     article.dataset.entityId=state.id;
     const heading=document.createElement('header'); heading.className='state-heading';
-    const h2=document.createElement('h2'),stateName=makeNameSpan(state,'',state.governor?governorInfo(state.governor,year):null);
+    const h2=document.createElement('h2'),stateName=makeNameSpan(state,'',state.governor&&currentDynasty.key!=='chen'?governorInfo(state.governor,year):null);
     const governorIndex=createGovernorIndexButton(state.governor,year,state.governorIndex);
     if(governorIndex)stateName.insertBefore(governorIndex,stateName.children[1]||null);
     h2.appendChild(stateName);
@@ -1868,7 +1871,14 @@
     return currentMapFeatures.find((feature)=>feature.entity_id===entityId) || null;
   }
 
-  function highlightMapEntity(entityId,{scrollToMap=false}={}) {
+  function highlightMapEntity(entityId,{scrollToMap=false,name=''}={}) {
+    if(currentDynasty.key==='chen') {
+      if(readerLayout==='text')setReaderLayout('split');
+      selectMapKey('entity:'+entityId);
+      window.ResearchMaps.focusChenEntity(entityId,name);
+      if(scrollToMap) $('researchMapPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
     if (yearMapPanel.hidden) return;
     const feature=mapFeatureById(entityId);
     if (!feature) return;
@@ -1892,7 +1902,7 @@
     if (!target && (stateSelect.value || searchInput.value || changedOnly.checked)) {
       const previousZoom=mapZoom;
       stateSelect.value='';searchInput.value='';changedOnly.checked=false;render();
-      applyMapZoom(previousZoom);
+      if(currentMap)applyMapZoom(previousZoom);
       target=results.querySelector(`.name-with-citation[data-entity-id="${entityId}"]`);
     }
     selectMapKey(`entity:${entityId}`);
@@ -1965,144 +1975,6 @@
     for(const [key,value] of Object.entries(attributes)) if(value!=null) node.setAttribute(key,String(value));
     if(text) node.textContent=text;
     return node;
-  }
-
-  function activeMapRecords(records,year,spatialStep=120) {
-    const priority={'CHGIS V6':0,'western-jin-yearbook＋CHGIS V6':0,'CHGIS V4':1,'CHGIS V5':2};
-    const active=(records||[]).filter((item)=>Number(item.b)<=year&&year<=Number(item.e));
-    active.sort((a,b)=>(priority[a.s]??5)-(priority[b.s]??5));
-    const seen=new Set(),sourceIds=new Set(),out=[];
-    for(const item of active) {
-      // V5 and V6 retain the same CHGIS entity ID even when geometry centroids move.
-      const sourceId=/^CHGIS V[56]$/.test(item.s)&&item.i?`${item.l}|${item.i}|${item.k}`:null;
-      if(sourceId&&sourceIds.has(sourceId))continue;
-      const key=`${item.k}|${Math.round(Number(item.x||0)/spatialStep)}|${Math.round(Number(item.y||0)/spatialStep)}`;
-      if(seen.has(key)) continue;
-      seen.add(key);if(sourceId)sourceIds.add(sourceId);out.push(item);
-    }
-    return out;
-  }
-
-  function chenTerritoryFeature(year,kind='territory') {
-    return (window.CHEN_TERRITORIES?.features||[]).find((item)=>
-      Number(item?.properties?.year)===Number(year) && item?.properties?.kind===kind
-    ) || null;
-  }
-
-  function chenTerritorySource(year) {
-    const feature=chenTerritoryFeature(year);
-    if(!feature)return 'ChinaXMap 572年斷面近似';
-    const relation=feature.properties.year_relation==='exact'?'本年圖':`近年${feature.properties.source_year}年圖`;
-    return `史圖館${relation}矢量化（六點配準＋海岸校準）`;
-  }
-
-  function drawRegimes(year,root,map) {
-    const paths=map.regimes||{};
-    const add=(key,fill,stroke,label,x,y,pathOverride='',extraClass='')=>{
-      const path=pathOverride||paths[key];
-      if(!path)return;
-      root.appendChild(svgNode('path',{d:path,class:`dynamic-regime ${extraClass}`.trim(),fill,stroke,'fill-rule':'evenodd'}));
-      root.appendChild(svgNode('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',class:'dynamic-regime-label'},label));
-    };
-    const territory=chenTerritoryFeature(year);
-    const rebellion=chenTerritoryFeature(year,'rebellion');
-    const chenPath=territory?.properties?.svgPath||paths.chen;
-    if(year<=576) {
-      add('northZhou','#d8b05b','#6d5a2b','北周',2050,1310);
-      add('northQi','#82a8a2','#3d625f','北齊',3350,1410);
-      add('chen','#c98075','#6c3733','陳',2767,2907,chenPath);
-      add('laterLiang','#9a83aa','#57436c','後梁',2820,2050);
-    } else {
-      add('sui','#d8b05b','#6d5a2b',year>=581?'隋':'北周',2425,1435);
-      add('chen','#c98075','#6c3733','陳',2767,2907,chenPath);
-      if(year<=587)add('laterLiang','#9a83aa','#57436c','後梁',2820,2050);
-    }
-    if(rebellion?.properties?.svgPath) {
-      add('rebellion','#398b51','#1f6034','廣州叛亂',2775,3035,rebellion.properties.svgPath,'dynamic-rebellion');
-      root.lastElementChild?.classList.add('dynamic-rebellion-label');
-    }
-  }
-
-  function mapDistance(a,b) { return Math.hypot(Number(a.x)-Number(b.x),Number(a.y)-Number(b.y)); }
-
-  function chooseEntitySeat(name,level,seats,parent,group) {
-    const key=normalizeName(name);
-    let candidates=seats.filter((item)=>item.k===key);
-    if(group==='chen') {
-      const southern=candidates.filter((item)=>Number(item.x)>=2250&&Number(item.y)>=1620);
-      if(southern.length)candidates=southern;
-    }
-    if(candidates.length>1&&!parent)return null;
-    if(parent&&candidates.length>1){
-      candidates.sort((a,b)=>mapDistance(a,parent)-mapDistance(b,parent));
-      if(Math.abs(mapDistance(candidates[0],parent)-mapDistance(candidates[1],parent))<1)return null;
-    }
-    return candidates[0]||null;
-  }
-
-  function resolveSnapshotFeatures(snapshot,seatsByLevel,year) {
-    const features=[],byId=new Map(),supplementalSeats=[];
-    const correctedSeat=(entity,level,parentId)=>{
-      const links=(window.CHEN_MAP_CORRECTIONS?.seat_links||[]).filter(link=>link.entity_id===entity.id&&link.level===level&&link.start<=year&&year<=link.end&&(!link.parent_id||link.parent_id===parentId));
-      if(links.length!==1)return null;
-      const link=links[0],sources=seatsByLevel[link.source_level]||[];
-      const source=sources.find(seat=>seat.i===link.source_id&&seat.s===link.source);
-      if(!source)return null;
-      if(link.source_level!==level){
-        const proxy={...source,i:`documented:${entity.id}`,n:entity.name,k:normalizeName(entity.name),l:level,correction:link};
-        supplementalSeats.push(proxy);return proxy;
-      }
-      return {...source,correction:link};
-    };
-    for(const state of snapshot.states) {
-      const stateSeat=correctedSeat(state,'state')||chooseEntitySeat(state.name,'state',seatsByLevel.state,null,state.group);
-      if(stateSeat) {
-        const feature={entity_id:state.id,level:'state',label:state.name,x:stateSeat.x,y:stateSeat.y,entity:state,coordinateSource:stateSeat.correction};
-        features.push(feature);byId.set(state.id,feature);
-      }
-      for(const row of state.rows) {
-        const prefSeat=correctedSeat(row,'prefecture',state.id)||chooseEntitySeat(row.name,'prefecture',seatsByLevel.prefecture,stateSeat,state.group);
-        if(prefSeat) {
-          const feature={entity_id:row.id,level:'prefecture',label:itemDisplayName(row),x:prefSeat.x,y:prefSeat.y,entity:row,state,coordinateSource:prefSeat.correction};
-          features.push(feature);byId.set(row.id,feature);
-        }
-        for(const county of row.counties) {
-          const countySeat=correctedSeat(county,'county',row.id)||chooseEntitySeat(county.name,'county',seatsByLevel.county,prefSeat||stateSeat,state.group);
-          if(!countySeat)continue;
-          const feature={entity_id:county.id,level:'county',label:county.name,x:countySeat.x,y:countySeat.y,entity:county,state,row,coordinateSource:countySeat.correction};
-          features.push(feature);byId.set(county.id,feature);
-        }
-      }
-    }
-    return {features,byId,supplementalSeats};
-  }
-
-  function dynamicFiefLabels(snapshot,resolved,seatsByLevel,year) {
-    const labels=[];
-    const append=(feature,matches)=>{
-      if(!feature||!matches?.length)return;
-      const names=[],ids=[],uncertain=[],colors=[],colorSources=[];
-      for(const match of matches) {
-        const record=match.record,phase=match.phase;
-        const administrativeName=feature.level==='prefecture'&&feature.entity?.displayName!==feature.entity?.name
-          ? feature.entity.displayName
-          : '';
-        const label=administrativeName||(record.kind==='prince'?`${phase.fief}國`:`${phase.fief}${record.rank}國`);
-        if(!names.includes(label))names.push(label);
-        ids.push(record.id);uncertain.push(Boolean(phase.uncertain||match.display?.uncertain));
-        colors.push(chenFiefPersonColor(match,year));
-        const style=window.CHEN_PERSON_FORMATS?.fiefRecordStyle(match,year);
-        if(style?.source)colorSources.push(style.source);
-      }
-      labels.push({text:names.join('／'),sourceName:feature.entity?.name||matches[0].phase.fief,x:feature.x,y:feature.y,level:feature.level,entityId:feature.entity_id,fiefIds:ids,uncertain:uncertain.some(Boolean),color:colors.length&&colors.every(c=>c&&c===colors[0])?colors[0]:'#000000',colorSource:[...new Set(colorSources)].join('；')||'封君顏色未能唯一判定，保留黑色'});
-    };
-    for(const feature of resolved.features)append(feature,feature.entity?.chenFiefs||[]);
-    for(const match of snapshot.virtualFiefs||[]) {
-      const level=match.record.level;
-      const candidates=seatsByLevel[level].filter((item)=>item.k===normalizeName(match.phase.fief)&&Number(item.x)>=2250&&Number(item.y)>=1620);
-      if(candidates.length===1)append({x:candidates[0].x,y:candidates[0].y,level,entity_id:''},[match]);
-    }
-    return labels;
   }
 
   function mapFeaturesWithSnapshotNames(features,snapshot) {
@@ -2385,113 +2257,6 @@
       else circle.dataset.mapReference=feature.label;
       circle.appendChild(svgNode('title',{},feature.coordinateSource?`${feature.label}：${feature.coordinateSource.reason}《通史》書內第${feature.coordinateSource.evidence.book_page}頁；${feature.coordinateSource.source} ${feature.coordinateSource.source_id}`:feature.label));root.appendChild(circle);
     }
-  }
-
-  function snapshotFeatureForMapArea(area,level,features) {
-    const candidates=features.filter((feature)=>feature.level===level&&normalizeName(feature.entity.name)===area.k);
-    const rings=(area.d.match(/M[^M]+/g)||[]).map((ring)=>{
-      const values=ring.match(/-?\d+(?:\.\d+)?/g)||[],points=[];
-      for(let index=0;index+1<values.length;index+=2)points.push([Number(values[index]),Number(values[index+1])]);
-      return points;
-    });
-    const inside=candidates.filter((feature)=>{
-      let contained=false;
-      for(const points of rings)for(let i=0,j=points.length-1;i<points.length;j=i++) {
-        const [x,y]=points[i],[px,py]=points[j];
-        if((y>feature.y)!==(py>feature.y)&&feature.x<(px-x)*(feature.y-y)/(py-y)+x)contained=!contained;
-      }
-      return contained;
-    });
-    return inside.length===1?inside[0]:null;
-  }
-
-  function renderDynamicMap(year,snapshot,map) {
-    const territoryGuard=mapTerritoryLabelGuard(chenTerritoryFeature(year)?.properties?.svgPath||map.regimes?.chen);
-    const heldBoundaries=(window.CHEN_MAP_CORRECTIONS?.boundary_rules||[]).filter(rule=>rule.action==='hold'&&rule.start<=year&&year<=rule.end);
-    const stateAreas=activeMapRecords(map.stateAreas,year,190).filter(area=>{
-      if(heldBoundaries.some(rule=>rule.source===area.s&&rule.source_id===area.i))return false;
-      if(area.i==='ch_s0002-area'&&!snapshot.states.some(state=>state.id==='ch_s0002'))return false;
-      return true;
-    });
-    const boundaryNote=$('mapBoundaryResearch');boundaryNote.replaceChildren();boundaryNote.hidden=!heldBoundaries.length;
-    for(const rule of heldBoundaries){const line=document.createElement('p');line.textContent=`參考州界待核：${rule.reason}（${rule.source}，ID ${rule.source_id}；《通史》書內第${rule.evidence.book_page}頁）。`;boundaryNote.appendChild(line);}
-    const prefAreas=activeMapRecords(map.prefAreas,year,120);
-    const seatsByLevel={
-      state:activeMapRecords(map.stateSeats,year,75),
-      prefecture:activeMapRecords(map.prefSeats,year,55),
-      county:activeMapRecords(map.countySeats,year,34),
-    };
-    const resolved=resolveSnapshotFeatures(snapshot,seatsByLevel,year);
-    for(const seat of resolved.supplementalSeats)seatsByLevel[seat.l].push(seat);
-    const featuresAtSeat=(seat,level)=>resolved.features.filter((feature)=>feature.level===level&&feature.x===seat.x&&feature.y===seat.y&&normalizeName(feature.entity.name)===seat.k);
-    const fiefs=dynamicFiefLabels(snapshot,resolved,seatsByLevel,year);
-    const seatKey=(level,x,y,name)=>`${level}|${Math.round(x)}|${Math.round(y)}|${normalizeName(name)}`;
-    const suppressed=new Set(fiefs.map((item)=>seatKey(item.level,item.x,item.y,item.sourceName)));
-    const labels={state:[],prefecture:[],county:[]};
-    const areaGroups=new Map();
-    const root=yearMapOverlay;
-    root.replaceChildren();
-    root.appendChild(svgNode('text',{x:650,y:92,class:'dynamic-map-title'},`公元${year}年　南陳與同時期政權州郡縣封國`));
-    root.appendChild(svgNode('text',{x:650,y:145,class:'dynamic-map-subtitle'},`行政點面：CHGIS V6＋V4／V5補充　｜　政權疆域：${chenTerritorySource(year)}`));
-    appendMapSymbolLegend(root);
-    drawRegimes(year,root,map);
-    for(const area of stateAreas) {
-      const boundary=svgNode('path',{d:area.d,class:`dynamic-state-boundary${area.s!=='CHGIS V6'?' dynamic-supplement-boundary':''}`,'data-area-id':area.i,'data-area-source':area.s});
-      boundary.appendChild(svgNode('title',{},`${area.n}：${area.s} ${area.i}，${area.b}—${area.e}；參考州界`));root.appendChild(boundary);
-      const feature=snapshotFeatureForMapArea(area,'state',resolved.features);
-      const mapGroup=feature?`entity:${feature.entity_id}`:`reference:state-area:${area.i}`;
-      areaGroups.set(area,mapGroup);
-      labels.state.push({text:feature?.label||area.n,x:area.x,y:area.y,fontSize:24.5,kind:'state-area',priority:1000,entityId:feature?.entity_id,mapGroup,areaGuard:mapTerritoryLabelGuard(area.d),areaId:area.i});
-    }
-    for(const area of prefAreas) {
-      const boundary=svgNode('path',{d:area.d,class:`dynamic-pref-boundary${area.s!=='CHGIS V6'?' dynamic-supplement-boundary':''}`,'data-area-id':area.i,'data-area-source':area.s});
-      boundary.appendChild(svgNode('title',{},`${area.n}：${area.s} ${area.i}，${area.b}—${area.e}；參考郡界`));root.appendChild(boundary);
-      const feature=snapshotFeatureForMapArea(area,'prefecture',resolved.features);
-      const fief=feature&&fiefs.find((label)=>label.entityId===feature.entity_id);
-      const mapGroup=feature?`entity:${feature.entity_id}`:`reference:prefecture-area:${area.i}`;
-      areaGroups.set(area,mapGroup);
-      labels.prefecture.push({text:fief?.text||feature?.label||area.n,x:area.x,y:area.y,fontSize:16.5,kind:'prefecture-area',priority:900,entityId:feature?.entity_id,mapGroup,fief:Boolean(fief),fiefIds:fief?.fiefIds,uncertain:fief?.uncertain,color:fief?.color,colorSource:fief?.colorSource,areaGuard:mapTerritoryLabelGuard(area.d),areaId:area.i});
-    }
-    const specs=[['state','state-seat',22.5,560,4.1],['prefecture','prefecture-seat',10.8,500,2.9],['county','county-seat',8.6,400,2]];
-    for(const [level,kind,fontSize,priority,radius] of [...specs].reverse())for(const seat of seatsByLevel[level]) {
-      const linkedFief=fiefs.filter(f=>f.level===level&&f.x===seat.x&&f.y===seat.y);
-      const dotColor=linkedFief.length&&linkedFief.every(f=>f.color===linkedFief[0].color)?linkedFief[0].color:null;
-      root.appendChild(mapSeatSymbol(seat.x,seat.y,level,dotColor));
-      if(!suppressed.has(seatKey(level,seat.x,seat.y,seat.n))) {
-        const linked=featuresAtSeat(seat,level);
-        if(linked.length)for(const feature of linked)labels[level].push({text:feature.label,x:seat.x,y:seat.y,fontSize,kind,priority,entityId:feature.entity_id});
-        else {
-          const areas=level==='state'?stateAreas:level==='prefecture'?prefAreas:[];
-          const area=areas.find((item)=>item.k===seat.k&&snapshotFeatureForMapArea(item,level,[{level,x:seat.x,y:seat.y,entity:{name:seat.n}}]));
-          labels[level].push({text:seat.n,x:seat.x,y:seat.y,fontSize,kind,priority,mapGroup:area&&areaGroups.get(area)});
-        }
-      }
-    }
-    for(const fief of fiefs)labels[fief.level].push({...fief,fontSize:fief.level==='prefecture'?12.5:10.2,kind:`${fief.level}-seat`,priority:fief.level==='prefecture'?520:420,fief:true});
-    const allLabels=[];
-    for(const level of ['state','prefecture','county'])for(const label of labels[level]) {
-      label.level=level;
-      label.mapKey=label.entityId?`entity:${label.entityId}`:`reference:${level}|${label.x}|${label.y}|${normalizeName(label.sourceName||label.text)}`;
-      const feature=label.entityId&&resolved.byId.get(label.entityId);
-      if(feature){label.anchorX=feature.x;label.anchorY=feature.y;}
-      label.outsideChen=Boolean(!label.entityId&&!label.fief&&territoryGuard&&!territoryGuard.contains(label.x,label.y));
-      // Keep both geometries available; the zoom level selects one or both
-      // label types without changing the annual entity or the original seat.
-      allLabels.push(label);
-    }
-    const referencePoints=new Map();
-    for(const label of allLabels)if(!label.entityId&&!referencePoints.has(label.mapKey)) {
-      referencePoints.set(label.mapKey,{mapKey:label.mapKey,label:label.text,x:label.x,y:label.y,level:label.level});
-    }
-    // Higher levels remain clickable at co-located seats; lower levels can also
-    // be selected through their separate labels at the appropriate zoom.
-    appendHotspots(root,[...resolved.features,...referencePoints.values()].sort((a,b)=>({county:0,prefecture:1,state:2}[a.level])-({county:0,prefecture:1,state:2}[b.level])));
-    const seatCounts=new Map();
-    for(const label of allLabels){const key=`${label.x}|${label.y}`;seatCounts.set(key,(seatCounts.get(key)||0)+1);}
-    for(const label of allLabels)label.coLocated=seatCounts.get(`${label.x}|${label.y}`)>1;
-    const layer=svgNode('g',{class:'dynamic-map-label-layer'});root.appendChild(layer);
-    mapLabelLayouts.set(root,{labels:allLabels,plot:map.plot,layer,year,territoryGuard});
-    return resolved.features;
   }
 
   function renderLiangDynamicMap(year,snapshot,map) {
@@ -2794,6 +2559,20 @@
 
   function renderYearMap(year,snapshot) {
     const request=++jinMapRequest;
+    if(currentDynasty.key==='chen') {
+      if(mapReadingMode)setMapReadingMode(false);
+      currentMap=null;
+      currentMapFeatures=[];
+      yearMapPanel.hidden=true;
+      $('liangMapMissing').hidden=true;
+      yearMapImage.removeAttribute('src');
+      yearMapOverlay.replaceChildren();
+      mapLabelLayouts.delete(yearMapOverlay);
+      textMapLinkControl.hidden=false;
+      results.classList.toggle('text-map-link-enabled',textMapLinkToggle.checked);
+      restoreMapSelection();
+      return;
+    }
     jinMapMinimap.hidden=true;
     for(const id of ['jinBoundaryView','jinBoundaryNames','jinBoundaryDownload','jinBoundaryYearControl'])$(id).hidden=true;
     $('yearMapLegend').hidden=currentDynasty.key==='western-jin';
@@ -2874,68 +2653,44 @@
       });
       return;
     }
-    const liang=currentDynasty.key==='southern-liang';
+    const dynamic=window.LIANG_DYNAMIC_MAP;
     $('mapBoundaryResearch').hidden=true;
-    const dynamic=liang?window.LIANG_DYNAMIC_MAP:currentDynasty.key==='chen'?window.CHEN_DYNAMIC_MAP:null;
-    $('liangMapMissing').hidden=!liang||!dynamic;
-    $('liangMapReference555').hidden=!liang;
+    $('liangMapMissing').hidden=!dynamic;
+    $('liangMapReference555').hidden=false;
     if(currentMap?.year!==year)clearMapLinkHighlights();
-    if(!dynamic&&!liang&&mapReadingMode)setMapReadingMode(false);
-    yearMapPanel.hidden=!dynamic&&!liang;textMapLinkControl.hidden=!dynamic;
+    yearMapPanel.hidden=false;
+    textMapLinkControl.hidden=!dynamic;
     results.classList.toggle('text-map-link-enabled',Boolean(dynamic&&textMapLinkToggle.checked));
     yearMapStage.style.paddingBottom='0px';
-    if(!dynamic&&!liang){currentMap=null;currentMapFeatures=[];yearMapOverlay.replaceChildren();return;}
     yearMapImage.src='assets/maps/liang-chen-coast.svg';
-    if(liang) {
-      if(dynamic&&window.LIANG_MAP_MODEL){
-        currentMap={year,width:dynamic.width,height:dynamic.height,dynasty:'southern-liang'};
-        yearMapOverlay.setAttribute('viewBox',`0 0 ${dynamic.width} ${dynamic.height}`);
-        yearMapOverlay.setAttribute('aria-label',`${year}年蕭梁治所參考圖層`);
-        yearMapImage.alt=`${year}年蕭梁年度治所參考圖`;
-        $('yearMapTitle').textContent=`公元${year}年蕭梁州郡縣 · 年度地理參考`;
-        $('yearMapZoomHelp').textContent='100%–1200%；300%起顯示郡名，超過700%顯示縣名；名稱、治所與正文可聯動。';
-        yearMapNote.textContent='年度治所和參考郡界取自新提供的CHGIS V6，州治以V4地理坐標欄補充。名稱按年表所屬地域窗口與本年有效資料匹配；同名仍有多個候選者保留未定位。這些匹配供地理參考，不能代替行政沿革考證，郡界亦不等同梁朝疆域。各筆起止年、CHGIS判年規則、來源ID及匹配方法隨CSV／GeoJSON匯出；V4坐標未作測量級基準轉換。534／555年原圖另列，不外推為其他年份疆域。';
-        yearMapUhd.hidden=false;yearMapUhd.href='assets/maps/reference/liang-534-chgis.png';yearMapUhd.textContent='下載534年參考原圖';
-        yearMapUhd.setAttribute('download','');
-        yearMapCsv.hidden=false;yearMapCsv.textContent='下載本年已連接治所 CSV';
-        yearMapGeoJson.hidden=false;yearMapGeoJson.textContent='下載本年已連接治所 GeoJSON';
-        yearMapExport.hidden=false;
-        renderLiangDynamicMap(year,snapshot,dynamic);resetMapView();return;
-      }
-      $('yearMapZoomHelp').textContent='100%–1200%；此為原圖參考斷面，原圖內文字隨圖顯示。滾輪縮放，拖曳或聚焦地圖後用方向鍵平移。';
-      const early=year<=544;
-      const src=early?'assets/maps/reference/liang-534-chgis.png':'assets/maps/reference/liang-555-max-chgis.png';
-      const width=early?4800:3960,height=early?4128:4290,referenceYear=early?534:555;
-      currentMap={year,width,height,uhd:src,reference:true};currentMapFeatures=[];
-      yearMapOverlay.replaceChildren();yearMapOverlay.setAttribute('viewBox',`0 0 ${width} ${height}`);
-      yearMapOverlay.setAttribute('aria-label',`${referenceYear}年蕭梁CHGIS基準地圖`);
-      yearMapImage.src=src;yearMapImage.alt=`公元${referenceYear}年蕭梁CHGIS基準地圖`;
-      $('yearMapTitle').textContent=`公元${year}年蕭梁政區 · ${referenceYear}年CHGIS基準斷面`;
-      $('yearMapStatus').textContent=`所選${year}年顯示最接近的${referenceYear}年CHGIS基準地圖；地圖只作空間參考，不將該年邊界外推為逐年精確疆域。`;
-      yearMapNote.textContent='蕭梁州郡沿革按502—557年逐年重建；目前只有534年與555年兩個CHGIS基準斷面。地圖不承擔逐年邊界判定，表格資料仍以《中國行政區劃通史》沿革為準。';
-      yearMapUhd.hidden=true;yearMapCsv.hidden=true;yearMapGeoJson.hidden=true;yearMapExport.hidden=true;
-      resetMapView();return;
+    if(dynamic&&window.LIANG_MAP_MODEL){
+      currentMap={year,width:dynamic.width,height:dynamic.height,dynasty:'southern-liang'};
+      yearMapOverlay.setAttribute('viewBox',`0 0 ${dynamic.width} ${dynamic.height}`);
+      yearMapOverlay.setAttribute('aria-label',`${year}年蕭梁治所參考圖層`);
+      yearMapImage.alt=`${year}年蕭梁年度治所參考圖`;
+      $('yearMapTitle').textContent=`公元${year}年蕭梁州郡縣 · 年度地理參考`;
+      $('yearMapZoomHelp').textContent='100%–1200%；300%起顯示郡名，超過700%顯示縣名；名稱、治所與正文可聯動。';
+      yearMapNote.textContent='年度治所和參考郡界取自新提供的CHGIS V6，州治以V4地理坐標欄補充。名稱按年表所屬地域窗口與本年有效資料匹配；同名仍有多個候選者保留未定位。這些匹配供地理參考，不能代替行政沿革考證，郡界亦不等同梁朝疆域。各筆起止年、CHGIS判年規則、來源ID及匹配方法隨CSV／GeoJSON匯出；V4坐標未作測量級基準轉換。534／555年原圖另列，不外推為其他年份疆域。';
+      yearMapUhd.hidden=false;yearMapUhd.href='assets/maps/reference/liang-534-chgis.png';yearMapUhd.textContent='下載534年參考原圖';
+      yearMapUhd.setAttribute('download','');
+      yearMapCsv.hidden=false;yearMapCsv.textContent='下載本年已連接治所 CSV';
+      yearMapGeoJson.hidden=false;yearMapGeoJson.textContent='下載本年已連接治所 GeoJSON';
+      yearMapExport.hidden=false;
+      renderLiangDynamicMap(year,snapshot,dynamic);resetMapView();return;
     }
-    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');
-    yearMapCsv.hidden=false;yearMapGeoJson.hidden=false;yearMapExport.hidden=false;
-    yearMapCsv.textContent='下載588年 CSV';
-    yearMapGeoJson.textContent='下載史圖館分期疆域 GeoJSON';yearMapGeoJson.href='data/chen-territories.geojson';
-    for(const link of [yearMapCsv,yearMapGeoJson])link.setAttribute('download','');
-    $('yearMapZoomHelp').textContent='100%–1200%；低於300%只顯示州名，300%–700%顯示州郡名，超過700%顯示州郡縣名。滾輪縮放，拖曳或聚焦地圖後用方向鍵平移。';
-    const territory=chenTerritoryFeature(year);
-    const territoryNote=territory
-      ? `${year}年陳境採史圖館${territory.properties.source_year}年圖矢量化${territory.properties.year_relation==='exact'?'':'（最近可用年份）'}；以建康、江陵、武陵、廣州、交趾、海南六處分布式控制點配準CHGIS／經緯網，東南海岸另經海陸掩膜校準，海南與大陸之間保留瓊州海峽。${year===569?'廣州叛亂區先依海陸掩膜裁至陸地，仍計入陳境，另以綠色叛亂層疊加。':''}`
-      : '本年尚無史圖館分期矢量，政權疆域仍以ChinaXMap 572年斷面近似。';
-    yearMapNote.textContent=`${year===557?'557年不反向補造正文行政資料。':'州郡縣、封國及可用邊界按年繪製。'}${territoryNote} 州郡縣治所與邊界以CHGIS V6為主、V4／V5補足；缺坐標者不臆測。縮放範圍100%–1200%：低於300%只顯示州名；300%至700%（含兩端）顯示州與郡國名；超過700%顯示全部州、郡國、縣名，封國按所屬行政層級同步顯示。範圍名使用較大字，完整文字須在對應參考界內；界內無空位時暫隱，不移至界外。治所名使用接近縣名的小字，州治雙圈、郡治圈中點、縣治實心點；移位治所名用細線指回原位置，同治所分列。封國文字與治所沿用正文當年封君色，未能唯一判定者黑色。總覽過密時，剩餘治所名列於圖下並一併匯出。點擊名稱或治所會持續高亮對應文字、位置及引線；點選尚未顯示名稱的治所時自動放大至該層級。讀圖模式佔滿視窗並保留圖中位置，可按Esc退出或按「查看正文」定位年表。`;
-    currentMap={year,width:dynamic.width,height:dynamic.height};
-    yearMapOverlay.setAttribute('viewBox',`0 0 ${dynamic.width} ${dynamic.height}`);
-    yearMapOverlay.setAttribute('aria-label',`${year}年州郡縣治所可點擊定位圖層`);
-    $('yearMapTitle').textContent=`公元${year}年南陳與同時期政權州郡縣封國`;
-    yearMapCsv.href=dynamic.map588.csv;
-    currentMapFeatures=renderDynamicMap(year,snapshot,dynamic);
-    $('yearMapStatus').textContent=`${year}年政區與治所按年度向量資料繪製；${currentMapFeatures.length}個年表政區取得可用坐標。點擊名稱或治所符號可聯動高亮；300%開始顯示郡名，超過700%顯示縣名。`;
-    yearMapImage.alt=`公元${year}年南陳與同時期政權州郡縣封國圖`;
-    resetMapView();
+    $('yearMapZoomHelp').textContent='100%–1200%；此為原圖參考斷面，原圖內文字隨圖顯示。滾輪縮放，拖曳或聚焦地圖後用方向鍵平移。';
+    const early=year<=544;
+    const src=early?'assets/maps/reference/liang-534-chgis.png':'assets/maps/reference/liang-555-max-chgis.png';
+    const width=early?4800:3960,height=early?4128:4290,referenceYear=early?534:555;
+    currentMap={year,width,height,uhd:src,reference:true};currentMapFeatures=[];
+    yearMapOverlay.replaceChildren();yearMapOverlay.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    yearMapOverlay.setAttribute('aria-label',`${referenceYear}年蕭梁CHGIS基準地圖`);
+    yearMapImage.src=src;yearMapImage.alt=`公元${referenceYear}年蕭梁CHGIS基準地圖`;
+    $('yearMapTitle').textContent=`公元${year}年蕭梁政區 · ${referenceYear}年CHGIS基準斷面`;
+    $('yearMapStatus').textContent=`所選${year}年顯示最接近的${referenceYear}年CHGIS基準地圖；地圖只作空間參考，不將該年邊界外推為逐年精確疆域。`;
+    yearMapNote.textContent='蕭梁州郡沿革按502—557年逐年重建；目前只有534年與555年兩個CHGIS基準斷面。地圖不承擔逐年邊界判定，表格資料仍以《中國行政區劃通史》沿革為準。';
+    yearMapUhd.hidden=true;yearMapCsv.hidden=true;yearMapGeoJson.hidden=true;yearMapExport.hidden=true;
+    resetMapView();return;
   }
 
   async function exportCurrentYearMap() {
@@ -2968,7 +2723,7 @@
 
   function updateMethod() {
     const box=$('methodContent');box.replaceChildren();const paras=currentDynasty.key==='southern-qi'?window.SOUTHERN_QI_VIEW.method:currentDynasty.key==='liu-song'?window.LIU_SONG_VIEW.method:currentDynasty.key==='eastern-jin'?window.EASTERN_JIN_VIEW.method:currentDynasty.key==='chen' ? [
-      '頁面依據《中國行政區劃通史·三國兩晉南朝卷（下）》陳代實州郡縣沿革，按書中州、郡、縣原有次序重建公元558—588年各年年末狀態。永定元年（557）只新增史圖館疆域圖入口，行政區劃表仍明示原資料始於558年。原書明言陳代材料屬輯考、僅得其涯略，故疑字與年代不明者保留「※」。',
+      '頁面依據《中國行政區劃通史·三國兩晉南朝卷（下）》陳代實州郡縣沿革，按書中州、郡、縣原有次序重建公元558—588年各年年末狀態。永定元年（557）另列政權疆域；本表的州郡縣記錄主要始於558年。原書明言陳代材料屬輯考、僅得其涯略，故疑字與年代不明者保留「※」。',
       '本站州、郡、縣行政區劃採用各公元年最後時點的行政狀態，以解決同一年內行政區劃多次變化的展示問題。該「年末」原則僅適用於行政區劃，不適用於官員年表。地方長官部分收錄該年內能夠確認或推定曾任該職者，因此同一州、郡或縣在同一年中可能列有多任長官。',
       '南陳州郡縣列在前；不能與本年南陳實際郡縣唯一對應的王國、郡公國及縣級開國爵，集中列於「未定位／疑似虛封封爵」。這一區並不等同於一律判定虛封：若史料或制度可證其並非虛封（如二王後），將在註記中明示。其後依次列後梁、王琳政權。後梁或王琳政區在其存續期結束後自動消失。',
       '宗室王國只在郡級政區旁標示王號與姓名，不計算元年、二年。郡公附於郡級，開國公侯伯子男附於縣級，標作公國、侯國、伯國、子國、男國。點擊小字可查看封爵年表、承襲與資料限制。封君卒後若襲封年份無明文而親屬關係、卒年可確，原則上以第三年記新封君，中間兩年記世子服喪；史料明載優先。最後可確年份以後材料不足者，以斜體表示存疑。',
@@ -2978,7 +2733,7 @@
       '本年條目有姓名而省略完整官銜時，另列同一人物、同州的此前官銜參照，明示原載紀年，詳情附該年原文及考證。連續省寫可回溯更早記載，必要時並列中間進號；遇離任、替任、死亡或姓名歧義即停止。本年明載的變動仍優先。',
       '南陳刺史年表與正文都督／刺史僅姓名及緊連姓名的爵號著色，官銜、月份及說明用黑色；原格字體、字號、粗斜體、下劃線、背景和換行保留。非陳姓人物用綠色；陳姓宗室據《陳書》明載父子關係及當年皇位，補足皇弟、皇子等身份色並校驗同父兄弟，嗣王依本表既有承襲與服喪年度。559、566年內易帝者保留原表姓名色；世系未明者保留可確認的原色。懸停姓名可查看依據。封君姓名與背景沿用相應人物色；地圖郡國、縣國名稱仍採本年封國顯示規則。',
       '地方長官以master_officials_final.xlsx任次主表為唯一歷史主表，只按既有結構化任期邊界、明確在任錨點、人工逐年裁決及既有職業鏈關係，投射為「本年曾任」記錄，不要求十二月末仍在任，也不從史料文字另行推測任期。缺乏進一步信息時，三年只是推定範圍的上限，不能擴大已有明確任期；起卸任邊界、前後任、相鄰年度延續及既有事件時間只用於收縮範圍或排列年內順序。annual_presence_status為confirmed者用正常字體，probable者用斜體；tenure_boundary_status另行記錄任期邊界確定性，二者不再混用。郡、縣兩級均按穩定ID精確連接；無唯一行政快照實體者完整保留於「本年地方長官未連接記錄」。同地同年可以顯示多任；年內次序優先採用既有精確日期及人工前後任結論，其次使用既有前後任關係與相鄰年度延續，明確並任者不強排先後，仍不能判斷時明示「年內先後未詳」。',
-      '明州、利州等正文只知所領縣而所領郡乏考者，表格標為「郡無考」，不使用後世概念「州直領」。地圖治所與可用行政界線以CHGIS V6為主，V4補州界、V5補郡界；沒有坐標者不臆造位置。永定元年至天嘉三年、太建五年至太建十一年改用使用者保存的史圖館相應或最近年份地圖矢量化疆域，其餘年份仍明示採ChinaXMap 572年斷面近似。史圖館固定畫布以建康、江陵、武陵、廣州（番禺）、交趾、海南六處控制點配準至CHGIS／網頁經緯網；江陵本屬後梁，只作為地理錨點，不據此併入陳境。配準後僅在海岸帶依海陸掩膜校準東南海岸，大陸海岸約束先排除海南，海南只在史圖館原圖判定屬陳時以獨立島形併入，保留瓊州海峽。太建元年廣州叛亂面先依海陸掩膜裁至陸地，再保留在陳境內並另作疊加層。'
+      '明州、利州等正文只知所領縣而所領郡乏考者，表格標為「郡無考」，不使用後世概念「州直領」。南陳可選永定三年、天嘉三年、太建四年、太建九年、禎明二年等成圖。逐年配準圖按本年年表列州郡縣，圖中標明借用界線、跨年治所與圖源。點選正文名稱，可在當前圖幅查看同一政區的位置。'
     ] : currentDynasty.key==='southern-liang' ? [
       '頁面依據《中國行政區劃通史·三國兩晉南朝卷（下）》第八編，按書中原有次序重建公元502—557年蕭梁州、郡級政區的逐年年末狀態。原書以問號、「前」「後」等表示的斷限仍以「※」保留，不改作確定年份。',
       '744條梁實縣以《蕭梁未確認縣郡歸屬_機器複核.xlsx》及其中後加人工裁決為依據，縣直接隨郡列示。已知建縣、改名、改屬、得失及省廢時段分別生效，按人工表保留改屬／省廢當年；這一縣級沿革口徑與州郡年末快照有別。表中502、557等展示界不是一律確定的建廢年，人工暫定與年代存疑仍以※顯示。只接入同年、同地域且唯一對應的郡；只知州、同名郡多候選及年代未能投射者可在頁末查閱原意見。',
@@ -3077,7 +2832,7 @@
     renderYearMap(year,current);
     window.ResearchMaps.registerYear(currentDynasty.key, year, current, currentDynasty.label);
     $('statusText').textContent=currentDynasty.key==='chen'&&year===557
-      ? `永定元年（557）只顯示史圖館矢量化疆域；現有《中國行政區劃通史》州郡縣資料從558年開始，故本年不反向補造行政區劃表。本年${localOfficerRecords(year).length}條地方長官記錄保留在「未連接記錄」區，不反向補造行政隸屬。`
+      ? `永定元年（557）顯示本年政權疆域；現有《中國行政區劃通史》州郡縣資料主要始於558年。本年${localOfficerRecords(year).length}條地方長官記錄保留在「未連接記錄」區，不反向補造行政隸屬。`
       : baseline
       ? `${formatYearLabel(year)}為${currentDynasty.label}行政資料起始年，不以缺失的前一年判定變動；州、郡、縣保留原書次序。`
       : `${formatYearLabel(year)}所示為年末狀態；與${formatYearLabel(year-1)}年末相比的行政區劃變動以加粗及註釋標示。${currentDynasty.key==='chen'?'陳代資料屬OCR初抽取與輯考重建；各州「都督/刺史」逐人分行列示，州名後的{n}為本年從1重編的可點擊方鎮資料索引，後梁、王琳只在政權存續年份顯示。':''}`;
@@ -3162,6 +2917,7 @@
     if(liangReviewCount)liangReviewCount.textContent=window.LIANG_COUNTY_REVIEWED?.meta?.manual_records??0;
     searchInput.value='';changedOnly.checked=false;populateYears();
     if(!initialLocationApplied&&requestedDynasty===currentDynasty.key&&requestedYear&&[...yearSelect.options].some((option)=>Number(option.value)===requestedYear))yearSelect.value=String(requestedYear);
+    activeMapKey='';
     window.ResearchMaps.selectYear(currentDynasty.key, Number(yearSelect.value));
     if(currentDynasty.key==='liu-song'&&!await prepareLiuSongYear(Number(yearSelect.value),selectionRequest))return;
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(Number(yearSelect.value),selectionRequest))return;
@@ -3269,9 +3025,16 @@
     if(width&&width!==readerMapWidth){readerMapWidth=width;if(currentMap&&readerResizePointer===null)applyMapZoom(mapZoom);}
   }).observe(yearMapViewport);
   setReaderLayout(readerLayout);
+  $('researchMapPanel').addEventListener('atlas-entity-select', event=>{
+    if(currentDynasty.key==='chen'&&event.detail?.id) {
+      window.ResearchMaps.focusChenEntity(event.detail.id,event.detail.name);
+      revealTextEntity(event.detail.id);
+    }
+  });
   dynastySelect.addEventListener('change',switchDynasty);
   yearSelect.addEventListener('change',async()=>{
     const selectionRequest=++annualLoadRequest,year=Number(yearSelect.value);
+    activeMapKey='';
     window.ResearchMaps.selectYear(currentDynasty.key, year, mapReadingMode);
     if(currentDynasty.key==='liu-song'&&!await prepareLiuSongYear(year,selectionRequest))return;
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(year,selectionRequest))return;
@@ -3282,12 +3045,13 @@
     const c=event.target.closest('[data-citation]');if(c){openCitation(c.dataset.citation);return;}
     const i=event.target.closest('[data-info]');if(i){openAuxInfo(i.dataset.info);return;}
     const hotspot=event.target.closest('.map-hotspot,.map-label-link,.map-label-reference');if(hotspot){activateMapTarget(hotspot);return;}
-    const entity=event.target.closest('.name-with-citation[data-entity-id]');if(entity&&textMapLinkToggle.checked)highlightMapEntity(entity.dataset.entityId,{scrollToMap:true});
+    const entity=event.target.closest('.name-with-citation[data-entity-id]');if(entity&&textMapLinkToggle.checked)highlightMapEntity(entity.dataset.entityId,{scrollToMap:true,name:entity.querySelector('[data-chen-map-name]')?.dataset.chenMapName});
     if(event.target.matches('[data-close-modal]'))closeModal();
   });
   yearMapOverlay.addEventListener('keydown',(event)=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('.map-hotspot,.map-label-link,.map-label-reference')){event.preventDefault();activateMapTarget(event.target);}});
   textMapLinkToggle.addEventListener('change',()=>{
-    results.classList.toggle('text-map-link-enabled',textMapLinkToggle.checked&&!yearMapPanel.hidden);
+    for(const name of results.querySelectorAll('[data-chen-map-name]'))name.disabled=!textMapLinkToggle.checked;
+    results.classList.toggle('text-map-link-enabled',textMapLinkToggle.checked&&!textMapLinkControl.hidden);
     if(!yearMapPanel.hidden)$('yearMapStatus').textContent=textMapLinkToggle.checked
       ? '文字定位地圖已開啟；點擊普通州郡縣名稱可返回地圖。頁碼註釋、封國與方鎮說明仍按原方式開啟。'
       : `文字定位地圖已關閉；仍可從地圖的 ${currentMapFeatures.length} 個治所熱點定位到下方文字。`;

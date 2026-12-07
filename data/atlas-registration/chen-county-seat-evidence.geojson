@@ -1,0 +1,8473 @@
+{
+ "type": "FeatureCollection",
+ "name": "南陳縣治補點與地望依據",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.96472,
+     31.72992
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0010",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户明确指定的南京溧水乌山配准。现代乌山集镇坐标与南京官方乌山社区沿革一致；这证明现代参照物位置，不证明陈县治已被考古确认。",
+    "sourcePage": 1363,
+    "radiusKm": 4,
+    "id": "ch_c0010",
+    "name": "烏山",
+    "parent": "ch_p0002",
+    "prefecture": "南琅邪、彭城二郡",
+    "regime": "chen",
+    "start": 579,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.77659,
+     32.09156
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0013",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "山东省地方志馆《琅邪王氏文化志》将临沂实土指在今南京旧长途汽车站一带。依用户要求以旧中央门车站现代位置作灰色配准，保留侨县下划线；县治具体遗址仍未经测定。",
+    "sourcePage": 1363,
+    "radiusKm": 3,
+    "id": "ch_c0013",
+    "name": "臨沂",
+    "parent": "ch_p0002",
+    "prefecture": "南琅邪、彭城二郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.77659,
+     32.09156
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0013",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "山东省地方志馆《琅邪王氏文化志》将临沂实土指在今南京旧长途汽车站一带。依用户要求以旧中央门车站现代位置作灰色配准，保留侨县下划线；县治具体遗址仍未经测定。",
+    "sourcePage": 1363,
+    "radiusKm": 3,
+    "id": "ch_c0013",
+    "name": "臨沂",
+    "parent": "ch_p0002",
+    "prefecture": "南琅邪、彭城二郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.306976,
+     30.837727
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41355",
+    "sourceStart": 185,
+    "sourceEnd": 588,
+    "sourceName": "廣封縣",
+    "location": "今安徽广德县西南（凤桥）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0016",
+    "name": "廣德",
+    "parent": "ch_p0003",
+    "prefecture": "陳留郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.306976,
+     30.837727
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41355",
+    "sourceStart": 185,
+    "sourceEnd": 588,
+    "sourceName": "廣封縣",
+    "location": "今安徽广德县西南（凤桥）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0016",
+    "name": "廣德",
+    "parent": "ch_p0003",
+    "prefecture": "陳留郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.128498,
+     31.036262
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0021",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0021",
+    "name": "崑山",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.128498,
+     31.036262
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0021",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0021",
+    "name": "崑山",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.634265,
+     29.741302
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40812",
+    "sourceStart": 225,
+    "sourceEnd": 588,
+    "sourceName": "桐盧縣",
+    "location": "治今浙江桐庐县西南二十五里",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1365,
+    "note": "《通史》1365頁據《隋志》遂安郡桐廬條確認齊、梁、陳沿置，平陳廢。原年表同縣轉吳州吳郡後為ch_c0078，588年覆核圖已核定桐盧／桐廬此點。",
+    "id": "ch_c0022",
+    "name": "桐廬",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳559年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 559,
+    "note": "559年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳559年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 559,
+    "note": "559年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 561,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 569
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 570,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.931714,
+     30.51816
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0023",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0023",
+    "name": "海鹽",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.414937,
+     30.702261
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40422",
+    "sourceStart": 508,
+    "sourceEnd": 588,
+    "sourceName": "前京縣",
+    "location": "今上海金山县南大金山岛北麓",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1365,
+    "note": "《通史》1365、1380頁明載前京先屬吳郡，曾屬海寧郡，陳末轉信義郡；588年同縣ch_c0175的覆核原點。",
+    "id": "ch_c0024",
+    "name": "前京",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.414937,
+     30.702261
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40422",
+    "sourceStart": 508,
+    "sourceEnd": 588,
+    "sourceName": "前京縣",
+    "location": "今上海金山县南大金山岛北麓",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1365,
+    "note": "《通史》1365、1380頁明載前京先屬吳郡，曾屬海寧郡，陳末轉信義郡；588年同縣ch_c0175的覆核原點。",
+    "id": "ch_c0024",
+    "name": "前京",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.414937,
+     30.702261
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40422",
+    "sourceStart": 508,
+    "sourceEnd": 588,
+    "sourceName": "前京縣",
+    "location": "今上海金山县南大金山岛北麓",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1365,
+    "note": "《通史》1365、1380頁明載前京先屬吳郡，曾屬海寧郡，陳末轉信義郡；588年同縣ch_c0175的覆核原點。",
+    "id": "ch_c0024",
+    "name": "前京",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳559年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 559,
+    "note": "559年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳559年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 559,
+    "note": "559年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 561,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 569
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 570,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537238,
+     30.406385
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0025",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0025",
+    "name": "鹽官",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.169061,
+     30.294482
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0026",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0026",
+    "name": "錢塘",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.723803,
+     29.971362
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0028",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0028",
+    "name": "新城",
+    "parent": "ch_p0004",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.537499,
+     30.40628
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40112",
+    "sourceStart": 258,
+    "sourceEnd": 623,
+    "sourceName": "鹽官縣",
+    "location": "今浙江海宁市南盐官镇",
+    "sourceYear": null,
+    "reference": false,
+    "note": "本年有效縣級點，與年表實土縣同名，落在海寧郡的已配準郡面；同址版本取高版。",
+    "id": "ch_c0029",
+    "name": "鹽官",
+    "parent": "ch_p0005",
+    "prefecture": "海寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.932022,
+     30.517859
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40071",
+    "sourceStart": 341,
+    "sourceEnd": 588,
+    "sourceName": "海鹽縣",
+    "location": "今浙江海盐县治",
+    "sourceYear": null,
+    "reference": false,
+    "note": "本年有效縣級點，與年表實土縣同名，落在海寧郡的已配準郡面；同址版本取高版。",
+    "id": "ch_c0030",
+    "name": "海鹽",
+    "parent": "ch_p0005",
+    "prefecture": "海寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.414937,
+     30.702261
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40422",
+    "sourceStart": 508,
+    "sourceEnd": 588,
+    "sourceName": "前京縣",
+    "location": "今上海金山县南大金山岛北麓",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1366,
+    "note": "《陳書》高祖紀及《通史》吳郡、海寧郡條記前京割屬海寧郡；用後來信義郡前京ch_c0175覆核的原點。",
+    "id": "ch_c0031",
+    "name": "前京",
+    "parent": "ch_p0005",
+    "prefecture": "海寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.940538,
+     30.271773
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0037",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0037",
+    "name": "餘杭",
+    "parent": "ch_p0006",
+    "prefecture": "吳興郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.940538,
+     30.271773
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0037",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0037",
+    "name": "餘杭",
+    "parent": "ch_p0006",
+    "prefecture": "吳興郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.57826,
+     30.00451
+    ]
+   },
+   "properties": {
+    "sourcePage": 1367,
+    "sourceEntity": "ch_c0092",
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "radiusKm": 5,
+    "sourceId": "ch_c0092",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "562年會稽郡及屬縣由揚州轉東揚州；陳初析山陰置會稽縣，沿用588年已覆核之約位。通史会稽沿革及绍兴城域线索；使用始于589年的CHGIS会稽40763仅作跨期旧址参照。588网页保留会稽，时期差异不改写为同年原点。",
+    "id": "ch_c0041",
+    "name": "會稽",
+    "parent": "ch_p0007",
+    "prefecture": "會稽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.152763,
+     30.049067
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40785",
+    "sourceStart": -202,
+    "sourceEnd": 588,
+    "sourceName": "餘姚縣",
+    "location": "治今浙江余姚市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0046",
+    "name": "余姚",
+    "parent": "ch_p0007",
+    "prefecture": "會稽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.80227,
+     28.89545
+    ]
+   },
+   "properties": {
+    "sourcePage": 1370,
+    "sourceEntity": "ch_c0117",
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "radiusKm": 5,
+    "sourceId": "ch_c0117",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "東陽郡先屬揚州，560轉縉州，562轉東揚州。武義為原年表暫列縣，取588年覆核的地望約位。按用户批注采用浙江武义旧县城明确现代地望灰色拟合。CHGIS始年691与通史陈县目有年代分歧；仅借后期同地坐标，不将唐县点伪称陈县原点。",
+    "id": "ch_c0066",
+    "name": "武義",
+    "parent": "ch_p0010",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.953649,
+     31.394462
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0074",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书588县目与用户批注，以昆山旧城东北的娄县旧址灰色配准。源点有效期止506，保留源年代冲突，不改称588原点。",
+    "sourcePage": 1371,
+    "radiusKm": 5,
+    "id": "ch_c0074",
+    "name": "婁",
+    "parent": "ch_p0013",
+    "prefecture": "吳郡",
+    "regime": "chen",
+    "start": 588,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.57826,
+     30.00451
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0092",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史会稽沿革及绍兴城域线索；使用始于589年的CHGIS会稽40763仅作跨期旧址参照。588网页保留会稽，时期差异不改写为同年原点。",
+    "sourcePage": 1372,
+    "radiusKm": 5,
+    "id": "ch_c0092",
+    "name": "會稽",
+    "parent": "ch_p0016",
+    "prefecture": "會稽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.224747,
+     29.782717
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41327",
+    "sourceStart": 280,
+    "sourceEnd": 597,
+    "sourceName": "海寧縣",
+    "location": "今安徽休宁县东万安",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0108",
+    "name": "海寧",
+    "parent": "ch_p0018",
+    "prefecture": "新安郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.224747,
+     29.782717
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41327",
+    "sourceStart": 280,
+    "sourceEnd": 597,
+    "sourceName": "海寧縣",
+    "location": "今安徽休宁县东万安",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0108",
+    "name": "海寧",
+    "parent": "ch_p0018",
+    "prefecture": "新安郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.802269,
+     28.895449
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0117",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户批注采用浙江武义旧县城明确现代地望灰色拟合。CHGIS始年691与通史陈县目有年代分歧；仅借后期同地坐标，不将唐县点伪称陈县原点。",
+    "sourcePage": 1374,
+    "radiusKm": 5,
+    "id": "ch_c0117",
+    "name": "武義",
+    "parent": "ch_p0019",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.32117,
+     26.07409
+    ]
+   },
+   "properties": {
+    "source": "562年11月修訂GIS・源治所・郡縣同治",
+    "sourceId": "32057",
+    "sourceYear": 562,
+    "sourcePage": 1374,
+    "reference": false,
+    "sourceEntity": "ch_p0022",
+    "note": "年表引《通史》郡條明記本縣為郡治，依已定位之郡治落點。（七）晋安郡（562—567）——治东候官（今福建福州市）",
+    "id": "ch_c0124",
+    "name": "東候官",
+    "parent": "ch_p0022",
+    "prefecture": "晉安郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.649918,
+     29.104712
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "783",
+    "sourceYear": 497,
+    "sourceName": "长山县",
+    "reference": true,
+    "note": "南齊497年東陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0134",
+    "name": "長山",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.172379,
+     29.034788
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "772",
+    "sourceYear": 497,
+    "sourceName": "太末县",
+    "reference": true,
+    "note": "南齊497年東陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0135",
+    "name": "太末",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.07203,
+     29.29983
+    ]
+   },
+   "properties": {
+    "sourcePage": 1375,
+    "sourceEntity": "ch_c0111",
+    "source": "562年11月修訂GIS・源治所",
+    "sourceId": "40719",
+    "sourceYear": 562,
+    "reference": true,
+    "note": "東陽郡560轉縉州、562轉東揚州；558及562年的烏傷治所相距不足百米。CHGIS V6 40719。採源坐標，排字偏移另存。",
+    "id": "ch_c0136",
+    "name": "烏傷",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.025253,
+     28.897268
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "787",
+    "sourceYear": 497,
+    "sourceName": "永康县",
+    "reference": true,
+    "note": "南齊497年東陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0137",
+    "name": "永康",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.49891,
+     29.54468
+    ]
+   },
+   "properties": {
+    "sourcePage": 1375,
+    "sourceEntity": "ch_c0113",
+    "source": "562年11月修訂GIS・源治所",
+    "sourceId": "40801",
+    "sourceYear": 562,
+    "reference": true,
+    "note": "東陽郡560轉縉州、562轉東揚州；558及562年的建德治所相距不足百米。CHGIS V6 40801。採源坐標，排字偏移另存。",
+    "id": "ch_c0138",
+    "name": "建德",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.871354,
+     29.453972
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "784",
+    "sourceYear": 497,
+    "sourceName": "丰安县",
+    "reference": true,
+    "note": "南齊497年東陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0139",
+    "name": "豐安",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.601013,
+     28.816265
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "771",
+    "sourceYear": 497,
+    "sourceName": "定阳县",
+    "reference": true,
+    "note": "南齊497年東陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0140",
+    "name": "定陽",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.80227,
+     28.89545
+    ]
+   },
+   "properties": {
+    "sourcePage": 1375,
+    "sourceEntity": "ch_c0117",
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "radiusKm": 5,
+    "sourceId": "ch_c0117",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "東陽郡560轉縉州、562轉東揚州。武義為原年表暫列縣，取588年覆核的地望約位。按用户批注采用浙江武义旧县城明确现代地望灰色拟合。CHGIS始年691与通史陈县目有年代分歧；仅借后期同地坐标，不将唐县点伪称陈县原点。",
+    "id": "ch_c0141",
+    "name": "武義",
+    "parent": "ch_p0024",
+    "prefecture": "東陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.321577,
+     26.073954
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0143",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）晋安郡（558—561，568—588）——治东候官（今福建福州市）",
+    "sourcePage": 1376,
+    "id": "ch_c0143",
+    "name": "東候官",
+    "parent": "ch_p0026",
+    "prefecture": "晉安郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.51523,
+     32.195344
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0157",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按原书郯县及用户最终确认，在现有南徐州治点同址显式标注郯县；侨县下划线，作为本轮州治关联拟点，不采用山东郯县原籍坐标。",
+    "sourcePage": 1378,
+    "radiusKm": 5,
+    "id": "ch_c0157",
+    "name": "郯",
+    "parent": "ch_p0029",
+    "prefecture": "東海郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.51523,
+     32.195344
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0157",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按原书郯县及用户最终确认，在现有南徐州治点同址显式标注郯县；侨县下划线，作为本轮州治关联拟点，不采用山东郯县原籍坐标。",
+    "sourcePage": 1378,
+    "radiusKm": 5,
+    "id": "ch_c0157",
+    "name": "郯",
+    "parent": "ch_p0029",
+    "prefecture": "東海郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.376463,
+     31.797197
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0164",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "旧年CHGIS点与江阴长寿现代居民点的南侧关系相符；点有效期止554年，不能改称588同年原点。CHGIS的620年复置点同址，仅提供沿革线索。 本轮依588网页与通史保留该实体，以旧址配准作灰色探索点；未改变原CHGIS有效期。",
+    "sourcePage": 1378,
+    "radiusKm": 5,
+    "id": "ch_c0164",
+    "name": "暨陽",
+    "parent": "ch_p0030",
+    "prefecture": "晉陵郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.376463,
+     31.797197
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0164",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "旧年CHGIS点与江阴长寿现代居民点的南侧关系相符；点有效期止554年，不能改称588同年原点。CHGIS的620年复置点同址，仅提供沿革线索。 本轮依588网页与通史保留该实体，以旧址配准作灰色探索点；未改变原CHGIS有效期。",
+    "sourcePage": 1378,
+    "radiusKm": 5,
+    "id": "ch_c0164",
+    "name": "暨陽",
+    "parent": "ch_p0030",
+    "prefecture": "晉陵郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.754947,
+     31.178519
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40162",
+    "sourceStart": 403,
+    "sourceEnd": 588,
+    "sourceName": "義鄉縣",
+    "location": "治所在今浙江长兴县西北桥里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；用户依原书将義興改義鄉；恢复同年同地40162原坐标。",
+    "id": "ch_c0167",
+    "name": "義興",
+    "parent": "ch_p0031",
+    "prefecture": "義興郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.952377,
+     31.607964
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40420",
+    "sourceStart": 507,
+    "sourceEnd": 588,
+    "sourceName": "興國縣",
+    "location": "今江苏常熟市东支塘",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0177",
+    "name": "興國",
+    "parent": "ch_p0033",
+    "prefecture": "信義郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.174782,
+     31.191042
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41371",
+    "sourceStart": 323,
+    "sourceEnd": 588,
+    "sourceName": "繁昌縣",
+    "location": "今安徽繁昌县西北（横山镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0181",
+    "name": "繁昌",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.174782,
+     31.191042
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41371",
+    "sourceStart": 323,
+    "sourceEnd": 588,
+    "sourceName": "繁昌縣",
+    "location": "今安徽繁昌县西北（横山镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0181",
+    "name": "繁昌",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.174782,
+     31.191042
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41371",
+    "sourceStart": 323,
+    "sourceEnd": 588,
+    "sourceName": "繁昌縣",
+    "location": "今安徽繁昌县西北（横山镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0181",
+    "name": "繁昌",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.367993,
+     30.879166
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41317",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "當塗縣",
+    "location": "今安徽南陵县东南",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0182",
+    "name": "當塗",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.367993,
+     30.879166
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41317",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "當塗縣",
+    "location": "今安徽南陵县东南",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0182",
+    "name": "當塗",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.367993,
+     30.879166
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41317",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "當塗縣",
+    "location": "今安徽南陵县东南",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0182",
+    "name": "當塗",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.367993,
+     30.879166
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41317",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "當塗縣",
+    "location": "今安徽南陵县东南",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0182",
+    "name": "當塗",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.362618,
+     31.334949
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41369",
+    "sourceStart": 374,
+    "sourceEnd": 588,
+    "sourceName": "襄垣縣",
+    "location": "安徽芜湖市治",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0183",
+    "name": "襄垣",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.362618,
+     31.334949
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41369",
+    "sourceStart": 374,
+    "sourceEnd": 588,
+    "sourceName": "襄垣縣",
+    "location": "安徽芜湖市治",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0183",
+    "name": "襄垣",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.362618,
+     31.334949
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41369",
+    "sourceStart": 374,
+    "sourceEnd": 588,
+    "sourceName": "襄垣縣",
+    "location": "安徽芜湖市治",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0183",
+    "name": "襄垣",
+    "parent": "ch_p0034",
+    "prefecture": "淮南郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.996333,
+     30.601194
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41310",
+    "sourceStart": 208,
+    "sourceEnd": 588,
+    "sourceName": "寧國縣",
+    "location": "今安徽宁国县南十三里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0185",
+    "name": "寧國",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.48513,
+     30.9123
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41305",
+    "sourceStart": 147,
+    "sourceEnd": 588,
+    "sourceName": "宛陵縣",
+    "location": "今安徽南陵县东弋江镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；依本轮批注向指定郡面内轻移；原CHGIS坐标单列保存，显示位置不是未经修改的源点。",
+    "id": "ch_c0186",
+    "name": "宣城",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.886765,
+     30.416302
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41348",
+    "sourceStart": 338,
+    "sourceEnd": 588,
+    "sourceName": "光陽縣",
+    "location": "今安徽青阳县南陵阳镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0190",
+    "name": "廣陽",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.756752,
+     31.141607
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41316",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "逡遒縣",
+    "location": "今安徽宣州市北新河镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0192",
+    "name": "逸遒",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.756752,
+     31.141607
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41316",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "逡遒縣",
+    "location": "今安徽宣州市北新河镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0192",
+    "name": "逸遒",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.756752,
+     31.141607
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41316",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "逡遒縣",
+    "location": "今安徽宣州市北新河镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0192",
+    "name": "逸遒",
+    "parent": "ch_p0035",
+    "prefecture": "宣城郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.45504,
+     31.857315
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "1081",
+    "sourceYear": 497,
+    "sourceName": "乌江县",
+    "reference": true,
+    "note": "南齊497年臨江郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0194",
+    "name": "烏江",
+    "parent": "ch_p0037",
+    "prefecture": "臨江郡",
+    "regime": "chen",
+    "start": 580,
+    "end": 582
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.951195,
+     30.721428
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41353",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "定陵縣",
+    "location": "今安徽青阳县东北（木镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0198",
+    "name": "定陵",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.951195,
+     30.721428
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41353",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "定陵縣",
+    "location": "今安徽青阳县东北（木镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0198",
+    "name": "定陵",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.951195,
+     30.721428
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41353",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "定陵縣",
+    "location": "今安徽青阳县东北（木镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0198",
+    "name": "定陵",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.951195,
+     30.721428
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41353",
+    "sourceStart": 328,
+    "sourceEnd": 588,
+    "sourceName": "定陵縣",
+    "location": "今安徽青阳县东北（木镇）",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0198",
+    "name": "定陵",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.375994,
+     30.17618
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0199",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户石埭附近?批注，在既有石埭西侧近处作区域灰点。青阳地方资料把故治解释为石埭故治，仍不能证明独立县城；保留问号。",
+    "sourcePage": 1383,
+    "radiusKm": 5,
+    "id": "ch_c0199",
+    "name": "故治",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.375994,
+     30.17618
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0199",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户石埭附近?批注，在既有石埭西侧近处作区域灰点。青阳地方资料把故治解释为石埭故治，仍不能证明独立县城；保留问号。",
+    "sourcePage": 1383,
+    "radiusKm": 5,
+    "id": "ch_c0199",
+    "name": "故治",
+    "parent": "ch_p0039",
+    "prefecture": "南陵郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.663833,
+     28.994167
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "845",
+    "sourceYear": 497,
+    "sourceName": "鄱阳县",
+    "reference": true,
+    "note": "南齊497年鄱陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0200",
+    "name": "鄱陽",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 582,
+    "end": 583
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.421311,
+     28.401876
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "850",
+    "sourceYear": 497,
+    "sourceName": "葛阳县",
+    "reference": true,
+    "note": "南齊497年鄱陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0201",
+    "name": "葛陽",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 582,
+    "end": 583
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.941863,
+     29.112233
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0202",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0202",
+    "name": "銀城",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.681953,
+     28.691545
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41171",
+    "sourceStart": 420,
+    "sourceEnd": 1294,
+    "sourceName": "余干縣",
+    "location": "江西余干县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0203",
+    "name": "余乾",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.96489,
+     28.450691
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "849",
+    "sourceYear": 497,
+    "sourceName": "上饶县",
+    "reference": true,
+    "note": "南齊497年鄱陽郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0204",
+    "name": "上饒",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 582,
+    "end": 583
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.903531,
+     28.40472
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0205",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0205",
+    "name": "安仁",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 561,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.903531,
+     28.40472
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0205",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0205",
+    "name": "安仁",
+    "parent": "ch_p0040",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.955868,
+     29.666967
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41236",
+    "sourceStart": 502,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "江西九江市西南十五里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0207",
+    "name": "汝南",
+    "parent": "ch_p0041",
+    "prefecture": "尋陽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.955868,
+     29.666967
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41236",
+    "sourceStart": 502,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "江西九江市西南十五里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0207",
+    "name": "汝南",
+    "parent": "ch_p0041",
+    "prefecture": "尋陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.955868,
+     29.666967
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41236",
+    "sourceStart": 502,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "江西九江市西南十五里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0207",
+    "name": "汝南",
+    "parent": "ch_p0041",
+    "prefecture": "尋陽郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.955868,
+     29.666967
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41236",
+    "sourceStart": 502,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "江西九江市西南十五里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0207",
+    "name": "汝南",
+    "parent": "ch_p0041",
+    "prefecture": "尋陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.663833,
+     28.994167
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41166",
+    "sourceStart": 245,
+    "sourceEnd": 1911,
+    "sourceName": "鄱陽縣",
+    "location": "江西波阳县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0210",
+    "name": "鄱陽",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.421311,
+     28.401876
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41202",
+    "sourceStart": 199,
+    "sourceEnd": 591,
+    "sourceName": "葛陽縣",
+    "location": "江西弋阳县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0211",
+    "name": "葛陽",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.94197,
+     29.112041
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41175",
+    "sourceStart": 560,
+    "sourceEnd": 588,
+    "sourceName": "銀城縣",
+    "location": "江西德兴县东北银城畈",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0212",
+    "name": "銀城",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.94197,
+     29.112041
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41175",
+    "sourceStart": 560,
+    "sourceEnd": 588,
+    "sourceName": "銀城縣",
+    "location": "江西德兴县东北银城畈",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0212",
+    "name": "銀城",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 581
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.94197,
+     29.112041
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41175",
+    "sourceStart": 560,
+    "sourceEnd": 588,
+    "sourceName": "銀城縣",
+    "location": "江西德兴县东北银城畈",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0212",
+    "name": "銀城",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.681953,
+     28.691545
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41171",
+    "sourceStart": 420,
+    "sourceEnd": 1294,
+    "sourceName": "余干縣",
+    "location": "江西余干县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0213",
+    "name": "余乾",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.96489,
+     28.450691
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41199",
+    "sourceStart": 410,
+    "sourceEnd": 588,
+    "sourceName": "上饒縣",
+    "location": "江西上饶市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0214",
+    "name": "上饒",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.903259,
+     28.40443
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41189",
+    "sourceStart": 562,
+    "sourceEnd": 588,
+    "sourceName": "安仁縣",
+    "location": "江西余江县北锦江镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0215",
+    "name": "安仁",
+    "parent": "ch_p0042",
+    "prefecture": "鄱陽郡",
+    "regime": "chen",
+    "start": 584,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.967769,
+     30.348391
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41237",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "晉陽縣",
+    "location": "安徽东至县原晋阳乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0217",
+    "name": "晉陽",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.967769,
+     30.348391
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41237",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "晉陽縣",
+    "location": "安徽东至县原晋阳乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0217",
+    "name": "晉陽",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.967769,
+     30.348391
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41237",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "晉陽縣",
+    "location": "安徽东至县原晋阳乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0217",
+    "name": "晉陽",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.967769,
+     30.348391
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41237",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "晉陽縣",
+    "location": "安徽东至县原晋阳乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0217",
+    "name": "晉陽",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.911415,
+     30.213217
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41238",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "和城縣",
+    "location": "安徽东至县东流镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0218",
+    "name": "和城",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.911415,
+     30.213217
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41238",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "和城縣",
+    "location": "安徽东至县东流镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0218",
+    "name": "和城",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.911415,
+     30.213217
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41238",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "和城縣",
+    "location": "安徽东至县东流镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0218",
+    "name": "和城",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.911415,
+     30.213217
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41238",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "和城縣",
+    "location": "安徽东至县东流镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0218",
+    "name": "和城",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.736966,
+     29.82017
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41239",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "天水縣",
+    "location": "江西彭泽县东五十里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0219",
+    "name": "天水",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.736966,
+     29.82017
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41239",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "天水縣",
+    "location": "江西彭泽县东五十里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0219",
+    "name": "天水",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.736966,
+     29.82017
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41239",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "天水縣",
+    "location": "江西彭泽县东五十里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0219",
+    "name": "天水",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.736966,
+     29.82017
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41239",
+    "sourceStart": 536,
+    "sourceEnd": 588,
+    "sourceName": "天水縣",
+    "location": "江西彭泽县东五十里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0219",
+    "name": "天水",
+    "parent": "ch_p0043",
+    "prefecture": "太原郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.765135,
+     28.527573
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0225",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "天宝现代聚落与旧年CHGIS坐标近邻，非今宜丰新昌镇县城。CHGIS旧点止418年、后段622年始，中间时段仍依本表与史料处理；现代镇点不自动取代旧址。 本轮依588网页与通史保留该实体，以旧址配准作灰色探索点；未改变原CHGIS有效期。",
+    "sourcePage": 1387,
+    "radiusKm": 5,
+    "id": "ch_c0225",
+    "name": "宜豐",
+    "parent": "ch_p0044",
+    "prefecture": "豫章郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.765135,
+     28.527573
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0225",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "天宝现代聚落与旧年CHGIS坐标近邻，非今宜丰新昌镇县城。CHGIS旧点止418年、后段622年始，中间时段仍依本表与史料处理；现代镇点不自动取代旧址。 本轮依588网页与通史保留该实体，以旧址配准作灰色探索点；未改变原CHGIS有效期。",
+    "sourcePage": 1387,
+    "radiusKm": 5,
+    "id": "ch_c0225",
+    "name": "宜豐",
+    "parent": "ch_p0044",
+    "prefecture": "豫章郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.832722,
+     26.937216
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0230",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "高昌按泰和县西北三十里的明确旧址配准；源止534，而原书据陈樊毅高昌侯保留。灰点保留期间差异，不当作588源点。",
+    "sourcePage": 1388,
+    "radiusKm": 5,
+    "id": "ch_c0230",
+    "name": "高昌",
+    "parent": "ch_p0045",
+    "prefecture": "廬陵郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.832722,
+     26.937216
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0230",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "高昌按泰和县西北三十里的明确旧址配准；源止534，而原书据陈樊毅高昌侯保留。灰点保留期间差异，不当作588源点。",
+    "sourcePage": 1388,
+    "radiusKm": 5,
+    "id": "ch_c0230",
+    "name": "高昌",
+    "parent": "ch_p0045",
+    "prefecture": "廬陵郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.489694,
+     25.957066
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40836",
+    "sourceStart": 557,
+    "sourceEnd": 612,
+    "sourceName": "雩都縣",
+    "location": "江西于都县东南龙口北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0236",
+    "name": "雩都",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.489694,
+     25.957066
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40836",
+    "sourceStart": 557,
+    "sourceEnd": 612,
+    "sourceName": "雩都縣",
+    "location": "江西于都县东南龙口北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0236",
+    "name": "雩都",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.489694,
+     25.957066
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40836",
+    "sourceStart": 557,
+    "sourceEnd": 612,
+    "sourceName": "雩都縣",
+    "location": "江西于都县东南龙口北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0236",
+    "name": "雩都",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.489694,
+     25.957066
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40836",
+    "sourceStart": 557,
+    "sourceEnd": 612,
+    "sourceName": "雩都縣",
+    "location": "江西于都县东南龙口北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0236",
+    "name": "雩都",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.27,
+     26.3
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0237",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "《大清一统志》卷256指出陂阳废县在石城县西、宁都东南陂阳乡与石城陂阳相接。仅能判区域，取石城县城西一带显示约位；标陂陽?，不混用宁都阳都县白鹿营。",
+    "sourcePage": 1389,
+    "radiusKm": 15,
+    "id": "ch_c0237",
+    "name": "陂陽",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.27,
+     26.3
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0237",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "《大清一统志》卷256指出陂阳废县在石城县西、宁都东南陂阳乡与石城陂阳相接。仅能判区域，取石城县城西一带显示约位；标陂陽?，不混用宁都阳都县白鹿营。",
+    "sourcePage": 1389,
+    "radiusKm": 15,
+    "id": "ch_c0237",
+    "name": "陂陽",
+    "parent": "ch_p0046",
+    "prefecture": "南康郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.5672,
+     30.630346
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "1070",
+    "sourceYear": 497,
+    "sourceName": "怀宁县",
+    "reference": true,
+    "note": "南齊497年晉熙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0274",
+    "name": "懷寧",
+    "parent": "ch_p0054",
+    "prefecture": "晉熙郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.942075,
+     27.790686
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40948",
+    "sourceStart": 267,
+    "sourceEnd": 590,
+    "sourceName": "新渝縣",
+    "location": "江西新余市南三里、袁江南",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0300",
+    "name": "新喻",
+    "parent": "ch_p0059",
+    "prefecture": "安成郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.983368,
+     27.067368
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "820",
+    "sourceYear": 497,
+    "sourceName": "广兴县",
+    "reference": true,
+    "note": "南齊497年安成郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0305",
+    "name": "廣興",
+    "parent": "ch_p0059",
+    "prefecture": "安成郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.505596,
+     33.031634
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "1095",
+    "sourceYear": 497,
+    "sourceName": "盱眙县",
+    "reference": true,
+    "note": "南齊497年盱眙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0342",
+    "name": "盱眙",
+    "parent": "ch_p0074",
+    "prefecture": "盱眙郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.5431,
+     32.75838
+    ]
+   },
+   "properties": {
+    "sourcePage": 1402,
+    "sourceEntity": "ch_c0321",
+    "source": "CHGIS V6 411–582年・考城縣",
+    "sourceStart": 411,
+    "sourceEnd": 582,
+    "sourceId": "43298",
+    "sourceYear": null,
+    "reference": false,
+    "note": "《陳書·吳明徹傳》載秦、盱眙、神農諸郡還隸南兗。考城仍屬盱眙，CHGIS V6 411–582年有效。本年有效同名同級治所，經已配準本機構治所核對。",
+    "id": "ch_c0346",
+    "name": "考城",
+    "parent": "ch_p0074",
+    "prefecture": "盱眙郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.43724,
+     32.7904
+    ]
+   },
+   "properties": {
+    "sourcePage": 1402,
+    "sourceEntity": "ch_c0325",
+    "source": "CHGIS V6 280–610年・高郵縣",
+    "sourceStart": 280,
+    "sourceEnd": 610,
+    "sourceId": "42715",
+    "sourceYear": null,
+    "reference": false,
+    "note": "《陳書·吳明徹傳》載秦、盱眙、神農諸郡割南譙州還隸南兗。CHGIS V6 高郵縣有280–610年同一治所。本年有效同名同級治所，經已配準本機構治所核對。",
+    "id": "ch_c0349",
+    "name": "高郵",
+    "parent": "ch_p0076",
+    "prefecture": "神農郡",
+    "regime": "chen",
+    "start": 573,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7825,
+     32.41685
+    ]
+   },
+   "properties": {
+    "sourcePage": 1403,
+    "sourceEntity": "ch_c0322",
+    "source": "CHGIS V6 502–583年・堂邑縣",
+    "sourceStart": 502,
+    "sourceEnd": 583,
+    "sourceId": "40557",
+    "sourceYear": null,
+    "reference": false,
+    "note": "《陳書·宣帝紀》太建七年五月割譙州秦郡還隸南兗州。CHGIS V6 堂邑縣有502–583年同一治所。本年有效同名同級治所，經已配準本機構治所核對。",
+    "id": "ch_c0352",
+    "name": "堂邑",
+    "parent": "ch_p0077",
+    "prefecture": "秦郡",
+    "regime": "chen",
+    "start": 573,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.83782,
+     32.34869
+    ]
+   },
+   "properties": {
+    "sourcePage": 1403,
+    "sourceEntity": "ch_c0324",
+    "source": "CHGIS V6 502–583年・尉氏縣",
+    "sourceStart": 502,
+    "sourceEnd": 583,
+    "sourceId": "40559",
+    "sourceYear": null,
+    "reference": false,
+    "note": "《陳書·宣帝紀》太建七年五月割譙州秦郡還隸南兗州。《通史》載秦郡治尉氏，CHGIS V6 尉氏縣502–583年。本年有效同名同級治所，經已配準本機構治所核對。",
+    "id": "ch_c0354",
+    "name": "尉氏",
+    "parent": "ch_p0077",
+    "prefecture": "秦郡",
+    "regime": "chen",
+    "start": 573,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.33784,
+     32.31171
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0089",
+    "sourceYear": 530,
+    "sourcePage": 1408,
+    "reference": true,
+    "note": "齊安豐郡領松滋，梁承之。《太平寰宇記》壽州霍丘縣記廢松滋，隋開皇三年廢。與淮南安豐梁圖530年松滋原點相合；陳574–579年收境期間使用。與南荊州河東郡僑松滋分開。",
+    "liangId": "lc_0209",
+    "relatedPlates": [
+     "530-seat-0089"
+    ],
+    "id": "ch_c0374",
+    "name": "松滋",
+    "parent": "ch_p0091",
+    "prefecture": "安豐郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 579
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.89877,
+     32.0097
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "82557",
+    "sourceStart": 448,
+    "sourceEnd": 582,
+    "sourceName": "光城縣",
+    "location": "今河南光山",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1418,
+    "note": "《通史》1418頁辨析光城合併，陳光城郡治光城，今河南光山；南齊497原圖縣治FID 275亦在此。",
+    "id": "ch_c0407",
+    "name": "光城",
+    "parent": "ch_p0114",
+    "prefecture": "光城郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 579
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.07147,
+     32.12779
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6 563–582年・宋安郡・郡縣同治",
+    "sourceId": "210824",
+    "sourceYear": null,
+    "sourcePage": 1418,
+    "reference": false,
+    "sourceEntity": "ch_p0116",
+    "note": "年表引《通史》郡條明記本縣為郡治，依已定位之郡治落點。（三）宋安郡（574—579）——治乐宁（今河南罗山县南）",
+    "id": "ch_c0410",
+    "name": "樂寧",
+    "parent": "ch_p0116",
+    "prefecture": "宋安郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 579
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.84319,
+     32.00791
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6 556–582年・豐安郡・郡縣同治",
+    "sourceId": "210860",
+    "sourceYear": null,
+    "sourcePage": 1419,
+    "reference": false,
+    "sourceEntity": "ch_p0117",
+    "note": "年表引《通史》郡條明記本縣為郡治，依已定位之郡治落點。（四）丰安郡（574—579）——治新城（今河南光山县西一带）",
+    "id": "ch_c0412",
+    "name": "新城",
+    "parent": "ch_p0117",
+    "prefecture": "豐安郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 579
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.13541,
+     30.34289
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "46007",
+    "sourceStart": 378,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "今湖北武汉市武昌县金口镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，以本州郡及所属县点排除同名异地",
+    "id": "ch_c0417",
+    "name": "汝南",
+    "parent": "ch_p0123",
+    "prefecture": "江夏郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.13541,
+     30.34289
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "46007",
+    "sourceStart": 378,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "今湖北武汉市武昌县金口镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，以本州郡及所属县点排除同名异地",
+    "id": "ch_c0417",
+    "name": "汝南",
+    "parent": "ch_p0123",
+    "prefecture": "江夏郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.13541,
+     30.34289
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "46007",
+    "sourceStart": 378,
+    "sourceEnd": 588,
+    "sourceName": "汝南縣",
+    "location": "今湖北武汉市武昌县金口镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，以本州郡及所属县点排除同名异地",
+    "id": "ch_c0417",
+    "name": "汝南",
+    "parent": "ch_p0123",
+    "prefecture": "江夏郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.597038,
+     26.901617
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41843",
+    "sourceStart": 196,
+    "sourceEnd": 588,
+    "sourceName": "臨烝縣",
+    "location": "湖南衡阳市老城区",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0446",
+    "name": "臨蒸",
+    "parent": "ch_p0132",
+    "prefecture": "湘東郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.922504,
+     26.608815
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0450",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0450",
+    "name": "新城",
+    "parent": "ch_p0132",
+    "prefecture": "湘東郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 574
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.922714,
+     26.609083
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41857",
+    "sourceStart": 575,
+    "sourceEnd": 588,
+    "sourceName": "新城縣",
+    "location": "湖南耒阳县北新市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0450",
+    "name": "新城",
+    "parent": "ch_p0132",
+    "prefecture": "湘東郡",
+    "regime": "chen",
+    "start": 575,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.922714,
+     26.609083
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41857",
+    "sourceStart": 575,
+    "sourceEnd": 588,
+    "sourceName": "新城縣",
+    "location": "湖南耒阳县北新市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0450",
+    "name": "新城",
+    "parent": "ch_p0132",
+    "prefecture": "湘東郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.140053,
+     27.475006
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0463",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "石脚现代村级地名匹配，较旧年CHGIS点约数公里；这说明同一乡镇地望范围，不证明古城精确位于现代村标签点。高平县省置时间有争议，旧点止501年。 本轮依588网页与通史保留该实体，以旧址配准作灰色探索点；未改变原CHGIS有效期。",
+    "sourcePage": 1427,
+    "radiusKm": 5,
+    "id": "ch_c0463",
+    "name": "高平",
+    "parent": "ch_p0134",
+    "prefecture": "邵陵郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.860327,
+     28.751662
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41748",
+    "sourceStart": 474,
+    "sourceEnd": 588,
+    "sourceName": "湘陰縣",
+    "location": "湖南湘阴县北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0467",
+    "name": "湘陰",
+    "parent": "ch_p0135",
+    "prefecture": "岳陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.860327,
+     28.751662
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41748",
+    "sourceStart": 474,
+    "sourceEnd": 588,
+    "sourceName": "湘陰縣",
+    "location": "湖南湘阴县北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0467",
+    "name": "湘陰",
+    "parent": "ch_p0135",
+    "prefecture": "岳陽郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.860327,
+     28.751662
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41748",
+    "sourceStart": 474,
+    "sourceEnd": 588,
+    "sourceName": "湘陰縣",
+    "location": "湖南湘阴县北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0467",
+    "name": "湘陰",
+    "parent": "ch_p0135",
+    "prefecture": "岳陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.351173,
+     24.375565
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43918",
+    "sourceStart": 557,
+    "sourceEnd": 605,
+    "sourceName": "綏越縣",
+    "location": "今广西锺山县东南凤翔镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0483",
+    "name": "綏越",
+    "parent": "ch_p0138",
+    "prefecture": "綏越郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.351173,
+     24.375565
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43918",
+    "sourceStart": 557,
+    "sourceEnd": 605,
+    "sourceName": "綏越縣",
+    "location": "今广西锺山县东南凤翔镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0483",
+    "name": "綏越",
+    "parent": "ch_p0138",
+    "prefecture": "綏越郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.191238,
+     24.22481
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43926",
+    "sourceStart": 479,
+    "sourceEnd": 605,
+    "sourceName": "蕩山縣",
+    "location": "今广西昭平县东巩桥乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0484",
+    "name": "蕩山",
+    "parent": "ch_p0139",
+    "prefecture": "樂梁郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.657654,
+     29.425806
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "905",
+    "sourceYear": 497,
+    "sourceName": "漊中县",
+    "sourcePage": 1433,
+    "reference": true,
+    "note": "《通史》1433頁引《方輿紀要》慈利縣漊中城，明記齊、梁天門郡縣沿革；南齊SHP 497年和CHGIS 263–556年點位同在慈利。",
+    "corroboratingId": "CHGIS V6 41931",
+    "id": "ch_c0501",
+    "name": "漊中",
+    "parent": "ch_p0145",
+    "prefecture": "天門郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.162369,
+     29.392685
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "929",
+    "sourceYear": 497,
+    "sourceName": "临澧县",
+    "reference": true,
+    "note": "南齊497年天門郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0502",
+    "name": "臨澧",
+    "parent": "ch_p0145",
+    "prefecture": "天門郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.13749,
+     30.07348
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "587",
+    "sourceYear": 497,
+    "sourceName": "孱陵县",
+    "reference": true,
+    "note": "南齊497年南平郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0503",
+    "name": "孱陵",
+    "parent": "ch_p0146",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.196545,
+     29.530963
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "908",
+    "sourceYear": 497,
+    "sourceName": "作唐县",
+    "reference": true,
+    "note": "南齊497年南平郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0504",
+    "name": "作唐",
+    "parent": "ch_p0146",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.22605,
+     30.05774
+    ]
+   },
+   "properties": {
+    "sourcePage": 1433,
+    "sourceEntity": "ch_c0535",
+    "source": "CHGIS V6 557–1627年・公安縣",
+    "sourceStart": 557,
+    "sourceEnd": 1627,
+    "sourceId": "43687",
+    "sourceYear": null,
+    "reference": false,
+    "note": "陳560年取南平郡屬武州，561年領於南荊州，568轉荊州。公安有CHGIS V6 557–1627年的同一治所。本年有效同名同級治所，經已配準本機構治所核對。",
+    "id": "ch_c0505",
+    "name": "公安",
+    "parent": "ch_p0146",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.12358,
+     29.43655
+    ]
+   },
+   "properties": {
+    "sourcePage": 1433,
+    "sourceEntity": "ch_c0519",
+    "source": "577年11月修訂GIS・源治所",
+    "sourceId": "ch_c0519",
+    "sourceYear": 577,
+    "reference": true,
+    "note": "南平郡560屬武州，561轉南荊州，568轉荊州。永安仍屬南平，參照577年定稿治所作約位。本轮批注、文献地望及现代位置配准 用户指定在南平郡范围补永安?。原书只有县目，采用南平已有作唐点近处作区域示意；没有独立治所证据，问号不可省略。。採源坐標，排字偏移另存。",
+    "id": "ch_c0507",
+    "name": "永安",
+    "parent": "ch_p0146",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.0982,
+     29.366264
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0525",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户安乡附近?批注作平氏区域灰点；县目及侨寄关系只能约束安乡附近，不采用河南桐柏原籍点。",
+    "sourcePage": 1435,
+    "radiusKm": 15,
+    "id": "ch_c0525",
+    "name": "平氏",
+    "parent": "ch_p0151",
+    "prefecture": "義陽郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.0982,
+     29.366264
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0525",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户安乡附近?批注作平氏区域灰点；县目及侨寄关系只能约束安乡附近，不采用河南桐柏原籍点。",
+    "sourcePage": 1435,
+    "radiusKm": 15,
+    "id": "ch_c0525",
+    "name": "平氏",
+    "parent": "ch_p0151",
+    "prefecture": "義陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.225158,
+     29.342553
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0526",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户安乡附近?批注作厥西区域灰点；尚无独立寄治地望，不采用北方同名或随郡阙西点。",
+    "sourcePage": 1436,
+    "radiusKm": 15,
+    "id": "ch_c0526",
+    "name": "厥西",
+    "parent": "ch_p0151",
+    "prefecture": "義陽郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.225158,
+     29.342553
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0526",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "按用户安乡附近?批注作厥西区域灰点；尚无独立寄治地望，不采用北方同名或随郡阙西点。",
+    "sourcePage": 1436,
+    "radiusKm": 15,
+    "id": "ch_c0526",
+    "name": "厥西",
+    "parent": "ch_p0151",
+    "prefecture": "義陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.38541,
+     30.321883
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0531",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户宜都附近?批注，在宜都郡既有夷道点近处作归化区域灰点。原书只证隋并宜昌，精确旧址不明；不得将图面示意当古治定点。",
+    "sourcePage": 1436,
+    "radiusKm": 15,
+    "id": "ch_c0531",
+    "name": "歸化",
+    "parent": "ch_p0152",
+    "prefecture": "宜都郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.503299,
+     30.314055
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0532",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户宜都附近?批注，在宜都郡既有夷道点近处作受陵区域灰点。原书只证隋并宜昌，精确旧址不明；保留问号。",
+    "sourcePage": 1437,
+    "radiusKm": 15,
+    "id": "ch_c0532",
+    "name": "受陵",
+    "parent": "ch_p0152",
+    "prefecture": "宜都郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.13749,
+     30.07348
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43697",
+    "sourceStart": 280,
+    "sourceEnd": 588,
+    "sourceName": "孱陵縣",
+    "location": "今湖北公安县西黄金口东北",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0533",
+    "name": "孱陵",
+    "parent": "ch_p0153",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 561,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.12358,
+     29.43655
+    ]
+   },
+   "properties": {
+    "sourcePage": 1437,
+    "sourceEntity": "ch_c0519",
+    "source": "577年11月修訂GIS・源治所",
+    "sourceId": "ch_c0519",
+    "sourceYear": 577,
+    "reference": true,
+    "note": "南平郡561年轉南荊州，568年轉荊州；《通史》明記諸縣隨郡。永安仍屬南平，參照577年定位。本轮批注、文献地望及现代位置配准 用户指定在南平郡范围补永安?。原书只有县目，采用南平已有作唐点近处作区域示意；没有独立治所证据，问号不可省略。。採源坐標，排字偏移另存。",
+    "id": "ch_c0537",
+    "name": "永安",
+    "parent": "ch_p0153",
+    "prefecture": "南平郡",
+    "regime": "chen",
+    "start": 561,
+    "end": 567
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.40462,
+     22.91132
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0542",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志惠州府陆安在海丰东南，以现代海城县城为方向参照向东南约10公里拟合。CHGIS陆安旧点在陆丰北大安，与该原书方向不同，本轮不采用。",
+    "sourcePage": 1439,
+    "radiusKm": 15,
+    "id": "ch_c0542",
+    "name": "陸安",
+    "parent": "ch_p0155",
+    "prefecture": "南海郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.40462,
+     22.91132
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0542",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志惠州府陆安在海丰东南，以现代海城县城为方向参照向东南约10公里拟合。CHGIS陆安旧点在陆丰北大安，与该原书方向不同，本轮不采用。",
+    "sourcePage": 1439,
+    "radiusKm": 15,
+    "id": "ch_c0542",
+    "name": "陸安",
+    "parent": "ch_p0155",
+    "prefecture": "南海郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.40462,
+     22.91132
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0542",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志惠州府陆安在海丰东南，以现代海城县城为方向参照向东南约10公里拟合。CHGIS陆安旧点在陆丰北大安，与该原书方向不同，本轮不采用。",
+    "sourcePage": 1439,
+    "radiusKm": 15,
+    "id": "ch_c0542",
+    "name": "陸安",
+    "parent": "ch_p0155",
+    "prefecture": "南海郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.72272,
+     24.1783
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0547",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志嘉应直隶州齐昌在兴宁县北，以现代兴宁县城北约3公里拟合。CHGIS旧齐昌在五华龙村，与该条不符，不采用。",
+    "sourcePage": 1440,
+    "radiusKm": 10,
+    "id": "ch_c0547",
+    "name": "齊昌",
+    "parent": "ch_p0156",
+    "prefecture": "東官郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.72272,
+     24.1783
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0547",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志嘉应直隶州齐昌在兴宁县北，以现代兴宁县城北约3公里拟合。CHGIS旧齐昌在五华龙村，与该条不符，不采用。",
+    "sourcePage": 1440,
+    "radiusKm": 10,
+    "id": "ch_c0547",
+    "name": "齊昌",
+    "parent": "ch_p0156",
+    "prefecture": "東官郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.72272,
+     24.1783
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0547",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依原书所引一统志嘉应直隶州齐昌在兴宁县北，以现代兴宁县城北约3公里拟合。CHGIS旧齐昌在五华龙村，与该条不符，不采用。",
+    "sourcePage": 1440,
+    "radiusKm": 10,
+    "id": "ch_c0547",
+    "name": "齊昌",
+    "parent": "ch_p0156",
+    "prefecture": "東官郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.699236,
+     24.215483
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42578",
+    "sourceStart": 403,
+    "sourceEnd": 589,
+    "sourceName": "興寧縣",
+    "location": "广东省兴宁县北龙田镇西三里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0549",
+    "name": "興寧",
+    "parent": "ch_p0156",
+    "prefecture": "東官郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.434074,
+     22.73229
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42316",
+    "sourceStart": 441,
+    "sourceEnd": 589,
+    "sourceName": "建寧縣",
+    "location": "广东省高明县西南城村",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，以本州郡及所属县点排除同名异地",
+    "id": "ch_c0560",
+    "name": "建寧",
+    "parent": "ch_p0159",
+    "prefecture": "宋隆郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.791288,
+     22.928088
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42321",
+    "sourceStart": 441,
+    "sourceEnd": 589,
+    "sourceName": "南安縣",
+    "location": "广东省高明县北南岸村",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，以本州郡及所属县点排除同名异地",
+    "id": "ch_c0565",
+    "name": "南安",
+    "parent": "ch_p0159",
+    "prefecture": "宋隆郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.085322,
+     24.480482
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0569",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书清远条称陈移清远郡治于翁源、故以为县；本轮同址展示清远县，借用已存在翁源点。590年以后的现代清远县点不倒用。",
+    "sourcePage": 1442,
+    "id": "ch_c0569",
+    "name": "清遠",
+    "parent": "ch_p0161",
+    "prefecture": "清遠郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.085322,
+     24.480482
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0569",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书清远条称陈移清远郡治于翁源、故以为县；本轮同址展示清远县，借用已存在翁源点。590年以后的现代清远县点不倒用。",
+    "sourcePage": 1442,
+    "id": "ch_c0569",
+    "name": "清遠",
+    "parent": "ch_p0161",
+    "prefecture": "清遠郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.673523,
+     23.113708
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42163",
+    "sourceStart": 479,
+    "sourceEnd": 589,
+    "sourceName": "懷安縣",
+    "location": "广东省惠东县西北梁化屯",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0580",
+    "name": "懷安",
+    "parent": "ch_p0163",
+    "prefecture": "梁化郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.313209,
+     23.804129
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40329",
+    "sourceStart": 413,
+    "sourceEnd": 591,
+    "sourceName": "綏安縣",
+    "location": "福建省诏安县东北梅州",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0583",
+    "name": "綏安",
+    "parent": "ch_p0164",
+    "prefecture": "義安郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.313209,
+     23.804129
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40329",
+    "sourceStart": 413,
+    "sourceEnd": 591,
+    "sourceName": "綏安縣",
+    "location": "福建省诏安县东北梅州",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0583",
+    "name": "綏安",
+    "parent": "ch_p0164",
+    "prefecture": "義安郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.926405,
+     22.362203
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0595",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书铜陵为龙潭改名，阳春县北八十里；CHGIS598年以后铜陵在阳春北潭龙村，方向及沿革可对应，借作陈县约位。",
+    "sourcePage": 1445,
+    "radiusKm": 10,
+    "id": "ch_c0595",
+    "name": "銅陵",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.926405,
+     22.362203
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0595",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书铜陵为龙潭改名，阳春县北八十里；CHGIS598年以后铜陵在阳春北潭龙村，方向及沿革可对应，借作陈县约位。",
+    "sourcePage": 1445,
+    "radiusKm": 10,
+    "id": "ch_c0595",
+    "name": "銅陵",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.261223,
+     22.740521
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0601",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书南兴在新兴县东北，晋末置、梁陈承之；CHGIS351—556南兴在新兴东北布龙村，按原书延续到陈作跨期同址拟合。",
+    "sourcePage": 1446,
+    "radiusKm": 10,
+    "id": "ch_c0601",
+    "name": "南興",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.261223,
+     22.740521
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0601",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书南兴在新兴县东北，晋末置、梁陈承之；CHGIS351—556南兴在新兴东北布龙村，按原书延续到陈作跨期同址拟合。",
+    "sourcePage": 1446,
+    "radiusKm": 10,
+    "id": "ch_c0601",
+    "name": "南興",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.312365,
+     22.689998
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0602",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书单牒在新兴县东二十五里；CHGIS351—501及621—635同名在新兴县东丹蝶村。按原书梁陈延续采用同址灰色约位。",
+    "sourcePage": 1446,
+    "radiusKm": 10,
+    "id": "ch_c0602",
+    "name": "單牒",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.312365,
+     22.689998
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0602",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书单牒在新兴县东二十五里；CHGIS351—501及621—635同名在新兴县东丹蝶村。按原书梁陈延续采用同址灰色约位。",
+    "sourcePage": 1446,
+    "radiusKm": 10,
+    "id": "ch_c0602",
+    "name": "單牒",
+    "parent": "ch_p0166",
+    "prefecture": "新寧郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.767434,
+     22.456458
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0607",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0607",
+    "name": "封平",
+    "parent": "ch_p0167",
+    "prefecture": "新會郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.767434,
+     22.456458
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0607",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0607",
+    "name": "封平",
+    "parent": "ch_p0167",
+    "prefecture": "新會郡",
+    "regime": "chen",
+    "start": 588,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.017957,
+     22.151756
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42387",
+    "sourceStart": 557,
+    "sourceEnd": 588,
+    "sourceName": "務德縣",
+    "location": "广东省高州县东北高州水库中",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0615",
+    "name": "務德",
+    "parent": "ch_p0168",
+    "prefecture": "高涼郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.017957,
+     22.151756
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42387",
+    "sourceStart": 557,
+    "sourceEnd": 588,
+    "sourceName": "務德縣",
+    "location": "广东省高州县东北高州水库中",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0615",
+    "name": "務德",
+    "parent": "ch_p0168",
+    "prefecture": "高涼郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.017957,
+     22.151756
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42387",
+    "sourceStart": 557,
+    "sourceEnd": 588,
+    "sourceName": "務德縣",
+    "location": "广东省高州县东北高州水库中",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0615",
+    "name": "務德",
+    "parent": "ch_p0168",
+    "prefecture": "高涼郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.017957,
+     22.151756
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42387",
+    "sourceStart": 557,
+    "sourceEnd": 588,
+    "sourceName": "務德縣",
+    "location": "广东省高州县东北高州水库中",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0615",
+    "name": "務德",
+    "parent": "ch_p0168",
+    "prefecture": "高涼郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.117912,
+     22.18585
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0618",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（三）海昌郡（558—588）——治海昌（今广东高州市东北）",
+    "sourcePage": 1448,
+    "id": "ch_c0618",
+    "name": "海昌",
+    "parent": "ch_p0170",
+    "prefecture": "海昌郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.117912,
+     22.18585
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0618",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（三）海昌郡（558—588）——治海昌（今广东高州市东北）",
+    "sourcePage": 1448,
+    "id": "ch_c0618",
+    "name": "海昌",
+    "parent": "ch_p0170",
+    "prefecture": "海昌郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.625313,
+     21.654028
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0646",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（二）高兴郡（558—588）——治高兴（今广东化州市）",
+    "sourcePage": 1452,
+    "id": "ch_c0646",
+    "name": "高興",
+    "parent": "ch_p0181",
+    "prefecture": "高興郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.625313,
+     21.654028
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0646",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（二）高兴郡（558—588）——治高兴（今广东化州市）",
+    "sourcePage": 1452,
+    "id": "ch_c0646",
+    "name": "高興",
+    "parent": "ch_p0181",
+    "prefecture": "高興郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.062891,
+     22.551252
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0666",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）定川郡（558—588）——治兴昌（今广西玉林市西南）",
+    "sourcePage": 1453,
+    "id": "ch_c0666",
+    "name": "興昌",
+    "parent": "ch_p0185",
+    "prefecture": "定川郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.062891,
+     22.551252
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0666",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）定川郡（558—588）——治兴昌（今广西玉林市西南）",
+    "sourcePage": 1453,
+    "id": "ch_c0666",
+    "name": "興昌",
+    "parent": "ch_p0185",
+    "prefecture": "定川郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.19004,
+     21.670145
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0668",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（六）百梁郡（558—588）——治百梁（今广西合浦县东北）",
+    "sourcePage": 1454,
+    "id": "ch_c0668",
+    "name": "百梁",
+    "parent": "ch_p0187",
+    "prefecture": "百梁郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.19004,
+     21.670145
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0668",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（六）百梁郡（558—588）——治百梁（今广西合浦县东北）",
+    "sourcePage": 1454,
+    "id": "ch_c0668",
+    "name": "百梁",
+    "parent": "ch_p0187",
+    "prefecture": "百梁郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.64973,
+     20.948994
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0669",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "新昌郡（558—588）——治嘉宁（今越南永富省白鹤县南凤州）",
+    "sourcePage": 1454,
+    "id": "ch_c0669",
+    "name": "嘉寧",
+    "parent": "ch_p0188",
+    "prefecture": "新昌郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.64973,
+     20.948994
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0669",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "新昌郡（558—588）——治嘉宁（今越南永富省白鹤县南凤州）",
+    "sourcePage": 1454,
+    "id": "ch_c0669",
+    "name": "嘉寧",
+    "parent": "ch_p0188",
+    "prefecture": "新昌郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.98515,
+     21.36964
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0719",
+    "sourceYear": 530,
+    "sourcePage": 1454,
+    "reference": true,
+    "note": "齊新昌郡領臨西，梁承之。《隋書·地理志》交趾郡安人縣條記舊曰臨西，開皇十八年改名。",
+    "liangId": "lc_0550",
+    "relatedPlates": [
+     "505-seat-0634",
+     "530-seat-0719"
+    ],
+    "id": "ch_c0675",
+    "name": "臨西",
+    "parent": "ch_p0188",
+    "prefecture": "新昌郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.53627,
+     23.537882
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "44246",
+    "sourceStart": 479,
+    "sourceEnd": 590,
+    "sourceName": "中留縣",
+    "location": "今广西武宣县西南禄新乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；原书明确中留或作中溜，并系武宣西南；CHGIS 44246 中留县479—590有效，今武宣西南禄新乡，时地吻合。",
+    "id": "ch_c0695",
+    "name": "中溜",
+    "parent": "ch_p0192",
+    "prefecture": "桂林郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.682457,
+     23.958056
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0696",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）韶阳郡（558—588）——治阳寿（今广西象州县）",
+    "sourcePage": 1457,
+    "id": "ch_c0696",
+    "name": "陽壽",
+    "parent": "ch_p0194",
+    "prefecture": "韶陽郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.682457,
+     23.958056
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0696",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）韶阳郡（558—588）——治阳寿（今广西象州县）",
+    "sourcePage": 1457,
+    "id": "ch_c0696",
+    "name": "陽壽",
+    "parent": "ch_p0194",
+    "prefecture": "韶陽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.522293,
+     23.845991
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0697",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书淮阳在象州西南、隋改阳宁；CHGIS590—597淮阳与598—606阳宁同在象州西南石龙镇，以原书陈代延续作同址推定。",
+    "sourcePage": 1457,
+    "radiusKm": 10,
+    "id": "ch_c0697",
+    "name": "淮陽",
+    "parent": "ch_p0194",
+    "prefecture": "韶陽郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.522293,
+     23.845991
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0697",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书淮阳在象州西南、隋改阳宁；CHGIS590—597淮阳与598—606阳宁同在象州西南石龙镇，以原书陈代延续作同址推定。",
+    "sourcePage": 1457,
+    "radiusKm": 10,
+    "id": "ch_c0697",
+    "name": "淮陽",
+    "parent": "ch_p0194",
+    "prefecture": "韶陽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.071693,
+     22.892843
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "683",
+    "sourceYear": 497,
+    "sourceName": "安广县",
+    "reference": true,
+    "note": "南齊497年晉興郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "ch_c0705",
+    "name": "安廣",
+    "parent": "ch_p0196",
+    "prefecture": "晉興郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.603417,
+     24.810209
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42238",
+    "sourceStart": -111,
+    "sourceEnd": 1911,
+    "sourceName": "曲江縣",
+    "location": "广东省韶关市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0709",
+    "name": "曲江",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.603417,
+     24.810209
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42238",
+    "sourceStart": -111,
+    "sourceEnd": 1911,
+    "sourceName": "曲江縣",
+    "location": "广东省韶关市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0709",
+    "name": "曲江",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.346794,
+     25.134874
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42242",
+    "sourceStart": 508,
+    "sourceEnd": 597,
+    "sourceName": "梁化縣",
+    "location": "广东省乐昌县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0710",
+    "name": "梁化",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.346794,
+     25.134874
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42242",
+    "sourceStart": 508,
+    "sourceEnd": 597,
+    "sourceName": "梁化縣",
+    "location": "广东省乐昌县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0710",
+    "name": "梁化",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.402077,
+     24.172937
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42258",
+    "sourceStart": 479,
+    "sourceEnd": 589,
+    "sourceName": "湞陽縣",
+    "location": "广东省英德县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0711",
+    "name": "湞陽",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.402077,
+     24.172937
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42258",
+    "sourceStart": 479,
+    "sourceEnd": 589,
+    "sourceName": "湞陽縣",
+    "location": "广东省英德县",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_c0711",
+    "name": "湞陽",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.013435,
+     25.30192
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42244",
+    "sourceStart": 508,
+    "sourceEnd": 591,
+    "sourceName": "平石縣",
+    "location": "广东省乐昌县西北老坪石",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0712",
+    "name": "平石",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.013435,
+     25.30192
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42244",
+    "sourceStart": 508,
+    "sourceEnd": 591,
+    "sourceName": "平石縣",
+    "location": "广东省乐昌县西北老坪石",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0712",
+    "name": "平石",
+    "parent": "ch_p0197",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.03466,
+     24.984046
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42593",
+    "sourceStart": 546,
+    "sourceEnd": 590,
+    "sourceName": "始興縣",
+    "location": "广东省始兴县西北七里铺",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0713",
+    "name": "始興",
+    "parent": "ch_p0198",
+    "prefecture": "安遠郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.03466,
+     24.984046
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42593",
+    "sourceStart": 546,
+    "sourceEnd": 590,
+    "sourceName": "始興縣",
+    "location": "广东省始兴县西北七里铺",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0713",
+    "name": "始興",
+    "parent": "ch_p0198",
+    "prefecture": "安遠郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.679765,
+     25.545517
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41707",
+    "sourceStart": 560,
+    "sourceEnd": 741,
+    "sourceName": "盧陽縣",
+    "location": "湖南汝城县驻地城关镇南城下",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0715",
+    "name": "盧陽",
+    "parent": "ch_p0199",
+    "prefecture": "盧陽郡",
+    "regime": "chen",
+    "start": 560,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.679765,
+     25.545517
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41707",
+    "sourceStart": 560,
+    "sourceEnd": 741,
+    "sourceName": "盧陽縣",
+    "location": "湖南汝城县驻地城关镇南城下",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0715",
+    "name": "盧陽",
+    "parent": "ch_p0199",
+    "prefecture": "盧陽郡",
+    "regime": "chen",
+    "start": 563,
+    "end": 573
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.555298,
+     24.09926
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0720",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（二）梁乐郡（558—588）——治梁乐（今广东阳山县南）",
+    "sourcePage": 1460,
+    "id": "ch_c0720",
+    "name": "梁樂",
+    "parent": "ch_p0201",
+    "prefecture": "梁樂郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.555298,
+     24.09926
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0720",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（二）梁乐郡（558—588）——治梁乐（今广东阳山县南）",
+    "sourcePage": 1460,
+    "id": "ch_c0720",
+    "name": "梁樂",
+    "parent": "ch_p0201",
+    "prefecture": "梁樂郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.176453,
+     24.694097
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0727",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）齐乐郡（558—588）——治熙平（今广东连山壮族瑶族自治县北）",
+    "sourcePage": 1461,
+    "id": "ch_c0727",
+    "name": "熙平",
+    "parent": "ch_p0203",
+    "prefecture": "齊樂郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.176453,
+     24.694097
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0727",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）齐乐郡（558—588）——治熙平（今广东连山壮族瑶族自治县北）",
+    "sourcePage": 1461,
+    "id": "ch_c0727",
+    "name": "熙平",
+    "parent": "ch_p0203",
+    "prefecture": "齊樂郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.478814,
+     24.822952
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0731",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0731",
+    "name": "馮乘",
+    "parent": "ch_p0204",
+    "prefecture": "臨賀郡",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.478814,
+     24.822952
+    ]
+   },
+   "properties": {
+    "source": "南陳562年修訂GIS縣治",
+    "sourceId": "ch_c0731",
+    "sourceYear": 562,
+    "note": "562年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0731",
+    "name": "馮乘",
+    "parent": "ch_p0204",
+    "prefecture": "臨賀郡",
+    "regime": "chen",
+    "start": 588,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.60354,
+     24.810606
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0736",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0736",
+    "name": "曲江",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.60354,
+     24.810606
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0736",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0736",
+    "name": "曲江",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.346905,
+     25.134489
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0737",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0737",
+    "name": "梁化",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.346905,
+     25.134489
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0737",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0737",
+    "name": "梁化",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.402222,
+     24.172713
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0738",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0738",
+    "name": "湞陽",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.402222,
+     24.172713
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0738",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0738",
+    "name": "湞陽",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.013188,
+     25.301848
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0739",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0739",
+    "name": "平石",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.013188,
+     25.301848
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0739",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0739",
+    "name": "平石",
+    "parent": "ch_p0205",
+    "prefecture": "始興郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.034289,
+     24.984162
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0740",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0740",
+    "name": "始興",
+    "parent": "ch_p0206",
+    "prefecture": "安遠郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.034289,
+     24.984162
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0740",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0740",
+    "name": "始興",
+    "parent": "ch_p0206",
+    "prefecture": "安遠郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.679715,
+     25.545909
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0742",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0742",
+    "name": "盧陽",
+    "parent": "ch_p0207",
+    "prefecture": "盧陽郡",
+    "regime": "chen",
+    "start": 574,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.679715,
+     25.545909
+    ]
+   },
+   "properties": {
+    "source": "南陳577年修訂GIS縣治",
+    "sourceId": "ch_c0742",
+    "sourceYear": 577,
+    "note": "577年修訂GIS之源治所坐標。",
+    "reference": true,
+    "id": "ch_c0742",
+    "name": "盧陽",
+    "parent": "ch_p0207",
+    "prefecture": "盧陽郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.777413,
+     24.916508
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43751",
+    "sourceStart": 542,
+    "sourceEnd": 589,
+    "sourceName": "梁化縣",
+    "location": "今广西永福县西南永安乡",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0746",
+    "name": "梁化",
+    "parent": "ch_p0210",
+    "prefecture": "梁化郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.58005,
+     22.60312
+    ]
+   },
+   "properties": {
+    "source": "梁505年校訂圖・原圖實繪治所",
+    "sourceId": "505-seat-0595",
+    "sourceYear": 505,
+    "sourcePage": 1467,
+    "reference": true,
+    "note": "齊廣熙郡領羅平，梁承之；《補陳志》卷四及《陳政區建置表》俱列羅平隸廣熙。505年梁圖有實繪縣治符號。",
+    "liangId": "lc_0472",
+    "relatedPlates": [
+     "505-seat-0595"
+    ],
+    "id": "ch_c0763",
+    "name": "羅平",
+    "parent": "ch_p0219",
+    "prefecture": "廣熙郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.28074,
+     22.90062
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0786",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1469页治永业今筋竹镇，原PDF定向核对。采用现代筋竹社区居民点作镇域约位，非古城遗址实测。",
+    "sourcePage": 1469,
+    "radiusKm": 5,
+    "id": "ch_c0786",
+    "name": "永業",
+    "parent": "ch_p0227",
+    "prefecture": "永業郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.28074,
+     22.90062
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0786",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1469页治永业今筋竹镇，原PDF定向核对。采用现代筋竹社区居民点作镇域约位，非古城遗址实测。",
+    "sourcePage": 1469,
+    "radiusKm": 5,
+    "id": "ch_c0786",
+    "name": "永業",
+    "parent": "ch_p0227",
+    "prefecture": "永業郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.466064,
+     23.306822
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0791",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书马度在贵县北、后改义山；CHGIS590—620马度与742年后义山同在今贵港西北东龙镇，借作陈县约位。现代资料另有山北说，精确古城仍未定。 原参考点在本郡面外约2.41像素，按本轮微移规则向内约2.81像素显示，原经纬度与投影像素单列保留。",
+    "sourcePage": 1470,
+    "radiusKm": 10,
+    "id": "ch_c0791",
+    "name": "馬度",
+    "parent": "ch_p0228",
+    "prefecture": "郁林郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.466064,
+     23.306822
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0791",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书马度在贵县北、后改义山；CHGIS590—620马度与742年后义山同在今贵港西北东龙镇，借作陈县约位。现代资料另有山北说，精确古城仍未定。 原参考点在本郡面外约2.41像素，按本轮微移规则向内约2.81像素显示，原经纬度与投影像素单列保留。",
+    "sourcePage": 1470,
+    "radiusKm": 10,
+    "id": "ch_c0791",
+    "name": "馬度",
+    "parent": "ch_p0228",
+    "prefecture": "郁林郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.259399,
+     22.679195
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0795",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）宁浦郡（558—588）——治宁浦（今广西横县西南七里，郁江南岸）",
+    "sourcePage": 1470,
+    "id": "ch_c0795",
+    "name": "寧浦",
+    "parent": "ch_p0231",
+    "prefecture": "寧浦郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.259399,
+     22.679195
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0795",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（四）宁浦郡（558—588）——治宁浦（今广西横县西南七里，郁江南岸）",
+    "sourcePage": 1470,
+    "id": "ch_c0795",
+    "name": "寧浦",
+    "parent": "ch_p0231",
+    "prefecture": "寧浦郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.419088,
+     22.739314
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0797",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（六）乐阳郡（558—588）——治平山（今广西横县东北郁江北岸）",
+    "sourcePage": 1471,
+    "id": "ch_c0797",
+    "name": "平山",
+    "parent": "ch_p0233",
+    "prefecture": "樂陽郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.419088,
+     22.739314
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0797",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（六）乐阳郡（558—588）——治平山（今广西横县东北郁江北岸）",
+    "sourcePage": 1471,
+    "id": "ch_c0797",
+    "name": "平山",
+    "parent": "ch_p0233",
+    "prefecture": "樂陽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.984398,
+     22.621063
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0798",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（七）岭山郡（558—588）——治岭山（今广西横县西郁江南岸）",
+    "sourcePage": 1471,
+    "id": "ch_c0798",
+    "name": "嶺山",
+    "parent": "ch_p0234",
+    "prefecture": "嶺山郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.984398,
+     22.621063
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0798",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（七）岭山郡（558—588）——治岭山（今广西横县西郁江南岸）",
+    "sourcePage": 1471,
+    "id": "ch_c0798",
+    "name": "嶺山",
+    "parent": "ch_p0234",
+    "prefecture": "嶺山郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.718775,
+     22.072723
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0799",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）宋寿郡（558—588）——治宋寿（今广西钦州市东北三十里，钦江西北岸）",
+    "sourcePage": 1472,
+    "id": "ch_c0799",
+    "name": "宋壽",
+    "parent": "ch_p0235",
+    "prefecture": "宋壽郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.718775,
+     22.072723
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0799",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）宋寿郡（558—588）——治宋寿（今广西钦州市东北三十里，钦江西北岸）",
+    "sourcePage": 1472,
+    "id": "ch_c0799",
+    "name": "宋壽",
+    "parent": "ch_p0235",
+    "prefecture": "宋壽郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.104701,
+     20.894069
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0818",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）交趾郡（558—588）——治龙编（今越南北宁省仙游县东）",
+    "sourcePage": 1475,
+    "id": "ch_c0818",
+    "name": "龍編",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.104701,
+     20.894069
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0818",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）交趾郡（558—588）——治龙编（今越南北宁省仙游县东）",
+    "sourcePage": 1475,
+    "id": "ch_c0818",
+    "name": "龍編",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86667,
+     21.11667
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0823",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "地名辞典将西于系东英古螺，采用现代古螺聚落坐标作区域候选；与平道、封溪历代改名关系仍未完全厘清。",
+    "sourcePage": 1475,
+    "radiusKm": 15,
+    "id": "ch_c0823",
+    "name": "西於",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86667,
+     21.11667
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0823",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "地名辞典将西于系东英古螺，采用现代古螺聚落坐标作区域候选；与平道、封溪历代改名关系仍未完全厘清。",
+    "sourcePage": 1475,
+    "radiusKm": 15,
+    "id": "ch_c0823",
+    "name": "西於",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.05112,
+     20.64637
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0827",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "方舆纪要朱鸢在交州府东南，后世沿革联系今兴安；只用兴安市代表点作区域候选，不以唐县表证明陈代精确古城。",
+    "sourcePage": 1475,
+    "radiusKm": 30,
+    "id": "ch_c0827",
+    "name": "朱鳶",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.05112,
+     20.64637
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0827",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "方舆纪要朱鸢在交州府东南，后世沿革联系今兴安；只用兴安市代表点作区域候选，不以唐县表证明陈代精确古城。",
+    "sourcePage": 1475,
+    "radiusKm": 30,
+    "id": "ch_c0827",
+    "name": "朱鳶",
+    "parent": "ch_p0241",
+    "prefecture": "交趾郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.84117,
+     21.0245
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0828",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1475页宋平郡治昌国今河内市。采用现代河内城市代表点作城域约位，不能据此认定古城具体城址。",
+    "sourcePage": 1475,
+    "radiusKm": 20,
+    "id": "ch_c0828",
+    "name": "昌國",
+    "parent": "ch_p0242",
+    "prefecture": "宋平郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.84117,
+     21.0245
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0828",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1475页宋平郡治昌国今河内市。采用现代河内城市代表点作城域约位，不能据此认定古城具体城址。",
+    "sourcePage": 1475,
+    "radiusKm": 20,
+    "id": "ch_c0828",
+    "name": "昌國",
+    "parent": "ch_p0242",
+    "prefecture": "宋平郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.46549,
+     21.27422
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0721",
+    "sourceYear": 530,
+    "sourcePage": 1475,
+    "reference": true,
+    "note": "《通史》1475頁武平郡治武定（今越南永富省永福縣東南平州）。《隋書·地理志》交趾郡隆平舊曰武定、置武平郡。梁圖此處為郡縣同治的高級符號，原圖OCR郡名作武定郡，年表校配為武平郡武定縣。採符號原點，以梁圖約位。",
+    "liangId": "lc_0567",
+    "relatedPlates": [
+     "505-seat-0636",
+     "530-seat-0721"
+    ],
+    "id": "ch_c0829",
+    "name": "武定",
+    "parent": "ch_p0243",
+    "prefecture": "武平郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.791181,
+     19.603783
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0834",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）九真郡（558—588）——治移风（今越南清化省清化市北马江南岸）",
+    "sourcePage": 1476,
+    "id": "ch_c0834",
+    "name": "移風",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.791181,
+     19.603783
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0834",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "（一）九真郡（558—588）——治移风（今越南清化省清化市北马江南岸）",
+    "sourcePage": 1476,
+    "id": "ch_c0834",
+    "name": "移風",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.72465,
+     19.84742
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0835",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "次级沿革资料将胥浦系清化东山北，以现代东山行政代表点向北约5公里为区域候选，未指认具体古城。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0835",
+    "name": "胥浦",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.72465,
+     19.84742
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0835",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "次级沿革资料将胥浦系清化东山北，以现代东山行政代表点向北约5公里为区域候选，未指认具体古城。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0835",
+    "name": "胥浦",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86,
+     19.88
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0836",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书据方舆判梁置日南；地名词典给清化东北地望但另记隋置。保留原书年代，仅借现代清化东北方向作区域候选。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0836",
+    "name": "日南",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86,
+     19.88
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0836",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书据方舆判梁置日南；地名词典给清化东北地望但另记隋置。保留原书年代，仅借现代清化东北方向作区域候选。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0836",
+    "name": "日南",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.76667,
+     19.7
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0837",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书所引方舆纪要记松原在清化府南，以现代清化南侧约11公里作方向候选。古府范围和现代城市不同，不能声称精确县治。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0837",
+    "name": "松原",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.76667,
+     19.7
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0837",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书所引方舆纪要记松原在清化府南，以现代清化南侧约11公里作方向候选。古府范围和现代城市不同，不能声称精确县治。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0837",
+    "name": "松原",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86667,
+     19.72
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0838",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书所引方舆记高安在清化府东南、隋改隆安，以现代清化东南方向约位，距离没有文献保证。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0838",
+    "name": "高安",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.86667,
+     19.72
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0838",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "原书所引方舆记高安在清化府东南、隋改隆安，以现代清化东南方向约位，距离没有文献保证。",
+    "sourcePage": 1476,
+    "radiusKm": 20,
+    "id": "ch_c0838",
+    "name": "高安",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.62548,
+     19.75754
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0738",
+    "sourceYear": 530,
+    "sourcePage": 1476,
+    "reference": true,
+    "note": "《讀史方輿紀要》清化府安順城條載吳置常樂屬九真、宋以後因之，隋開皇十六年改安順。梁、陳同為九真郡縣。",
+    "liangId": "lc_0554",
+    "relatedPlates": [
+     "505-seat-0654",
+     "530-seat-0738"
+    ],
+    "id": "ch_c0840",
+    "name": "常樂",
+    "parent": "ch_p0244",
+    "prefecture": "九真郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.66446,
+     18.237193
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0844",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "九德郡（558—588）——治九德（今越南义安省荣市）",
+    "sourcePage": 1477,
+    "id": "ch_c0844",
+    "name": "九德",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.66446,
+     18.237193
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0844",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "九德郡（558—588）——治九德（今越南义安省荣市）",
+    "sourcePage": 1477,
+    "id": "ch_c0844",
+    "name": "九德",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.29456,
+     18.94073
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0742",
+    "sourceYear": 530,
+    "sourcePage": 1477,
+    "reference": true,
+    "note": "齊九德郡領咸驩，梁承之；《隋書·地理志》日南郡仍領咸驩。與梁九德郡實繪縣治相合。",
+    "liangId": "lc_0571",
+    "relatedPlates": [
+     "505-seat-0658",
+     "530-seat-0742"
+    ],
+    "id": "ch_c0846",
+    "name": "咸驩",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.76,
+     18.6
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0847",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "地名词典将浦阳系荣市东南；蓝江两岸另有不同地望说。本轮只取荣市东南区域候选，不声称唯一古城。",
+    "sourcePage": 1477,
+    "radiusKm": 25,
+    "id": "ch_c0847",
+    "name": "浦陽",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.76,
+     18.6
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0847",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "地名词典将浦阳系荣市东南；蓝江两岸另有不同地望说。本轮只取荣市东南区域候选，不声称唯一古城。",
+    "sourcePage": 1477,
+    "radiusKm": 25,
+    "id": "ch_c0847",
+    "name": "浦陽",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.58659,
+     18.37035
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0746",
+    "sourceYear": 530,
+    "sourcePage": 1478,
+    "reference": true,
+    "note": "齊九德郡領越常。《讀史方輿紀要》又安府越裳廢縣條載晉復置仍屬九德，宋、齊因之，隋屬德州。《通史》以越裳為越常。",
+    "liangId": "lc_0573",
+    "relatedPlates": [
+     "505-seat-0662",
+     "530-seat-0746"
+    ],
+    "id": "ch_c0850",
+    "name": "越常",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.14401,
+     18.46128
+    ]
+   },
+   "properties": {
+    "source": "梁530年校訂圖・原圖實繪治所",
+    "sourceId": "530-seat-0745",
+    "sourceYear": 530,
+    "sourcePage": 1478,
+    "reference": true,
+    "note": "《讀史方輿紀要》又安府驩州城條載蕭梁置西安，隋開皇十八年改西安為廣安。梁、陳兩表俱屬九德郡。",
+    "liangId": "lc_0574",
+    "relatedPlates": [
+     "505-seat-0661",
+     "530-seat-0745"
+    ],
+    "id": "ch_c0851",
+    "name": "西安",
+    "parent": "ch_p0245",
+    "prefecture": "九德郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.727013,
+     29.844328
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "40740",
+    "sourceStart": 23,
+    "sourceEnd": 588,
+    "sourceName": "鄮县",
+    "location": "治今鄞县东宝幢乡鄮山附近",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；同年同级治所，行政面约束排除同名异地",
+    "id": "ch_c0901",
+    "name": "鄮",
+    "parent": "ch_p0007",
+    "prefecture": "會稽郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.93933,
+     29.92276
+    ]
+   },
+   "properties": {
+    "sourcePage": 1368,
+    "sourceEntity": "ch_c0907",
+    "source": "CHGIS V6",
+    "sourceStart": 23,
+    "sourceEnd": 588,
+    "sourceId": "41323",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "新安郡及屬縣562年由揚州轉東揚州；CHGIS V6 41323「黝縣」公元23–588年有效。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0906",
+    "name": "黟",
+    "parent": "ch_p0009",
+    "prefecture": "新安郡",
+    "regime": "chen",
+    "start": 558,
+    "end": 561
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.939329,
+     29.922756
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41323",
+    "sourceStart": 23,
+    "sourceEnd": 588,
+    "sourceName": "黝縣",
+    "location": "今安徽黟县东五里",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "ch_c0907",
+    "name": "黟",
+    "parent": "ch_p0018",
+    "prefecture": "新安郡",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.84,
+     18.41
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0908",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页利州治金宁今河静市西北。以现代河静105.90569,18.34282为方向原点向西北作约位，检查现代越南行政面及原德利明合用参考区；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0908",
+    "name": "金寧",
+    "parent": "ch_p0902",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.84,
+     18.41
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0908",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页利州治金宁今河静市西北。以现代河静105.90569,18.34282为方向原点向西北作约位，检查现代越南行政面及原德利明合用参考区；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0908",
+    "name": "金寧",
+    "parent": "ch_p0902",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.84,
+     18.41
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0908",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页利州治金宁今河静市西北。以现代河静105.90569,18.34282为方向原点向西北作约位，检查现代越南行政面及原德利明合用参考区；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0908",
+    "name": "金寧",
+    "parent": "ch_p0902",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.91,
+     18.25
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0909",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页明州治交谷今河静市以南。以现代河静105.90569,18.34282为方向原点向南作约位；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0909",
+    "name": "交谷",
+    "parent": "ch_p0903",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 559,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.91,
+     18.25
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0909",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页明州治交谷今河静市以南。以现代河静105.90569,18.34282为方向原点向南作约位；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0909",
+    "name": "交谷",
+    "parent": "ch_p0903",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 562,
+    "end": 562
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.91,
+     18.25
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_c0909",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "通史1474页明州治交谷今河静市以南。以现代河静105.90569,18.34282为方向原点向南作约位；距离仅为本轮显示拟合，文献未给里程。 新增图点另以既有九德郡治对现代荣市作局部平移配准，沿用旧参考图的相对位置；现代约位经纬度另存，不随图面平移改写。",
+    "sourcePage": 1474,
+    "radiusKm": 20,
+    "id": "ch_c0909",
+    "name": "交谷",
+    "parent": "ch_p0903",
+    "prefecture": "",
+    "regime": "chen",
+    "start": 577,
+    "end": 577
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.71407,
+     30.3457
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43717",
+    "sourceStart": 337,
+    "sourceEnd": 1911,
+    "sourceName": "松滋縣",
+    "location": "今湖北松滋县西北老城镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_p_manual_hedong_jing_c1",
+    "name": "松滋",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.71407,
+     30.3457
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43717",
+    "sourceStart": 337,
+    "sourceEnd": 1911,
+    "sourceName": "松滋縣",
+    "location": "今湖北松滋县西北老城镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "588年覆核圖治所對應同一縣實體；CHGIS588有效同级治所；所属州郡或所属县点约束",
+    "id": "ch_p_manual_hedong_jing_c1",
+    "name": "松滋",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.759028,
+     30.298397
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_p_manual_hedong_jing_q_qiao",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户松滋附近?批注示意侨谯县；只表达松滋附近寄治，保留下划线，不采用安徽原籍CHGIS点。",
+    "sourcePage": 1511,
+    "radiusKm": 15,
+    "id": "ch_p_manual_hedong_jing_q_qiao",
+    "name": "譙",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.759028,
+     30.298397
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_p_manual_hedong_jing_q_qiao",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户松滋附近?批注示意侨谯县；只表达松滋附近寄治，保留下划线，不采用安徽原籍CHGIS点。",
+    "sourcePage": 1511,
+    "radiusKm": 15,
+    "id": "ch_p_manual_hedong_jing_q_qiao",
+    "name": "譙",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.668344,
+     30.306226
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_p_manual_hedong_jing_q_wenxi",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户松滋附近?批注示意侨闻喜；只表达松滋附近寄治，保留下划线，不采用山西原籍CHGIS点。",
+    "sourcePage": 1511,
+    "radiusKm": 15,
+    "id": "ch_p_manual_hedong_jing_q_wenxi",
+    "name": "聞喜",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 568,
+    "end": 576
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.668344,
+     30.306226
+    ]
+   },
+   "properties": {
+    "source": "南陳588年覆核圖・文獻地望約位",
+    "sourceId": "ch_p_manual_hedong_jing_q_wenxi",
+    "sourceYear": 588,
+    "reference": true,
+    "note": "依用户松滋附近?批注示意侨闻喜；只表达松滋附近寄治，保留下划线，不采用山西原籍CHGIS点。",
+    "sourcePage": 1511,
+    "radiusKm": 15,
+    "id": "ch_p_manual_hedong_jing_q_wenxi",
+    "name": "聞喜",
+    "parent": "ch_p_manual_hedong_jing",
+    "prefecture": "河東郡",
+    "regime": "chen",
+    "start": 578,
+    "end": 587
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.162369,
+     29.392685
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "929",
+    "sourceYear": 497,
+    "sourceName": "临澧县",
+    "reference": true,
+    "note": "南齊497年天門郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "la_c0018",
+    "name": "臨澧",
+    "parent": "la_p0010",
+    "prefecture": "天門郡",
+    "regime": "later_liang",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.097656,
+     29.37126
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "932",
+    "sourceYear": 497,
+    "sourceName": "巴陵县",
+    "reference": true,
+    "note": "南齊497年巴陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "la_c0044",
+    "name": "巴陵",
+    "parent": "la_p0020",
+    "prefecture": "巴陵郡",
+    "regime": "later_liang",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.978134,
+     28.198198
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "879",
+    "sourceYear": 497,
+    "sourceName": "临湘县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "la_c0045",
+    "name": "臨湘",
+    "parent": "la_p0021",
+    "prefecture": "長沙郡",
+    "regime": "later_liang",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.494103,
+     27.668518
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "880",
+    "sourceYear": 497,
+    "sourceName": "醴陵县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "la_c0046",
+    "name": "醴陵",
+    "parent": "la_p0021",
+    "prefecture": "長沙郡",
+    "regime": "later_liang",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.165268,
+     27.489172
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "889",
+    "sourceYear": 497,
+    "sourceName": "建宁县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "la_c0048",
+    "name": "建寧",
+    "parent": "la_p0021",
+    "prefecture": "長沙郡",
+    "regime": "later_liang",
+    "start": 560,
+    "end": 560
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.978134,
+     28.198198
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "879",
+    "sourceYear": 497,
+    "sourceName": "临湘县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0001",
+    "name": "臨湘",
+    "parent": "wa_p0001",
+    "prefecture": "長沙郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.494103,
+     27.668518
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "880",
+    "sourceYear": 497,
+    "sourceName": "醴陵县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0002",
+    "name": "醴陵",
+    "parent": "wa_p0001",
+    "prefecture": "長沙郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.165268,
+     27.489172
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "889",
+    "sourceYear": 497,
+    "sourceName": "建宁县",
+    "reference": true,
+    "note": "南齊497年長沙郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0004",
+    "name": "建寧",
+    "parent": "wa_p0001",
+    "prefecture": "長沙郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.597038,
+     26.901617
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41843",
+    "sourceStart": 196,
+    "sourceEnd": 588,
+    "sourceName": "臨烝縣",
+    "location": "湖南衡阳市老城区",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "wa_c0005",
+    "name": "臨蒸",
+    "parent": "wa_p0002",
+    "prefecture": "湘東郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.940797,
+     26.50912
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "41851",
+    "sourceStart": 502,
+    "sourceEnd": 588,
+    "sourceName": "洡陽縣",
+    "location": "湖南耒阳县驻地东北大陂市",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "wa_c0007",
+    "name": "耒陽",
+    "parent": "wa_p0002",
+    "prefecture": "湘東郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.140053,
+     27.475006
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "924",
+    "sourceYear": 497,
+    "sourceName": "高平县",
+    "reference": true,
+    "note": "南齊497年邵陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0021",
+    "name": "高平",
+    "parent": "wa_p0004",
+    "prefecture": "邵陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.983025,
+     25.845577
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "42003",
+    "sourceStart": 222,
+    "sourceEnd": 588,
+    "sourceName": "舂陵縣",
+    "location": "湖南宁远县治北柏家坪镇",
+    "sourceYear": 588,
+    "reference": false,
+    "note": "同名縣與同名所屬郡、原郡面相合。588年覆核圖治所對應同一縣實體；完整同年原档、州郡语境与本县沿革交叉匹配；保留原字段而不改网页。",
+    "id": "wa_c0034",
+    "name": "春陵",
+    "parent": "wa_p0006",
+    "prefecture": "永陽郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.191238,
+     24.22481
+    ]
+   },
+   "properties": {
+    "source": "CHGIS V6",
+    "sourceId": "43926",
+    "sourceStart": 479,
+    "sourceEnd": 605,
+    "sourceName": "蕩山縣",
+    "location": "今广西昭平县东巩桥乡",
+    "sourceYear": null,
+    "reference": false,
+    "sourcePage": 1495,
+    "note": "《通史》1495頁樂梁郡治蕩山在今廣西賀州西南，入陳後同郡縣ch_c0484。齊圖FID 689、當年CHGIS縣點及陳588覆核同址。",
+    "id": "wa_c0035",
+    "name": "蕩山",
+    "parent": "wa_p0007",
+    "prefecture": "樂梁郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.6913,
+     29.034807
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "902",
+    "sourceYear": 497,
+    "sourceName": "临沅县",
+    "reference": true,
+    "note": "南齊497年武陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0048",
+    "name": "臨沅",
+    "parent": "wa_p0014",
+    "prefecture": "武陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.595299,
+     28.785906
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "903",
+    "sourceYear": 497,
+    "sourceName": "沅南县",
+    "reference": true,
+    "note": "南齊497年武陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0049",
+    "name": "沅南",
+    "parent": "wa_p0014",
+    "prefecture": "武陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.895735,
+     29.116982
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "901",
+    "sourceYear": 497,
+    "sourceName": "汉寿县",
+    "reference": true,
+    "note": "南齊497年武陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0050",
+    "name": "漢壽",
+    "parent": "wa_p0014",
+    "prefecture": "武陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.969971,
+     28.911768
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "904",
+    "sourceYear": 497,
+    "sourceName": "龙阳县",
+    "reference": true,
+    "note": "南齊497年武陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0051",
+    "name": "龍陽",
+    "parent": "wa_p0014",
+    "prefecture": "武陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.175915,
+     27.968268
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "893",
+    "sourceYear": 497,
+    "sourceName": "辰阳县",
+    "reference": true,
+    "note": "南齊497年武陵郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0052",
+    "name": "辰陽",
+    "parent": "wa_p0014",
+    "prefecture": "武陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.13749,
+     30.07348
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "587",
+    "sourceYear": 497,
+    "sourceName": "孱陵县",
+    "reference": true,
+    "note": "南齊497年南平郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0053",
+    "name": "孱陵",
+    "parent": "wa_p0015",
+    "prefecture": "南平郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.196545,
+     29.530963
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "908",
+    "sourceYear": 497,
+    "sourceName": "作唐县",
+    "reference": true,
+    "note": "南齊497年南平郡同名實土縣，陳年表仍屬此郡。縣治沿用作參考。",
+    "id": "wa_c0054",
+    "name": "作唐",
+    "parent": "wa_p0015",
+    "prefecture": "南平郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 558
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.29974,
+     30.83435
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "570",
+    "sourceYear": 497,
+    "sourceName": "霄城县",
+    "sourcePage": 1498,
+    "reference": true,
+    "note": "《通史》1498頁據《隋志》竟陵舊霄城，王琳竟陵郡治霄城；齊圖及南朝CHGIS在天門皂市一帶。",
+    "corroboratingId": "CHGIS V6 43590",
+    "id": "wa_c0061",
+    "name": "霄城",
+    "parent": "wa_p0017",
+    "prefecture": "競陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.34492,
+     31.14939
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "569",
+    "sourceYear": 497,
+    "sourceName": "新市县",
+    "sourcePage": 1498,
+    "reference": true,
+    "note": "《通史》1498頁考齊末竟陵郡新市、梁承之。採南齊縣點參照，後來改富水，不將原始有效期延長。",
+    "corroboratingId": "CHGIS V6 43585",
+    "id": "wa_c0062",
+    "name": "新市",
+    "parent": "wa_p0017",
+    "prefecture": "競陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.14898,
+     30.37761
+    ]
+   },
+   "properties": {
+    "source": "南齊497年SHP縣級治所",
+    "sourceId": "549",
+    "sourceYear": 497,
+    "sourceName": "云杜县",
+    "sourcePage": 1498,
+    "reference": true,
+    "note": "《通史》1498頁據齊末竟陵郡雲杜、梁承之。採南齊地圖所見縣治作參照，陳初確切城址仍待考。",
+    "corroboratingId": "CHGIS V6 43483",
+    "id": "wa_c0063",
+    "name": "雲杜",
+    "parent": "wa_p0017",
+    "prefecture": "競陵郡",
+    "regime": "wang_lin",
+    "start": 558,
+    "end": 559
+   }
+  }
+ ],
+ "exclusions": [
+  {
+   "id": "ch_c0278",
+   "start": 558,
+   "end": 567,
+   "note": "《通史》1392、1444頁兩條均以隋併龍溪為據。漳浦西南故城由義安郡綏安條具體定位；南安郡條保留隸屬異說，未另立縣治點。"
+  },
+  {
+   "id": "ch_c0156",
+   "start": 568,
+   "end": 588,
+   "note": "《通史》1392、1444頁兩條均以隋併龍溪為據。漳浦西南故城由義安郡綏安條具體定位；南安郡條保留隸屬異說，未另立縣治點。"
+  }
+ ],
+ "coverage": {
+  "557": {
+   "counties": 0,
+   "previouslyWithoutSeat": 0,
+   "addedToAnnual": 0,
+   "removedDuplicateSeats": 0,
+   "remainingWithoutSeat": 0,
+   "supplementedPlate": null
+  },
+  "558": {
+   "counties": 576,
+   "previouslyWithoutSeat": 177,
+   "addedToAnnual": 53,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 125,
+   "supplementedPlate": null
+  },
+  "559": {
+   "counties": 574,
+   "previouslyWithoutSeat": 155,
+   "addedToAnnual": 34,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 122,
+   "supplementedPlate": 88
+  },
+  "560": {
+   "counties": 583,
+   "previouslyWithoutSeat": 177,
+   "addedToAnnual": 60,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 118,
+   "supplementedPlate": null
+  },
+  "561": {
+   "counties": 583,
+   "previouslyWithoutSeat": 171,
+   "addedToAnnual": 55,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 117,
+   "supplementedPlate": null
+  },
+  "562": {
+   "counties": 583,
+   "previouslyWithoutSeat": 135,
+   "addedToAnnual": 21,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 115,
+   "supplementedPlate": 72
+  },
+  "563": {
+   "counties": 579,
+   "previouslyWithoutSeat": 153,
+   "addedToAnnual": 43,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 111,
+   "supplementedPlate": null
+  },
+  "564": {
+   "counties": 579,
+   "previouslyWithoutSeat": 153,
+   "addedToAnnual": 43,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 111,
+   "supplementedPlate": null
+  },
+  "565": {
+   "counties": 579,
+   "previouslyWithoutSeat": 153,
+   "addedToAnnual": 43,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 111,
+   "supplementedPlate": null
+  },
+  "566": {
+   "counties": 579,
+   "previouslyWithoutSeat": 153,
+   "addedToAnnual": 43,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 111,
+   "supplementedPlate": null
+  },
+  "567": {
+   "counties": 580,
+   "previouslyWithoutSeat": 154,
+   "addedToAnnual": 43,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 112,
+   "supplementedPlate": null
+  },
+  "568": {
+   "counties": 584,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "569": {
+   "counties": 584,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "570": {
+   "counties": 584,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "571": {
+   "counties": 592,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "572": {
+   "counties": 592,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "573": {
+   "counties": 612,
+   "previouslyWithoutSeat": 165,
+   "addedToAnnual": 45,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 121,
+   "supplementedPlate": null
+  },
+  "574": {
+   "counties": 683,
+   "previouslyWithoutSeat": 197,
+   "addedToAnnual": 52,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 146,
+   "supplementedPlate": null
+  },
+  "575": {
+   "counties": 689,
+   "previouslyWithoutSeat": 192,
+   "addedToAnnual": 47,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 146,
+   "supplementedPlate": null
+  },
+  "576": {
+   "counties": 689,
+   "previouslyWithoutSeat": 192,
+   "addedToAnnual": 47,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 146,
+   "supplementedPlate": null
+  },
+  "577": {
+   "counties": 692,
+   "previouslyWithoutSeat": 157,
+   "addedToAnnual": 13,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 145,
+   "supplementedPlate": 22
+  },
+  "578": {
+   "counties": 695,
+   "previouslyWithoutSeat": 194,
+   "addedToAnnual": 46,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 149,
+   "supplementedPlate": null
+  },
+  "579": {
+   "counties": 692,
+   "previouslyWithoutSeat": 192,
+   "addedToAnnual": 47,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 146,
+   "supplementedPlate": null
+  },
+  "580": {
+   "counties": 596,
+   "previouslyWithoutSeat": 154,
+   "addedToAnnual": 44,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 111,
+   "supplementedPlate": null
+  },
+  "581": {
+   "counties": 595,
+   "previouslyWithoutSeat": 147,
+   "addedToAnnual": 38,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "582": {
+   "counties": 595,
+   "previouslyWithoutSeat": 152,
+   "addedToAnnual": 40,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 113,
+   "supplementedPlate": null
+  },
+  "583": {
+   "counties": 594,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 39,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 113,
+   "supplementedPlate": null
+  },
+  "584": {
+   "counties": 594,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "585": {
+   "counties": 594,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "586": {
+   "counties": 594,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "587": {
+   "counties": 594,
+   "previouslyWithoutSeat": 151,
+   "addedToAnnual": 42,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 110,
+   "supplementedPlate": null
+  },
+  "588": {
+   "counties": 578,
+   "previouslyWithoutSeat": 117,
+   "addedToAnnual": 10,
+   "removedDuplicateSeats": 1,
+   "remainingWithoutSeat": 108,
+   "supplementedPlate": 10
+  }
+ }
+}

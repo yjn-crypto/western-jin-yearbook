@@ -188,16 +188,18 @@ window.RESEARCH_MAPS = [
     "polity": "陳",
     "title": "永定三年州郡縣與都督區圖",
     "file": "data/research-maps/map-559.svg",
-    "note": "十一月七日水系與沿江修訂版。河線參照太建四年原圖，揚州、南徐州河口段江線暫缺。",
-    "dynasty": "chen"
+    "note": "十一月七日水系與沿江修訂版。河線參照太建四年原圖，揚州、南徐州河口段江線暫缺。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "dynasty": "chen",
+    "revision": "20261207c"
   },
   {
     "year": 562,
     "polity": "陳",
     "title": "天嘉三年州郡縣與都督區圖",
     "file": "data/research-maps/map-562.svg",
-    "note": "十一月七日水系與沿江修訂版。太建四年原圖用作水系參考，州郡縣及督區採本年資料。",
-    "dynasty": "chen"
+    "note": "十一月七日水系與沿江修訂版。太建四年原圖用作水系參考，州郡縣及督區採本年資料。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "dynasty": "chen",
+    "revision": "20261207c"
   },
   {
     "year": 562,
@@ -245,7 +247,8 @@ window.RESEARCH_MAPS = [
     "dynasty": "chen",
     "title": "太建四年　四政權疆域與州郡縣封國",
     "file": "data/research-maps/chen-572-states.svg",
-    "note": "據原圖矢量母版去除高程底圖。ChinaXMap 四政權範圍，CHGIS 州郡縣與陳代封國注記。"
+    "note": "據原圖矢量母版去除高程底圖。ChinaXMap 四政權範圍，CHGIS 州郡縣與陳代封國注記。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "revision": "20261207c"
   },
   {
     "year": 572,
@@ -260,8 +263,9 @@ window.RESEARCH_MAPS = [
     "polity": "陳",
     "title": "太建九年州郡縣與都督區圖",
     "file": "data/research-maps/map-577.svg",
-    "note": "十一月七日水系與沿江修訂版，含江北州界及平州等處的局部修訂。",
-    "dynasty": "chen"
+    "note": "十一月七日水系與沿江修訂版，含江北州界及平州等處的局部修訂。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "dynasty": "chen",
+    "revision": "20261207c"
   },
   {
     "year": 577,
@@ -269,15 +273,17 @@ window.RESEARCH_MAPS = [
     "dynasty": "chen",
     "title": "太建九年　江淮局部圖",
     "file": "data/research-maps/chen-577-jianghuai.svg",
-    "note": "取自11月7日水系與沿江修訂定稿，西起義陽，東至海濱。可放大查看壽陽、鍾離、廣陵、建康一帶的治所、州郡界、都督區與水系。"
+    "note": "取自11月7日水系與沿江修訂定稿，西起義陽，東至海濱。可放大查看壽陽、鍾離、廣陵、建康一帶的治所、州郡界、都督區與水系。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "revision": "20261207c"
   },
   {
     "year": 588,
     "polity": "陳",
     "title": "禎明二年州郡縣與封國圖",
     "file": "data/research-maps/map-588.svg",
-    "note": "十一月十一日淡色封國版。藍線為現代水系參考。",
-    "dynasty": "chen"
+    "note": "十一月十一日淡色封國版。藍線為現代水系參考。 12月7日依逐縣核對結果補繪治所；文獻地望約位附問號。",
+    "dynasty": "chen",
+    "revision": "20261207c"
   },
   {
     "year": 604,

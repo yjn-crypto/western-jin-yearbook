@@ -23,7 +23,9 @@
 .registered-legend span { display: inline-flex; align-items: center; gap: .4em; }
 .registered-legend i { width: 19px; height: 0; border-top: 1.4px solid #6f604e; }
 .registered-legend .registered-reference { border-top-style: dashed; }
+.registered-legend .registered-dudu { border-top: 3px solid #a85a34; }
 .registered-legend .registered-seat { border: 1.3px solid #64412f; width: 6px; height: 6px; border-radius: 50%; background: #fffaf1; }
+.registered-legend .registered-inferred { background: transparent; border-color: #845743; }
 .registered-sources { margin: 1px 0 5px; color: var(--muted); font-size: .8rem; }
 .research-status { margin: 0; font-size: .85rem; }
 .research-surface { flex: 1 1 0; min-height: 60px; min-width: 0; overflow: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line); }
@@ -31,6 +33,13 @@
 .research-surface.is-panning { cursor: grabbing; user-select: none; }
 .research-image-wrap { display: grid; place-items: center; width: max-content; height: max-content; min-width: 100%; min-height: 100%; }
 .research-image-wrap img, .research-image-wrap .registered-map { display: block; max-width: none; height: auto; }
+.research-graphic { position: relative; width: max-content; }
+.plate-location { position: absolute; transform: translate(-50%, -50%); width: 16px; height: 16px; border: 3px solid #a82b48; background: #ffe28e88; border-radius: 50%; box-shadow: 0 0 0 2px white; pointer-events: none; }
+.plate-location span { position: absolute; left: 16px; top: -9px; padding: 1px 5px; border: 1px solid #a82b48; color: #662430; background: #fff5cf; white-space: nowrap; font-weight: bold; font-size: .9rem; }
+.research-location { margin: 2px 0 5px; font-size: .82rem; max-height: 5.5em; overflow: auto; }
+.research-location button, .chen-load-status button { color: var(--accent); font: inherit; cursor: pointer; }
+:where(button[data-chen-map-name]) { padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: inherit; }
+.results.text-map-link-enabled button[data-chen-map-name] { cursor: crosshair; }
 .research-viewer [hidden], .research-atlas [hidden] { display: none; }
 .research-note { font-size: .82rem; color: var(--muted); margin-top: 5px; max-height: 24%; overflow-y: auto; }
 .research-note summary { cursor: pointer; color: var(--accent); }

@@ -21,7 +21,7 @@
     if (!Object.hasOwn(extents, dynasty)) return Promise.resolve(null);
     if (!providers.has(dynasty)) {
       const script = document.createElement('script');
-      script.src = 'data/atlas-registration/' + dynasty + '.js';
+      script.src = 'data/atlas-registration/' + dynasty + '.js' + (dynasty === 'chen' ? '?v=20261207c' : '');
       const request = new Promise((resolve, reject) => {
         script.onload = () => {
           const provider = window.ATLAS_REGISTRATIONS?.[dynasty];
@@ -78,36 +78,68 @@
     const areas = levels.map(() => node('g'));
     const water = node('g');
     const boundaries = levels.map(() => node('g'));
+    const commands = node('g');
     const seats = levels.map(() => node('g'));
     const names = node('g', {'font-family':'"Songti TC","Noto Serif CJK TC",serif', 'dominant-baseline':'central', 'fill':'#342e25',
       'stroke':'#fffdf6', 'stroke-linejoin':'round', 'paint-order':'stroke', 'pointer-events':'none'});
-    svg.append(...areas, water, ...boundaries.slice().reverse(), ...seats.slice().reverse(), names);
+    svg.append(...areas, water, ...boundaries.slice().reverse(), commands, ...seats.slice().reverse(), names);
+    const isChen = dynasty === 'chen';
+    const entities = new Map();
+    const selection = node('g', {'pointer-events':'none', 'aria-hidden':'true'});
+    if (isChen) {
+      svg.append(selection);
+      svg.addEventListener('click', event => {
+        const id = event.target.closest('[data-chen-entity]')?.getAttribute('data-chen-entity');
+        if (id) svg.dispatchEvent(new CustomEvent('atlas-entity-select', {bubbles:true, detail:{id}}));
+      });
+    }
     const labels = [];
+    const visibleEntityLabels = new Map();
     const hasSeat = new Set();
     const candidates = [];
     const symbolRows = [];
     const byId = new Map(features.filter(f => f.properties.id).map(f => [f.properties.id, f.properties.name]));
+    function linkElement(element, id) {
+      element.setAttribute('data-chen-entity', id);
+      element.setAttribute('pointer-events', 'visiblePainted');
+      element.style.cursor = 'pointer';
+    }
     for (const f of features) {
       const {geometry:g, properties:p} = f;
       const rank = levels.indexOf(p.level);
       const title = noteFor(p, byId);
       const nameKey = [p.level, p.id || p.name, p.parent || ''].join('|');
+      const id = isChen && rank > 0 && (p.role === 'seat' || p.role === 'area') ? p.id : null;
+      if (id) {
+        if (!entities.has(id)) entities.set(id, {});
+        entities.get(id)[p.role] = f;
+      }
       if (p.role === 'seat' && g.type === 'Point') {
         const [x,y] = project(g.coordinates);
-        const circle = node('circle', {cx:x,cy:y,fill:rank >= 3 ? '#845743' : '#fffaf1', stroke:rank >= 3 ? '#845743' : '#64412f',
+        const solidCounty = rank === 3 && !(isChen && p.inferred);
+        const circle = node('circle', {cx:x,cy:y,fill:solidCounty ? '#845743' : '#fffaf1', stroke:rank >= 3 ? '#845743' : '#64412f',
           'stroke-width':rank <= 1 ? 1.3 : .8, 'vector-effect':'non-scaling-stroke'});
         circle.append(node('title', {}, title)); seats[rank].append(circle);
+        if (id) linkElement(circle, id);
         symbolRows.push({circle,rank});
-        if (p.name) { labels.push({x,y,rank,name:displayName(p.name),seat:true}); hasSeat.add(nameKey); }
+        if (p.name) { labels.push({x,y,rank,name:displayName(p.name),seat:true,id}); hasSeat.add(nameKey); }
         continue;
       }
       const d = window.JIN_MAP_VIEW.paths(g, project);
       if (!d) continue;
       const area = p.role === 'area';
       const isWater = p.role === 'water';
-      const group = isWater ? water : area ? areas[rank] : boundaries[rank];
+      const isCommand = p.role === 'dudu';
+      const group = isCommand ? commands : isWater ? water : area ? areas[rank] : boundaries[rank];
       const shape = node('path', {d, 'fill-rule':'evenodd','stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'});
-      if (isWater) {
+      if (id) {
+        linkElement(shape, id);
+        entities.get(id).path = d;
+      }
+      if (isCommand) {
+        shape.setAttribute('fill','none'); shape.setAttribute('stroke',p.color || '#99583e');
+        shape.setAttribute('stroke-width','2'); shape.setAttribute('stroke-opacity','.85');
+      } else if (isWater) {
         shape.setAttribute('fill', /Polygon/.test(g.type) ? '#cfdee3' : 'none');
         shape.setAttribute('stroke','#76a9bd'); shape.setAttribute('stroke-width','.7');
       } else {
@@ -115,7 +147,7 @@
         shape.setAttribute('stroke', area && p.color && rank < 2 ? '#736b53' : ['#585547','#6f604e','#988875','#aaa090'][rank]);
         shape.setAttribute('stroke-width', [1.6,1.1,.65,.45][rank]);
         if (p.status === 'reference') shape.setAttribute('stroke-dasharray','3 2');
-        if (p.name && area && rank < 3) candidates.push({geometry:g, rank, name:displayName(p.name), key:nameKey});
+        if (p.name && area && rank < 3) candidates.push({geometry:g, rank, name:displayName(p.name), key:nameKey, id});
       }
       if (title) shape.append(node('title', {}, title));
       group.append(shape);
@@ -126,11 +158,50 @@
       const pt = window.JIN_MAP_VIEW.interiorPoint(c.geometry);
       if (!pt) continue;
       const [x,y] = project(pt);
-      labels.push({x,y,rank:c.rank,name:c.name,seat:false});
+      labels.push({x,y,rank:c.rank,name:c.name,seat:false,id:c.id});
       labeledAreas.add(c.key);
     }
     labels.sort((a,b) => a.rank-b.rank || Number(b.seat)-Number(a.seat));
     let lastScale = 0, lastLevel = -1;
+    let selected = null;
+    function drawSelection() {
+      selection.replaceChildren();
+      if (!selected) return;
+      const {x,y,name,path,role} = selected;
+      if (path) selection.append(node('path', {d:path, fill:'#efa741', 'fill-opacity':'.16', 'fill-rule':'evenodd',
+        stroke:'#b44c14','stroke-width':2,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'}));
+      // Draw a ring only at an attested or inferred seat. The anchor used for a
+      // selected polygon without a seat is solely a position for its label.
+      if (role === 'seat') selection.append(node('circle', {cx:x,cy:y,r:7/lastScale,
+        fill:'none',stroke:'#b44c14','stroke-width':2.5,'vector-effect':'non-scaling-stroke'}));
+      const left = x > width * .8;
+      selection.append(node('text', {x:x+(left ? -10 : 10)/lastScale,y:y-8/lastScale,
+        'text-anchor':left ? 'end' : 'start','font-size':15/lastScale,'font-weight':'bold',
+        'font-family':'"Songti TC","Noto Serif CJK TC",serif',fill:'#89360b',stroke:'#fffaf1',
+        'stroke-width':3/lastScale,'stroke-linejoin':'round','paint-order':'stroke'},name));
+    }
+    function focusEntity(id) {
+      const previousLabel = selected && visibleEntityLabels.get(selected.id);
+      if (previousLabel) previousLabel.style.visibility = '';
+      const entity = entities.get(id);
+      const feature = entity?.seat || entity?.area;
+      selected = null;
+      if (feature) {
+        const p = feature.properties;
+        const coordinates = entity.seat ? feature.geometry.coordinates : window.JIN_MAP_VIEW.interiorPoint(feature.geometry);
+        if (coordinates) {
+          const [x,y] = project(coordinates);
+          selected = {id,x,y,path:entity.path,name:displayName(p.name),level:p.level,role:p.role,
+            source:p.source,sourceYear:p.sourceYear,status:p.status,inferred:Boolean(p.inferred),note:p.note};
+          const label = visibleEntityLabels.get(id);
+          if (label) label.style.visibility = 'hidden';
+        }
+      }
+      drawSelection();
+      if (!selected) return null;
+      const {x,y,path,...info} = selected;
+      return {...info,x:x/width,y:y/height};
+    }
     function setScale(scale, zoom = 1) {
       if (!(scale > 0)) return;
       const maxLevel = zoom > 7 ? 3 : zoom >= 3 ? 2 : 1;
@@ -139,6 +210,7 @@
       for (let rank=0; rank<seats.length; rank++) seats[rank].style.display = rank <= maxLevel ? '' : 'none';
       for (const {circle,rank} of symbolRows) if (rank <= maxLevel) circle.setAttribute('r', [3.4,2.9,2.1,1.5][rank]/scale);
       names.replaceChildren();
+      visibleEntityLabels.clear();
       const occupied = new Map();
       const cell = 36/scale;
       for (const label of labels) {
@@ -157,14 +229,25 @@
             for (let row=Math.floor(box[1]/cell); row<=Math.floor(box[3]/cell); row++) keys.push(col+','+row);
           if (keys.some(k => occupied.get(k)?.some(b => box[0]<b[2] && box[2]>b[0] && box[1]<b[3] && box[3]>b[1]))) continue;
           for (const k of keys) { if (!occupied.has(k)) occupied.set(k,[]); occupied.get(k).push(box); }
-          names.append(node('text', {x,y,'font-size':size,'stroke-width':2.4/scale,'font-weight':label.rank<=1 ? 'bold':'normal'},label.name));
+          const text = node('text', {x,y,'font-size':size,'stroke-width':2.4/scale,'font-weight':label.rank<=1 ? 'bold':'normal'},label.name);
+          if (label.id) {
+            linkElement(text, label.id);
+            visibleEntityLabels.set(label.id, text);
+            if (selected?.id === label.id) text.style.visibility = 'hidden';
+          }
+          names.append(text);
           break;
         }
       }
+      if (selected) drawSelection();
     }
     setScale(1,1);
-    return {svg, width, height, sources:data.sources || [], year:data.year, note:data.note || '', setScale,
-      legend:'圓點為治所，實線為年度界，虛線為原圖參照界。放大至 300% 顯示郡名，超過 700% 顯示縣名。'};
+    const hasDudu = features.some(f => f.properties.role === 'dudu');
+    const hasInferredSeats = isChen && features.some(f => f.properties.role === 'seat' && f.properties.level === 'county' && f.properties.inferred);
+    return {svg, width, height, sources:data.sources || [], year:data.year, note:data.note || '', setScale, focusEntity,
+      locationNote:id => data.seatNotes?.[id], hasDudu, hasInferredSeats,
+      legend:'圓點為治所，實線為年度界，虛線為原圖參照界。' + (hasInferredSeats ? '空心縣點為推定治所。' : '') + (hasDudu ? '較粗的彩色線標示都督區。' : '') +
+        '放大至 300% 顯示郡名，超過 700% 顯示縣名。'};
   }
 
   async function load(dynasty, year, snapshot) {

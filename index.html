@@ -7,7 +7,7 @@
   <meta name="description" content="依據《中國行政區劃通史》逐年重建漢魏六朝州郡縣，並附封國資料。">
   <link rel="stylesheet" href="style.css?v=20261020.reader4">
   <link rel="stylesheet" href="reader.css?v=20261207">
-  <link rel="stylesheet" href="research-maps.css?v=20261207">
+  <link rel="stylesheet" href="research-maps.css?v=20261207c">
 </head>
 <body data-theme="metal" data-layout="split" data-map-downloads="paused">
   <header class="site-header">
@@ -91,14 +91,14 @@
       <header class="year-map-heading">
         <div>
           <p class="year-map-kicker"><span class="section-number">01</span> 輿圖 · 按年閱覽</p>
-          <h2 id="yearMapTitle">公元588年隋陳疆域與州郡縣封國</h2>
+          <h2 id="yearMapTitle">年度政區圖</h2>
           <button id="showResearchMap" class="research-mode-button" type="button" hidden>返回本年編繪圖</button>
           <span id="registrationNotice" class="registered-sources" role="status" hidden></span>
         </div>
         <details class="map-downloads"><summary>匯出與下載</summary><div class="year-map-actions">
           <a id="yearMapUhd" download hidden>下載參考原圖</a>
-          <a id="yearMapCsv" href="data/chen-map-588.csv" download>下載588年 CSV</a>
-          <a id="yearMapGeoJson" href="data/chen-territories.geojson" download>下載史圖館分期疆域 GeoJSON</a>
+          <a id="yearMapCsv" download hidden>下載本年 CSV</a>
+          <a id="yearMapGeoJson" download hidden>下載本年 GeoJSON</a>
           <a id="liangMapReference555" href="assets/maps/reference/liang-555-max-chgis.png" target="_blank" hidden>555年參考原圖</a>
           <button id="yearMapExport" type="button">匯出當前年份 PNG</button>
         </div></details>
@@ -121,8 +121,8 @@
       </div>
       <div id="yearMapViewport" class="year-map-viewport" tabindex="0" role="region" aria-label="地圖瀏覽區" aria-describedby="yearMapZoomHelp">
         <div id="yearMapStage" class="year-map-stage">
-          <img id="yearMapImage" alt="公元588年隋陳疆域與州郡縣封國圖" loading="eager">
-          <svg id="yearMapOverlay" class="year-map-overlay" role="group" aria-label="588年州郡縣治所可點擊定位圖層"></svg>
+          <img id="yearMapImage" alt="" loading="eager">
+          <svg id="yearMapOverlay" class="year-map-overlay" role="group" aria-label="州郡縣治所定位圖層"></svg>
         </div>
       </div>
       <aside id="jinMapMinimap" class="jin-map-minimap" aria-label="西晉地圖定位" hidden>
@@ -134,7 +134,7 @@
       <p id="yearMapLegend" class="map-symbol-legend">◎ 州治　⊙ 郡治　● 縣治；範圍名較大且限於對應界內，治所名較小。封國文字及治所符號沿用正文當年封君色，未詳或顏色有歧義者為黑色。底圖填色表示政權，邊界線粗細表示層級；選中項以淡黃底與下劃線提示。</p>
       <p id="jinMapLegend" class="map-symbol-legend" hidden><span class="jin-boundary-key jin-province-key">州界</span>　<span class="jin-boundary-key jin-kingdom-key">國界</span>　<span class="jin-boundary-key jin-member-key">國內郡界</span>；彩色面表示郡級封國及縣王國擬合範圍，青灰底為底圖政區範圍，白色為底圖標明的其他政權；末期政區參考不等同西晉實際控制。◎ 州治　⊙ 郡治　● 縣治；同址只畫最高級治所，都城州治用黃色（洛陽至311年，312年不標，313年起長安）。304年據校對表標注，其他年份未見遷治者由304年推定；治所未詳的郡不標郡治。較大字為界內範圍名，小字為治所名。斜體、※表示封國資料推定，斜線填充或虛線表示範圍、歸屬推定。縣王國按所屬郡面積的1／轄縣數模擬，以曲線虛界表示；其他縣爵小字不表示占有整個行政縣。地圖研究與正文沿革有分歧時各自保留。</p>
       <div id="mapBoundaryResearch" class="map-symbol-legend" hidden></div>
-      <p id="yearMapNote" class="year-map-note">南陳州郡縣與封國按年繪製；指定年份的政權疆域改用史圖館地圖矢量化，其餘年份仍明示採 ChinaXMap 572 年斷面近似。</p>
+      <p id="yearMapNote" class="year-map-note"></p>
       </details>
     </section>
 
@@ -304,9 +304,6 @@
   <script src="data/chen-local-officials.js?v=20260907.1"></script>
   <script src="data/chen-588-supplement.js?v=20260913.2"></script>
   <script src="chen-person-formats.js?v=20260913.1"></script>
-  <script src="data/chen-map-corrections.js?v=20261001.1"></script>
-  <script src="data/chen-map-dynamic.js?v=20260811"></script>
-  <script src="data/chen-territories.js?v=20260824.4"></script>
   <script src="data/chen-qiao-prefaces.js?v=20260912.3"></script>
   <script src="data/eastern-jin-data.js?v=20261011.1"></script>
   <script src="data/liu-song-data.js?v=20261011.liusong1"></script>
@@ -322,10 +319,11 @@
   <script src="eastern-jin-map-view.js?v=20261011.2"></script>
   <script src="source-annotations.js?v=20260912.3"></script>
   <script src="governor-history.js?v=20260912.1"></script>
-  <script src="data/research-maps/catalog.js?v=20261207b"></script>
+  <script src="data/research-maps/catalog.js?v=20261207c"></script>
   <script src="data/atlas-registration/display-names.js?v=20261207"></script>
-  <script src="registered-map-view.js?v=20261207"></script>
-  <script src="research-maps.js?v=20261207"></script>
-  <script src="app.js?v=20261207"></script>
+  <script src="chen-plate-focus.js?v=20261207c"></script>
+  <script src="registered-map-view.js?v=20261207c"></script>
+  <script src="research-maps.js?v=20261207c"></script>
+  <script src="app.js?v=20261207c"></script>
 </body>
 </html>

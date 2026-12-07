@@ -1,6 +1,6 @@
 """Build the Chen annual WGS84 registration from the reviewed map and yearbook inputs.
 
-Run with Python 3.10+ and Shapely 2. The archive paths are supplied by the caller.
+Run with Python 3.10+, Shapely 2 and Node.js. The archive paths are supplied by the caller.
 The 558/569/572 sources are GeoJSON. The 570 source is the data object embedded
 in the CHGIS reading map. No downloads are performed by this builder.
 """
@@ -13,6 +13,8 @@ from shapely import set_precision
 import gzip
 import json
 import re
+import subprocess
+from xml.etree import ElementTree
 import argparse
 
 
@@ -44,6 +46,7 @@ def main(args):
     def dump(value):
         return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
     data = js(ROOT / 'chen-data.js')
+    evidence = read(args.county_evidence)
     annual = {}
     for y in range(557, 589):
         rows = {}
@@ -99,6 +102,9 @@ def main(args):
         if g is None:
             return
         p = dict(id=i, level=level, role=role, name=name, source=source, sourceYear=sourceyear or y)
+        row = annual.get(y, {}).get(i)
+        if row:
+            p.update(stateId=row['state'], regime=row['regime'])
         if color:
             p['color'] = color
         if note:
@@ -118,11 +124,44 @@ def main(args):
                 p = f['properties']
                 i = p['id']
                 if i not in annual[y]:
+                    # Keep this plate's own supplements distinct from dated yearbook entries.
+                    if not i.startswith(('map', 'source_')):
+                        continue
+                    level = 'state' if filename == 'state_display' else 'prefecture'
+                    if role == 'seat':
+                        level = p['kind'].split('-')[0]
+                    a = add(y, f['geometry'], f'plate-{y}-{i}', level, role, p['name'],
+                            f'{y}年修訂原圖補繪', True, note='本年定稿所收；未與當年年表條目建立對應。')
+                    if a is not None:
+                        features[a][1].update(archiveOnly=True, stateId=p.get('state_id'), parent=p.get('row_id') if level=='county' else p.get('state_id'))
                     continue
                 r = annual[y][i]
                 n = p.get('name') or r['name']
                 a = f'{y}年11月修訂GIS・' + ('源治所' if role == 'seat' else '修訂州郡面')
-                add(y, f['geometry'], i, r['level'], role, n, a, bool(p.get('inferred') or p.get('uncertain')), note='坐標採源治所；原圖供閱讀的符號位移另存。' if role == 'seat' else p.get('source'))
+                reference = bool(p.get('inferred') or p.get('uncertain'))
+                note = p.get('source')
+                source_id = None
+                if role == 'seat':
+                    raw = json.loads(p.get('point_source') or '{}')
+                    if isinstance(raw, list):
+                        exact = next((item for item in raw if key(item.get('name', '')) == key(n)), {})
+                        source_id = exact.get('id')
+                        note = '、'.join(str(item.get('source', '')) + ' ' + str(item.get('id', '')) for item in raw)
+                    elif isinstance(raw, dict):
+                        source_id = raw.get('source_id') or raw.get('reference_source_id')
+                        note = ' '.join(str(v) for v in (raw.get('source'), source_id, raw.get('reason') or raw.get('note') or raw.get('method')) if v)
+                        method = str(raw.get('method', ''))
+                        reference |= raw.get('source_class') == 'fitted' or bool(raw.get('uncertain')) or any(
+                            token in method for token in ('approximate', 'reference-seat', 'old-seat-reference', 'first-county-upgrade', 'first-prefecture-first-county')
+                        )
+                    note = (note or '本年原圖治所') + '。採源坐標，排字偏移另存。'
+                a = add(y, f['geometry'], i, r['level'], role, n, a, reference, note=note)
+                if source_id and a is not None:
+                    features[a][1]['sourceId'] = source_id
+        for f in fc(folder / 'dudu_regions_display.geojson'):
+            p = f['properties']
+            add(y, f['geometry'], f"dudu-{y}-{p['id']}", 'state', 'dudu', p['name'],
+                f'{y}年11月修訂都督區', note=f"{p.get('holder','')}　治所：{p.get('host_name','')}。")
         for f in fc(folder / 'polities_display.geojson'):
             reg = f['properties']['regime']
             (n, c) = regimes.get(reg, (reg, None))
@@ -148,13 +187,20 @@ def main(args):
         g = f['geometry']
         if point and i in originals:
             q = originals[i]['properties']['original_coordinate']
-            if 'CHGIS' not in str(originals[i]['properties'].get('source', '')):
-                continue
+            # The archival administrative file distinguishes source coordinates
+            # from points displaced for reading, including reviewed approximate sites.
             g = {'type': 'Point', 'coordinates': [q['longitude'], q['latitude']]}
         source = '588年禎明二年覆核GIS'
-        add(588, g, i, r['level'], 'seat' if point else 'area', p.get('displayName') or r['name'], source, bool(p.get('inferred') or p.get('uncertain')), note=p.get('reason') or p.get('source'), color=fief_colors.get(i) if not point else None)
-    # Resolve source-symbol positions only to a unique active name and level near an
-    # independently identified same-entity seat. Keep the rest in the original plate.
+        note = ' '.join(str(v) for v in (p.get('source'), p.get('source_id') or p.get('reference_source_id'), p.get('reason')) if v)
+        approx = bool(p.get('inferred') or p.get('uncertain') or p.get('source_class') == 'fitted')
+        a = add(588, g, i, r['level'], 'seat' if point else 'area', p.get('displayName') or r['name'], source, approx,
+                note=note, color=fief_colors.get(i) if not point else None)
+        if a is not None and (p.get('source_id') or p.get('reference_source_id')):
+            features[a][1]['sourceId'] = p.get('source_id') or p.get('reference_source_id')
+    for j, f in enumerate(fc(OLD / '参考河流_地理坐标.geojson')):
+        p = f['properties']
+        add(588, f['geometry'], f'588-river-{j}', 'polity', 'water', p.get('display_name') or '河流',
+            '588年定稿所附 Natural Earth 5.0.0 現代水系', True, note='現代河流位置，用於對照祯明二年原圖。')
     gis572 = REV / '陈572年原图GIS/gis'
     # Resolve source-symbol positions only to a unique active name and level near an
     # independently identified same-entity seat. Keep the rest in the original plate.
@@ -250,22 +296,79 @@ def main(args):
     for f in fc(ROOT / 'chen-territories.geojson'):
         p = f['properties']
         y = p['year']
-        if y in (558, 559, 562, 577) or (y == 569 and p['regime'] == '南陳'):
+        if y in (559, 562, 577) or (y == 569 and p['regime'] == '南陳'):
             continue
         add(y, f['geometry'], p['id'], 'polity', 'area', p['regime'], '史圖館年度政權參考・' + p['source_file'], p['year_relation'] != 'exact', p['source_year'], color='#ebdfcf' if p['regime'] == '南陳' else '#e1ddc9')
     cal = read(OLD / 'projection-calibration.json')['coefficients']
     def inverse(x, y):
         return [(x - cal['x_offset']) / cal['x_lon_scale'], degrees(2 * atan(exp((y - cal['y_offset']) / cal['y_mercator_scale'])) - pi / 2)]
+    # The three-feature ChinaXMap extract omits the Later Liang enclave.
+    # Restore its separately drawn outline from the four-polity finished plate.
+    plate = ElementTree.parse(ROOT / 'research-maps/chen-572-states.svg')
+    later_label = next(e for e in plate.iter() if e.get('class') == 'regime-label' and e.text == '後梁')
+    later_shape = next(e for e in plate.iter() if e.get('class') == 'regime' and e.get('fill') == '#9a83aa')
+    path = later_shape.get('d', '')
+    coordinates = [inverse(float(x), float(y)) for x,y in re.findall(r'[ML]([-0-9.]+),([-0-9.]+)', path)]
+    if path.count('M') != 1 or path.count('Z') != 1 or len(coordinates) < 3:
+        raise ValueError('Unexpected Later Liang boundary in the 572 plate')
+    ring = {'type':'Polygon', 'coordinates':[coordinates + [coordinates[0]]]}
+    label_point = inverse(float(later_label.get('x')), float(later_label.get('y')))
+    if not shape(ring).covers(shape({'type':'Point','coordinates':label_point})):
+        raise ValueError('Later Liang outline does not contain the label in the 572 plate')
+    add(572, ring, '572-later-liang', 'polity', 'area', '後梁', '572年四政權定稿・後梁疆域',
+        note='由同年四政權成圖的獨立後梁色面反算地理坐標。', color='#e2deec')
     dynamic = js(ROOT / 'chen-map-dynamic.js')
     chgis = defaultdict(list)
     for (field, level) in [('stateSeats', 'state'), ('prefSeats', 'prefecture'), ('countySeats', 'county')]:
         for p in dynamic[field]:
             xy = inverse(p['x'], p['y'])
             chgis[level, key(p['n'])].append((p, xy))
+    # Use the user-reviewed cross-level co-locations at their own date and place.
+    # Read the same JavaScript configuration as the website, without a second transcription.
+    node_program = "global.window={};require(process.argv[1]);console.log(JSON.stringify(window.CHEN_MAP_CORRECTIONS))"
+    corrections = json.loads(subprocess.check_output([args.node, '-e', node_program, str(ROOT / 'chen-map-corrections.js')]))
+    overrides = defaultdict(list)
+    suppressed = defaultdict(dict)
+    for entry in evidence.get('exclusions', []):
+        for year in range(entry['start'], entry['end'] + 1):
+            suppressed[year][entry['id']] = entry['note']
+    for e in corrections['seat_links']:
+        page = e['evidence']['book_page']
+        xy = inverse(e['x'], e['y'])
+        e = dict(id=e['entity_id'], parent=e.get('parent_id'), level=e['level'], name=e['name'], start=e['start'], end=e['end'],
+                 longitude=xy[0], latitude=xy[1], source=e['source'], sourceId=e['source_id'], reference=False,
+                 note=f"《中國行政區劃通史》頁{page}。"+e['reason'])
+        overrides[e['id']].append((e, True))
+    for feature in evidence['features']:
+        lon, lat = feature['geometry']['coordinates']
+        e = dict(feature['properties'], longitude=lon, latitude=lat)
+        overrides[e['id']].append((e, False))
+    def resolved_point(e, row):
+        cache_key = (row['id'], e['longitude'], e['latitude'], e['source'], e['start'], e['end'], e.get('sourceId'))
+        if cache_key not in namepool:
+            xy = [e['longitude'], e['latitude']]
+            g = geometry({'type':'Point', 'coordinates':xy})
+            properties = dict(id=row['id'],level=row['level'],name=row['name'],role='seat',
+                              stateId=row['state'],regime=row['regime'],source=e['source'],note=e['note'],
+                              sourceId=e.get('sourceId'), sourceYear=e.get('sourceYear'),
+                              evidenceStart=e['start'], evidenceEnd=e['end'])
+            for field in ('sourceStart', 'sourceEnd', 'sourceName', 'sourcePage', 'radiusKm', 'method'):
+                if e.get(field) is not None:
+                    properties[field] = e[field]
+            namepool[cache_key] = len(features)
+            features.append([g,properties,bool(e['reference'])])
+        return namepool[cache_key]
     ys = {}
     namepool = {}
     stats = {}
     def active(src, i, year, role, k):
+        p = features[k][1]
+        if role == 'area' and p.get('sourceId') is not None and any(
+            rule['action'] == 'hold' and rule['start'] <= year <= rule['end']
+            and str(rule['source_id']) == str(p['sourceId']) and key(rule['name']) == key(p['name'])
+            for rule in corrections.get('boundary_rules', [])
+        ):
+            return False
         a = annual[src][i]
         b = annual[year][i]
         if year == src:
@@ -275,17 +378,29 @@ def main(args):
         if role == 'area':
             if a['children'] != b['children'] or not a['children']:
                 return False
+            # A province with unchanged prefecture IDs can still gain/lose counties.
+            # Require unchanged membership throughout the entire borrowing interval.
+            lo, hi = sorted((src, year))
+            for at in range(lo, hi + 1):
+                interim = annual[at].get(i)
+                if not interim or interim['children'] != a['children']:
+                    return False
+                if a['level'] == 'state' and any(annual[at][j]['children'] != annual[src][j]['children'] for j in a['children']):
+                    return False
             if 'sourceStart' in features[k][1]:
                 return True
-            if any((min(src, year) < year0 <= max(src, year) for year0 in (560, 573, 579, 587))):
-                return False
-            return abs(src - year) <= 6
+            # Territorial breaks restrict borrowed historical outlines. Late Wu
+            # reorganization is checked by local membership, not as a countrywide break.
+            return not any(lo < boundary <= hi for boundary in (560, 573, 580))
         return True
     for (y, rows) in annual.items():
         selected = []
         for k in base[y]:
             p = features[k][1]
             selected.append([k, int(features[k][2] or p['sourceYear'] != y)])
+        if not any(features[item[0]][1]['role'] == 'water' for item in selected):
+            # Borrow only the hydrography. Do not bring 572's political control with it.
+            selected.extend([k, 1] for k in base[572] if features[k][1]['role'] == 'water')
         for (i, r) in rows.items():
             for role in ('seat', 'area'):
                 candidates = [(abs(source - y), source, k) for (source, k) in entities[i, role] if active(source, i, y, role, k) and features[k][1].get('sourceStart', -999) <= y <= features[k][1].get('sourceEnd', 9999)]
@@ -306,23 +421,50 @@ def main(args):
                             if h not in namepool:
                                 g = geometry({'type': 'Point', 'coordinates': xy})
                                 idx = len(features)
-                                features.append([g, dict(id=i, level=r['level'], role='seat', source=label, name=r['name'], note='本年有效同名同級治所，經已配準本機構治所核對。'), False])
+                                features.append([g, dict(id=i, level=r['level'], role='seat', stateId=r['state'], regime=r['regime'], source=label, sourceId=p['i'], sourceStart=p['b'], sourceEnd=p['e'], name=r['name'], note='本年有效同名同級治所，經已配準本機構治所核對。'), False])
                                 namepool[h] = idx
                             k = namepool[h]
                             source = y
                     if k is None and candidates:
                         (_, source, k) = candidates[0]
+                if role == 'seat':
+                    if i in suppressed[y]:
+                        continue
+                    for e, reviewed in overrides.get(i, []):
+                        if e['start'] <= y <= e['end'] and (not e.get('parent') or e['parent'] == r['parent']):
+                            if reviewed or k is None or features[k][2] or e.get('replaceExisting') or (not e['reference'] and source != y):
+                                k = resolved_point(e, r)
+                                source = y
+                                break
                 if k is None:
                     continue
                 title = features[k][1]['name'] if source == y and y in (559, 562, 577, 588) and (features[k][1].get('sourceYear') == y) else r['name']
                 selected.append([k, int(source != y or features[k][2]), title, r['parent']])
+        def props(item): return features[item[0]][1]
+        has_chen_boundary = any(props(item)['level'] == 'polity' and props(item)['name'] in ('陳','南陳') for item in selected)
+        if not has_chen_boundary:
+            # Some originals have no national outline. Colour the union of
+            # documented Chen administrative areas; leave gaps and other regimes blank.
+            units = [shape(geom[features[item[0]][0]]) for item in selected
+                     if props(item)['role'] == 'area' and props(item).get('regime') == 'chen'
+                     and not props(item).get('archiveOnly')]
+            if units:
+                covered = unary_union(units)
+                idx = add(y, mapping(covered), 'chen-admin-footprint', 'polity', 'area', '南陳已繪政區',
+                          '本年有效南陳州郡面合成', True, note='著色僅及已繪州郡，空白處缺乏界據。外緣含借自鄰年的政區界。', color='#ecdfcd')
+                if idx is not None:
+                    selected.insert(0, [idx, 1])
         ys[str(y)] = selected
-        stats[y] = dict(entities=len(rows), features=len(selected), seats=sum((features[item[0]][1]['role'] == 'seat' for item in selected)), areas=sum((features[item[0]][1]['role'] == 'area' for item in selected)), reference=sum((item[1] for item in selected)))
+        county_ids = {i for i,r in rows.items() if r['level']=='county' and r['regime']=='chen'}
+        county_seats = {props(item)['id'] for item in selected if props(item)['role']=='seat'} & county_ids
+        stats[y] = dict(entities=len(rows), features=len(selected), seats=sum(props(item)['role']=='seat' for item in selected),
+                        areas=sum(props(item)['role']=='area' for item in selected), reference=sum(item[1] for item in selected),
+                        chenCountyRows=len(county_ids), chenCountySeats=len(county_seats), unlocated=sorted(county_ids-county_seats))
     OUT.mkdir(exist_ok=True)
-    payload = {'features': features, 'geometry': geom, 'years': ys}
+    payload = {'features': features, 'geometry': geom, 'years': ys, 'seatNotes': suppressed}
     (OUT / 'chen-registration.json.gz').write_bytes(gzip.compress(dump(payload).encode(), compresslevel=8, mtime=0))
     if args.summary:
-        args.summary.write_text(json.dumps({'years': stats, 'archiveGeoReferences': len(geom), 'matched572OriginalSeats': len(seen572), 'source558And570': cloudcounts, 'notes': ['559/562/577修订、588原图、572单幅图独立配准。', '跨年州郡面必须实体、所属、阶段、直属单位均一致，借用历史图面的区间不跨560/573/579/587，并限距锚年六年；若CHGIS本身明载有效年限则按其期限核对。', '实土县治匹配本年CHGIS时要求同名同级、坐标距同一实体历史点不超过15公里。侨置只用同年明确锚点，未以原籍代替寄治。', '557年主表多起于558，保留实有材料。']}, ensure_ascii=False, indent=2) + '\n')
+        args.summary.write_text(json.dumps({'years': stats, 'archiveGeoReferences': len(geom), 'matched572OriginalSeats': len(seen572), 'source558And570': cloudcounts, 'notes': ['559/562/577修订、588原图、572单幅图独立配准。', '跨年借州郡面须同名属阶段且中间各年所属州郡县一致。历史图面不跨560、573、580分段。CHGIS有存续年代的州郡面同时核对其有效期。', '实土县治匹配本年CHGIS时要求同名同级、坐标距同一实体历史点不超过15公里。侨置只用同年明确锚点，未以原籍代替寄治。', '557年主表多起于558，保留实有材料。']}, ensure_ascii=False, indent=2) + '\n')
     print(f'Built {len(ys)} years with {len(geom)} shared geometries; {len(seen572)} matched seats from the 572 source.')
 
 
@@ -336,5 +478,7 @@ if __name__ == "__main__":
     parser.add_argument("--source570", type=Path, required=True, help="570 CHGIS map's JSON payload")
     parser.add_argument("--source572", type=Path, required=True, help="572 ChinaXMap political GeoJSON")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "data/atlas-registration")
+    parser.add_argument("--node", default="node", help="Node.js binary for the yearbook's reviewed location overrides")
+    parser.add_argument("--county-evidence", type=Path, default=Path(__file__).resolve().parents[1] / "data/atlas-registration/chen-county-seat-evidence.geojson")
     parser.add_argument("--summary", type=Path, help="Optional annual coverage report")
     main(parser.parse_args())

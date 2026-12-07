@@ -11,6 +11,8 @@
   let preferInteractive = false;
   let registeredViewport = null;
   let carryRegistration = false;
+  let pendingChenEntity = null;
+  const chenAnchorYears = new Set([559, 562, 572, 577, 588]);
 
   function fileName(map) {
     return map.file.split('/').pop();
@@ -30,6 +32,7 @@
   }
 
   function showInteractive() {
+    if (currentYearKey.startsWith('chen/')) return;
     preferInteractive = true;
     if (!mapPane.classList.contains('research-active')) return;
     mapPane.classList.remove('research-active');
@@ -40,7 +43,7 @@
     preferInteractive = false;
     homePanel.hidden = false;
     mapPane.classList.add('research-active');
-    homePanel.querySelector('.research-surface').focus({preventScroll: true});
+    homePanel.querySelector('.research-surface')?.focus({preventScroll: true});
   }
 
   function createViewer(panel, choices, initialMap, inYearbook) {
@@ -61,10 +64,13 @@
         <span><i class="registered-seat"></i>治所</span>
         <span><i class="registered-annual"></i>年度界</span>
         <span><i class="registered-reference"></i>原圖參照界</span>
+        <span data-dudu-key hidden><i class="registered-dudu"></i>都督區</span>
+        <span data-inferred-key hidden><i class="registered-seat registered-inferred"></i>推定縣治</span>
       </div>
       <p class="research-status" role="status"></p>
+      <p class="research-location" role="status" hidden></p>
       <div class="research-surface" role="region" aria-label="地圖，可用方向鍵平移" tabindex="0">
-        <div class="research-image-wrap"><img draggable="false" alt=""></div>
+        <div class="research-image-wrap"><div class="research-graphic"><img draggable="false" alt=""><span class="plate-location" aria-hidden="true" hidden><span></span></span></div></div>
       </div>
       <details class="research-note" hidden><summary>製圖說明</summary><p></p></details>`;
 
@@ -72,6 +78,9 @@
     const action = name => find('[data-action="' + name + '"]');
     const surface = find('.research-surface');
     const img = find('img');
+    const plateMarker = find('.plate-location');
+    const locationStatus = find('.research-location');
+    const chen = inYearbook && initialMap.dynasty === 'chen';
     const status = find('.research-status');
     const title = document.createElement(inYearbook ? 'h2' : 'h1');
     find('.research-heading').append(title);
@@ -90,7 +99,9 @@
       expanded.remove();
       action('fullscreen').textContent = '全螢幕';
     });
-    if (inYearbook) {
+    if (chen) {
+      actions.append(fullPage);
+    } else if (inYearbook) {
       const interactive = document.createElement('button');
       interactive.type = 'button';
       interactive.textContent = '互動圖與年表定位';
@@ -113,8 +124,10 @@
     let selected = initialMap;
     let zoom = 1;
     let drag = null;
+    let dragged = false;
     let pendingCenter = null;
     let manualSelection = false;
+    let focusRequest = 0;
 
     function rememberRegistration() {
       if (!selected.registration || !surface.clientWidth || !surface.clientHeight) return;
@@ -137,8 +150,9 @@
       const graphic = registration ? registration.svg : img;
       graphic.style.width = (width * scale) + 'px';
       if (registration) registration.setScale(scale, zoom);
-      if (registration && pendingCenter) {
+      if (pendingCenter && width && height) {
         const box = graphic.getBoundingClientRect(), view = surface.getBoundingClientRect();
+        if (!box.width || !box.height) return;
         surface.scrollLeft += box.left + pendingCenter.x * box.width - view.left - surface.clientWidth/2;
         surface.scrollTop += box.top + pendingCenter.y * box.height - view.top - surface.clientHeight/2;
         pendingCenter = null;
@@ -168,6 +182,10 @@
 
     function display(map) {
       rememberRegistration();
+      focusRequest++;
+      pendingCenter = null;
+      locationStatus.hidden = true;
+      plateMarker.hidden = true;
       selected.registration?.svg.remove();
       selected = map;
       select.value = String(choices.indexOf(map));
@@ -177,6 +195,8 @@
       if (!map.registration) fullPage.href = mapUrl(map);
       sourceLine.hidden = !map.registration;
       find('.registered-legend').hidden = !map.registration;
+      find('[data-dudu-key]').hidden = !map.registration?.hasDudu;
+      find('[data-inferred-key]').hidden = !map.registration?.hasInferredSeats;
       if (map.registration) {
         const sourceYears = map.registration.sources.map(s => [s.year ? s.year + '年' : '', s.title].filter(Boolean).join(' '));
         sourceLine.textContent = ['年表 ' + map.year + ' 年', sourceYears.length ? '配準依據 ' + sourceYears.join('、') : ''].filter(Boolean).join('　｜　');
@@ -194,7 +214,7 @@
       img.hidden = true;
       if (map.registration) {
         status.hidden = true;
-        find('.research-image-wrap').append(map.registration.svg);
+        find('.research-graphic').append(map.registration.svg);
         const saved = registeredViewport?.dynasty === map.dynasty ? registeredViewport : null;
         setZoom(saved?.zoom || 1);
         pendingCenter = saved;
@@ -206,8 +226,72 @@
       status.hidden = false;
       status.textContent = '正在載入地圖…';
       setZoom(1);
-      img.src = map.file;
+      img.src = map.revision ? map.file + '?v=' + encodeURIComponent(map.revision) : map.file;
     }
+
+    async function focusChenEntity(id, label) {
+      const request = ++focusRequest;
+      const registration = selected.registration;
+      let point;
+      plateMarker.hidden = true;
+      try {
+        point = registration ? registration.focusEntity(id) : await window.ChenPlateFocus.locate(selected.file, id);
+      } catch (error) {
+        if (request === focusRequest) {
+          locationStatus.hidden = false;
+          locationStatus.textContent = '圖上定位資料未能載入。請再點一次政區名稱。';
+        }
+        return;
+      }
+      if (request !== focusRequest) return;
+      locationStatus.hidden = false;
+      if (!point) {
+        const note = registration ? registration.locationNote?.(id) : await window.ChenPlateFocus.locationNote(selected.file, id);
+        if (request !== focusRequest) return;
+        locationStatus.textContent = (label || '此政區') + '在本圖尚無可定位的位置。' + (note || '');
+        const annual = !registration && choices.find(choice => choice.registration);
+        if (annual) {
+          const link = document.createElement('button');
+          link.type = 'button';
+          link.textContent = '在本年配準圖查看';
+          link.onclick = () => { display(annual); focusChenEntity(id, label); };
+          locationStatus.append(' ', link);
+        }
+        return;
+      }
+      const name = label || point.name;
+      const detail = [point.source, point.note].filter(Boolean).join(' · ');
+      const method = point.role === 'area' ? '政區範圍' : '治所';
+      locationStatus.textContent = name + ' · ' + method + (detail ? '　' + detail : '');
+      if (!registration) {
+        plateMarker.style.left = (100 * point.x) + '%';
+        plateMarker.style.top = (100 * point.y) + '%';
+        plateMarker.firstElementChild.textContent = name;
+        plateMarker.hidden = false;
+      }
+      setZoom(Math.max(zoom, point.level === 'county' ? 8 : point.level === 'prefecture' ? 3 : 2));
+      pendingCenter = point;
+      sizeImage();
+    }
+
+    if (chen) img.addEventListener('click', async event => {
+      if (dragged || selected.registration || !img.naturalWidth) return;
+      const box = img.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const x = (event.clientX - box.left) / box.width;
+      const y = (event.clientY - box.top) / box.height;
+      const request = ++focusRequest;
+      try {
+        const hit = await window.ChenPlateFocus.nearest(selected.file, x, y, 7/box.width, 7/box.height);
+        if (hit && request === focusRequest) {
+          viewer.dispatchEvent(new CustomEvent('atlas-entity-select', {bubbles: true, detail: hit}));
+        }
+      } catch {
+        if (request !== focusRequest) return;
+        locationStatus.hidden = false;
+        locationStatus.textContent = '圖上定位資料未能載入。請再點一次治所。';
+      }
+    });
 
     img.addEventListener('load', () => {
       if (selected.registration) return;
@@ -255,24 +339,40 @@
       setZoom(zoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX, event.clientY);
     }, {passive: false});
     surface.addEventListener('pointerdown', event => {
+      dragged = false;
       if (zoom === 1 || event.button || event.pointerType === 'touch') return;
       drag = {x: event.clientX, y: event.clientY, left: surface.scrollLeft, top: surface.scrollTop};
       surface.classList.add('is-panning');
-      surface.setPointerCapture(event.pointerId);
+      // Let clicks on SVG features reach the feature. Capture only after a drag starts.
+      drag.pointerId = event.pointerId;
+      if (!chen) surface.setPointerCapture(event.pointerId);
     });
     surface.addEventListener('pointermove', event => {
       if (!drag) return;
+      if (!surface.hasPointerCapture(event.pointerId)) {
+        if (Math.hypot(event.clientX-drag.x, event.clientY-drag.y) < 4) return;
+        dragged = true;
+        surface.setPointerCapture(event.pointerId);
+      }
       surface.scrollTo(drag.left - event.clientX + drag.x, drag.top - event.clientY + drag.y);
     });
-    surface.addEventListener('lostpointercapture', () => {
+    function finishPan() {
       drag = null;
       surface.classList.remove('is-panning');
+    }
+    surface.addEventListener('pointerup', finishPan);
+    surface.addEventListener('pointercancel', finishPan);
+    surface.addEventListener('pointerleave', () => {
+      if (drag && !surface.hasPointerCapture(drag.pointerId)) finishPan();
     });
+    surface.addEventListener('lostpointercapture', finishPan);
     const resize = new ResizeObserver(sizeImage);
     resize.observe(surface);
     display(initialMap);
     return {
+      focusChenEntity,
       close() {
+        focusRequest++;
         rememberRegistration();
         resize.disconnect();
         return Boolean(selected.registration && (manualSelection || zoom > 1));
@@ -292,39 +392,61 @@
     const previousDynasty = currentYearKey.split('/')[0];
     currentYearKey = key;
     registrationRequest = null;
+    pendingChenEntity = null;
+    const chen = dynasty === 'chen';
+    if (chen) keepInteractive = false;
     preferInteractive = keepInteractive;
     const matching = maps.filter(map => Number(map.year) === year && map.dynasty === dynasty);
     carryRegistration = Boolean(homeViewer?.close()) && previousDynasty === dynasty && !keepInteractive;
     if (previousDynasty !== dynasty) registeredViewport = null;
     homeViewer = null;
     homePanel.replaceChildren();
-    const show = matching.length > 0 && !keepInteractive;
+    const startWithPlate = matching.length && (!chen || chenAnchorYears.has(year));
+    const show = chen || (matching.length > 0 && !keepInteractive);
     mapPane.classList.toggle('research-active', show);
     homePanel.hidden = !show;
-    returnButton.hidden = !matching.length;
+    returnButton.hidden = chen || !matching.length;
     returnButton.textContent = '返回本年編繪圖';
     document.getElementById('registrationNotice').hidden = true;
-    if (matching.length) homeViewer = createViewer(homePanel, matching, matching[0], true);
+    if (startWithPlate) homeViewer = createViewer(homePanel, matching, matching[0], true);
   }
 
   async function registerYear(dynasty, year, snapshot, polity) {
     const key = dynasty + '/' + year;
     if (currentYearKey !== key || registrationRequest) return;
     const request = registrationRequest = {};
-    const notice = document.getElementById('registrationNotice');
+    const chen = dynasty === 'chen';
+    const notice = chen ? document.createElement('p') : document.getElementById('registrationNotice');
+    if (chen) {
+      notice.className = 'registered-sources chen-load-status';
+      notice.setAttribute('role','status');
+      homePanel.querySelector('.chen-load-status')?.remove();
+      homePanel.prepend(notice);
+      notice.hidden = true;
+    }
     if (!homeViewer) { notice.hidden = false; notice.textContent = '正在載入本年配準圖…'; }
     try {
       const registration = await window.RegisteredMapView.load(dynasty, year, snapshot);
       if (registrationRequest !== request) return;
       notice.hidden = true;
-      if (!registration) return;
+      if (!registration) {
+        if (chen) throw new Error('缺少本年南陳配準地圖');
+        return;
+      }
       const map = {dynasty, polity, year, title: year + '年州郡縣配準圖', registration,
         note: [registration.legend, registration.note].filter(Boolean).join(' ')};
-      if (homeViewer) homeViewer.add(map, carryRegistration && !preferInteractive);
+      if (homeViewer) homeViewer.add(map, !chen && carryRegistration && !preferInteractive);
       else {
-        homeViewer = createViewer(homePanel, [map], map, true);
+        const choices = chen ? [map, ...maps.filter(m => m.dynasty === dynasty && m.year === year)] : [map];
+        homeViewer = createViewer(homePanel, choices, map, true);
         homePanel.hidden = preferInteractive;
         mapPane.classList.toggle('research-active', !preferInteractive);
+      }
+      if (chen) {
+        notice.remove();
+        if (pendingChenEntity) homeViewer.focusChenEntity(...pendingChenEntity);
+        pendingChenEntity = null;
+        return;
       }
       returnButton.hidden = false;
       returnButton.textContent = '本年編繪圖與配準圖';
@@ -332,7 +454,14 @@
     } catch (error) {
       if (registrationRequest !== request) return;
       notice.hidden = false;
-      notice.textContent = '本年配準圖未能載入，可繼續使用互動圖。';
+      if (chen) {
+        notice.textContent = '本年配準圖未能載入。';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = '重新載入';
+        retry.onclick = () => registerYear(dynasty, year, snapshot, polity);
+        notice.append(' ', retry);
+      } else notice.textContent = '本年配準圖未能載入，可繼續使用互動圖。';
       registrationRequest = null;
       console.warn(error);
     }
@@ -340,6 +469,11 @@
 
   window.ResearchMaps = {
     selectYear, registerYear, showInteractive, showResearch,
+    focusChenEntity(id, label) {
+      if (!currentYearKey.startsWith('chen/')) return;
+      if (homeViewer) homeViewer.focusChenEntity(id, label);
+      else pendingChenEntity = [id, label];
+    },
     yearsFor: dynasty => new Set(maps.filter(map => map.dynasty === dynasty).map(map => Number(map.year)))
   };
 
