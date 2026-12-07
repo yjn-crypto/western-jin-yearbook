@@ -27,6 +27,14 @@ window.RESEARCH_MAPS = [
     "year": 304,
     "polity": "西晉",
     "dynasty": "western-jin",
+    "title": "永興元年　西晉州郡縣與封國全圖",
+    "file": "data/research-maps/western-jin-304-chgis.png",
+    "note": "依原繪圖程序、當時的年表及 CHGIS V4、V5、V6 資料重繪。圖中標示20個州名、162個郡級治所、1,040個縣級治所及105條封國封爵注記。年末疆域中的推定部分見圖例。"
+  },
+  {
+    "year": 304,
+    "polity": "西晉",
+    "dynasty": "western-jin",
     "title": "永興元年　西晉年末推定疆域與郡級治所",
     "file": "data/research-maps/western-jin-304-seats.svg",
     "note": "所用原表完整覆蓋183個郡級單位。顯示同年有效治所89處、異年同址73處；僅展示郡級，不含縣級。"
@@ -254,6 +262,14 @@ window.RESEARCH_MAPS = [
     "file": "data/research-maps/map-577.svg",
     "note": "十一月七日水系與沿江修訂版，含江北州界及平州等處的局部修訂。",
     "dynasty": "chen"
+  },
+  {
+    "year": 577,
+    "polity": "陳",
+    "dynasty": "chen",
+    "title": "太建九年　江淮局部圖",
+    "file": "data/research-maps/chen-577-jianghuai.svg",
+    "note": "取自11月7日水系與沿江修訂定稿，西起義陽，東至海濱。可放大查看壽陽、鍾離、廣陵、建康一帶的治所、州郡界、都督區與水系。"
   },
   {
     "year": 588,
