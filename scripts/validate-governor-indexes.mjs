@@ -28,21 +28,23 @@ const assignGovernorIndexes=vm.runInNewContext(`(${extractFunction(appSource,'as
 const southernPrefectureDisplayName=vm.runInNewContext(`(${extractFunction(appSource,'southernPrefectureDisplayName')})`);
 const mergeGovernorRecords=vm.runInNewContext(`(${extractFunction(appSource,'mergeGovernorRecords')})`);
 const appendGovernorExtra=vm.runInNewContext(`(${extractFunction(appSource,'appendGovernorExtra')})`,{
+  currentDynasty:{key:'chen'},
   normalizeName:(value)=>String(value||'').replace(/\s/g,''),
   mergeGovernorRecords
 });
 const coreGovernorStates=new Set(['揚州','江州','郢州','湘州','豫州','交州'].map((value)=>value.replace(/州$/,'')));
 const chooseGovernorTarget=vm.runInNewContext(`(${extractFunction(appSource,'chooseGovernorTarget')})`,{
+  currentDynasty:{key:'southern-liang'},
   normalizeName:(value)=>String(value||'').replace(/州$/,''),
   CORE_SOUTHERN_GOVERNOR_STATES:coreGovernorStates,
   governorStateContinuity:(state)=>state.continuity||0
 });
 const coreJiang={id:'liang_s0008',name:'江州',rows:Array(10),continuity:55,order:8};
 const emptyJiang={id:'liang_s0146',name:'江州',rows:[],continuity:1,order:146};
-assert.equal(chooseGovernorTarget([emptyJiang,coreJiang],{state:'江州'}),coreJiang,'正史江州應按大州與上下年連續性匹配，不得列入另見之州');
+assert.equal(chooseGovernorTarget([emptyJiang,coreJiang],{state:'江州',target_id:coreJiang.id}),coreJiang,'梁代江州應按已審定的政區ID匹配');
 const coreYing={id:'liang_s0058',name:'郢州',rows:Array(11),continuity:55,order:58};
 const emptyYing={id:'liang_s0034',name:'郢州',rows:[],continuity:2,order:34};
-assert.equal(chooseGovernorTarget([emptyYing,coreYing],{state:'郢州'}),coreYing,'正史郢州應按大州與上下年連續性匹配，不得列入另見之州');
+assert.equal(chooseGovernorTarget([emptyYing,coreYing],{state:'郢州',target_id:coreYing.id}),coreYing,'梁代郢州應按已審定的政區ID匹配');
 assert.equal(chooseGovernorTarget([{id:'a',name:'潼州',rows:[{}],continuity:2},{id:'b',name:'潼州',rows:[{}],continuity:2}],{state:'潼州'}),null,'非核心同名州缺乏上下文時不得強配');
 const sample=[
   {name:'揚州',group:'chen',governor:{}},
@@ -155,6 +157,7 @@ function mapNode() {
   return {
     attributes:{},dataset:{},children:[],style:{},classList:{toggle(){},add(){}},
     setAttribute(name,value){this.attributes[name]=String(value);},
+    removeAttribute(name){delete this.attributes[name];},
     appendChild(child){this.children.push(child);return child;},
     replaceChildren(...children){this.children=children;},
     get lastElementChild(){return this.children.at(-1);}
@@ -163,14 +166,14 @@ function mapNode() {
 const mapControls=new Map(),mapOverlay=mapNode(),mapLayouts=new WeakMap(),dynamicCalls=[];
 const mapContext=vm.createContext({
   window:chenContext.window,currentDynasty:{key:'chen'},currentMap:null,currentMapFeatures:[],
-  mapReadingMode:false,mapUhdLoaded:false,yearMapOverlay:mapOverlay,mapLabelLayouts:mapLayouts,
+  jinMapRequest:0,jinMapMinimap:mapNode(),mapReadingMode:false,yearMapOverlay:mapOverlay,mapLabelLayouts:mapLayouts,
   $:(id)=>{if(!mapControls.has(id))mapControls.set(id,mapNode());return mapControls.get(id);},
   svgNode:(tag,attributes={},text='')=>{const node=mapNode();node.tag=tag;node.textContent=text;for(const [name,value] of Object.entries(attributes))node.setAttribute(name,value);return node;},
   results:mapNode(),textMapLinkToggle:{checked:true},
   clearMapLinkHighlights(){},setMapReadingMode(){},resetMapView(){},
 });
-for(const name of ['yearMapPanel','textMapLinkControl','yearMapStage','yearMapImage','yearMapNote','yearMapUhd','yearMapCsv','yearMapGeoJson','yearMapExport','yearMapLoadUhd'])mapContext[name]=mapNode();
-for(const name of ['normalizeName','itemDisplayName','activeMapRecords','chenTerritoryFeature','chenTerritorySource','drawRegimes','mapDistance','chooseEntitySeat','resolveSnapshotFeatures','dynamicFiefLabels','snapshotFeatureForMapArea','appendHotspots','mapTerritoryLabelGuard','renderDynamicMap','renderYearMap']) {
+for(const name of ['yearMapPanel','textMapLinkControl','yearMapStage','yearMapImage','yearMapNote','yearMapUhd','yearMapCsv','yearMapGeoJson','yearMapExport'])mapContext[name]=mapNode();
+for(const name of ['normalizeName','itemDisplayName','activeMapRecords','chenTerritoryFeature','chenTerritorySource','drawRegimes','mapDistance','chooseEntitySeat','resolveSnapshotFeatures','dynamicFiefLabels','snapshotFeatureForMapArea','appendHotspots','mapTerritoryLabelGuard','appendMapSymbolLegend','mapSeatSymbol','chenFiefPersonColor','renderDynamicMap','renderYearMap']) {
   vm.runInContext(extractFunction(appSource,name),mapContext);
 }
 const renderDynamicMap=mapContext.renderDynamicMap;
@@ -182,7 +185,7 @@ for(const [year,expectedName] of [[587,'吳郡'],[588,'吳國']]) {
   assert.equal(dynamicCalls.at(-1)?.year,year,`${year}年必須經過動態地圖路徑`);
   assert.equal(dynamicCalls.at(-1)?.map,chenContext.window.CHEN_DYNAMIC_MAP,`${year}年必須使用共用年度地圖資料`);
   assert.equal(mapContext.currentMap.year,year);
-  assert.equal(mapContext.yearMapImage.src,chenContext.window.CHEN_DYNAMIC_MAP.base,`${year}年必須使用無內嵌文字的共用底圖`);
+  assert.equal(mapContext.yearMapImage.src,'assets/maps/liang-chen-coast.svg',`${year}年必須使用平面海岸底圖`);
   const feature=mapContext.currentMapFeatures.find(item=>item.entity_id===row.id);
   assert.ok(feature,`${year}年吳郡必須解析為可點擊政區`);
   assert.equal(feature.entity_id,row.id,'封國顯示名不得重寫當年政區的原ID');

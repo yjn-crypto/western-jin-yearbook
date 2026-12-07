@@ -46,7 +46,7 @@ body.reader-controls-hidden .control-panel { transform: translateY(calc(-100% - 
 .reader-resizing, .reader-resizing * { cursor: col-resize !important; user-select: none !important; }
 body:not([data-layout="split"]) .reader-divider { display: none; }
 /* 暫停地圖下載入口；移除此屬性即可恢復原有匯出功能。 */
-body[data-map-downloads="paused"] :is(.map-downloads, #jinBoundaryDownload, #yearMapLoadUhd) { display: none; }
+body[data-map-downloads="paused"] :is(.map-downloads, #jinBoundaryDownload) { display: none; }
 .map-pane, .text-pane { min-width: 0; }
 .map-pane[hidden], .text-pane[hidden], #researchNotes[hidden] { display: none; }
 .map-pane { position: sticky; top: 12px; }
@@ -54,6 +54,8 @@ body[data-map-downloads="paused"] :is(.map-downloads, #jinBoundaryDownload, #yea
 .year-map-panel[hidden] { display: none; }
 .year-map-heading { align-items: start; gap: 10px; }
 .year-map-heading > div:first-child { min-width: 0; }
+.research-index-link { color: var(--accent); text-underline-offset: .22em; }
+.research-index-link { font-size: .84rem; white-space: nowrap; }
 .year-map-heading h2 { font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
 .year-map-kicker { font-size: .7rem; letter-spacing: .12em; margin-bottom: 7px; }
 .section-number { font-family: Georgia, serif; font-style: italic; color: var(--accent); margin-right: 8px; font-size: .9rem; letter-spacing: 0; }

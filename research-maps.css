@@ -1,0 +1,51 @@
+.research-atlas { max-width: 1180px; min-height: 100vh; padding: 16px clamp(14px, 3vw, 48px) 32px; }
+.atlas-navigation, .research-atlas .research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.atlas-navigation { padding-bottom: 10px; font-size: .88rem; }
+.atlas-navigation a, .atlas-entries a, .research-viewer a { color: var(--accent); text-underline-offset: .22em; }
+.atlas-entries { margin: 16px 0; padding: 0; list-style: none; border-top: 2px solid var(--accent); }
+.atlas-entries li { display: grid; grid-template-columns: 5em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.atlas-entries .atlas-year { font-variant-numeric: tabular-nums; color: var(--muted); }
+.research-mode-button, .research-actions button, .research-actions select {
+  color: var(--accent); background: var(--paper-2); border: 1px solid var(--line);
+  padding: 4px 9px; font: inherit; line-height: 1.4; cursor: pointer;
+}
+.research-mode-button { margin: 5px 0 2px; font-size: .82rem; }
+.research-viewer :is(button, a, select, summary, [tabindex]):focus-visible, .research-mode-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.research-actions button:disabled { opacity: .45; cursor: default; }
+.research-viewer { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; background: var(--paper-2); }
+.research-heading { margin: 0 0 5px; }
+.research-heading p { margin: 0 0 3px; color: var(--muted); font-size: .76rem; }
+.research-heading :is(h1,h2) { margin: 0; font-size: clamp(1rem, 1.5vw, 1.4rem); color: var(--accent); letter-spacing: .035em; line-height: 1.45; }
+.research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; padding: 6px 0 9px; font-size: .8rem; }
+.research-actions select { width: auto; max-width: 100%; min-height: 0; }
+.research-actions output { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.registered-legend { display: flex; flex-wrap: wrap; gap: .3em 1.3em; font-size: .75rem; color: #534b40; margin-bottom: 4px; }
+.registered-legend span { display: inline-flex; align-items: center; gap: .4em; }
+.registered-legend i { width: 19px; height: 0; border-top: 1.4px solid #6f604e; }
+.registered-legend .registered-reference { border-top-style: dashed; }
+.registered-legend .registered-seat { border: 1.3px solid #64412f; width: 6px; height: 6px; border-radius: 50%; background: #fffaf1; }
+.registered-sources { margin: 1px 0 5px; color: var(--muted); font-size: .8rem; }
+.research-status { margin: 0; font-size: .85rem; }
+.research-surface { flex: 1 1 0; min-height: 60px; min-width: 0; overflow: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line); }
+.research-surface[data-zoomed] { cursor: grab; }
+.research-surface.is-panning { cursor: grabbing; user-select: none; }
+.research-image-wrap { display: grid; place-items: center; width: max-content; height: max-content; min-width: 100%; min-height: 100%; }
+.research-image-wrap img, .research-image-wrap .registered-map { display: block; max-width: none; height: auto; }
+.research-viewer [hidden], .research-atlas [hidden] { display: none; }
+.research-note { font-size: .82rem; color: var(--muted); margin-top: 5px; max-height: 24%; overflow-y: auto; }
+.research-note summary { cursor: pointer; color: var(--accent); }
+.research-note p { margin: 4px 0 0; }
+.research-expanded[open] {
+  display: flex; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 8px 14px; border: 0; background: var(--paper-2); color: var(--ink);
+}
+.research-viewer:fullscreen { height: 100%; width: 100%; padding: 8px 14px; }
+.research-atlas.is-viewing { height: 100vh; height: 100dvh; min-height: 0; max-width: none; display: flex; flex-direction: column; padding-bottom: 10px; }
+#atlasMap:not([hidden]) { display: flex; flex: 1; min-height: 0; }
+#atlasMap .research-viewer { padding: 10px; border-top: 2px solid var(--accent); }
+#mapPane.research-active > #yearMapPanel { display: none; }
+@media (max-width: 560px) {
+  .research-atlas { padding-inline: 10px; }
+  .research-actions { gap: 5px; }
+  .research-actions select { flex-basis: 100%; font-size: .8rem; }
+}

@@ -52,7 +52,6 @@
   const jinMapMinimap = $('jinMapMinimap');
   const jinMapMinimapSvg = $('jinMapMinimapSvg');
   const jinMapMinimapWindow = $('jinMapMinimapWindow');
-  const yearMapLoadUhd = $('yearMapLoadUhd');
   const yearMapUhd = $('yearMapUhd');
   const yearMapCsv = $('yearMapCsv');
   const yearMapGeoJson = $('yearMapGeoJson');
@@ -82,7 +81,6 @@
   let mapReadingMode = false;
   let mapReadingReturnFocus = null;
   const mapReadingInertNodes = new Map();
-  let mapUhdLoaded = false;
   let mapDrag = null;
   let modalReturnFocus = null;
   const initialParams = new URLSearchParams(window.location.search);
@@ -1874,6 +1872,7 @@
     if (yearMapPanel.hidden) return;
     const feature=mapFeatureById(entityId);
     if (!feature) return;
+    window.ResearchMaps.showInteractive();
     if(readerLayout==='text')setReaderLayout('split');
     ensureMapLabelVisible(feature.level);selectMapKey(`entity:${entityId}`);
     const stageWidth=yearMapStage.clientWidth,stageHeight=yearMapStage.clientHeight;
@@ -2433,7 +2432,7 @@
     const root=yearMapOverlay;
     root.replaceChildren();
     root.appendChild(svgNode('text',{x:650,y:92,class:'dynamic-map-title'},`公元${year}年　南陳與同時期政權州郡縣封國`));
-    root.appendChild(svgNode('text',{x:650,y:145,class:'dynamic-map-subtitle'},`共用地形：CHGIS DEM　｜　行政點面：CHGIS V6＋V4／V5補充　｜　政權疆域：${chenTerritorySource(year)}`));
+    root.appendChild(svgNode('text',{x:650,y:145,class:'dynamic-map-subtitle'},`行政點面：CHGIS V6＋V4／V5補充　｜　政權疆域：${chenTerritorySource(year)}`));
     appendMapSymbolLegend(root);
     drawRegimes(year,root,map);
     for(const area of stateAreas) {
@@ -2598,11 +2597,6 @@
     mapZoom=1;yearMapViewport.scrollLeft=0;yearMapViewport.scrollTop=0;applyMapZoom(1);
   }
 
-  function load588Uhd() {
-    if(currentMap?.year!==588)return;
-    const link=document.createElement('a');link.href=currentMap.uhd;link.download='588年_隋陳州郡縣封國地形圖_超高清.png';link.click();
-  }
-
   function syncJinBoundaryControls() {
     const available=currentDynasty.key==='western-jin'&&!!currentMap;
     $('jinBoundaryView').hidden=!available;
@@ -2650,7 +2644,7 @@
     $('mapBoundaryResearch').hidden=true;$('liangMapMissing').hidden=true;$('liangMapReference555').hidden=true;
     yearMapPanel.hidden=false;textMapLinkControl.hidden=false;
     results.classList.toggle('text-map-link-enabled',Boolean(textMapLinkToggle.checked));
-    currentMap={year,width:map.width,height:map.height,dynasty:'western-jin',trial:Boolean(map.trial),boundaryOnly:jinBoundaryMode};mapUhdLoaded=false;
+    currentMap={year,width:map.width,height:map.height,dynasty:'western-jin',trial:Boolean(map.trial),boundaryOnly:jinBoundaryMode};
     yearMapStage.style.paddingBottom='0px';
     yearMapOverlay.setAttribute('viewBox',`0 0 ${map.width} ${map.height}`);
     yearMapOverlay.setAttribute('aria-label',`${year}年西晉州郡封國圖`);
@@ -2665,7 +2659,7 @@
     for(const link of [yearMapUhd,yearMapCsv,yearMapGeoJson]) {
       link.hidden=true;link.removeAttribute('href');link.removeAttribute('download');
     }
-    yearMapExport.hidden=true;yearMapLoadUhd.hidden=true;
+    yearMapExport.hidden=true;
     const rendered=window.JIN_MAP_VIEW.draw(map,yearMapOverlay,{svgNode,seatSymbol:mapSeatSymbol,areaGuard:mapTerritoryLabelGuard,boundaryOnly:jinBoundaryMode});
     renderJinMapMinimap(map,rendered.project);
     currentMapFeatures=rendered.features;
@@ -2682,7 +2676,7 @@
     if(currentMap?.year!==year||currentMap?.dynasty!=='eastern-jin')clearMapLinkHighlights();
     yearMapPanel.hidden=false;textMapLinkControl.hidden=false;
     results.classList.toggle('text-map-link-enabled',Boolean(textMapLinkToggle.checked));
-    currentMap={year,width:map.width,height:map.height,dynasty:'eastern-jin'};mapUhdLoaded=false;
+    currentMap={year,width:map.width,height:map.height,dynasty:'eastern-jin'};
     yearMapStage.style.paddingBottom='0px';
     yearMapOverlay.setAttribute('viewBox',`0 0 ${map.width} ${map.height}`);
     yearMapOverlay.setAttribute('aria-label',`${year}年東晉州郡縣參考圖`);
@@ -2692,7 +2686,7 @@
     $('yearMapZoomHelp').textContent='100%–1200%；低於300%顯示州名，300%起增加郡名，超過700%增加縣名。可拖曳、縮放、進入讀圖模式及與文字聯動。';
     $('yearMapLegend').textContent='◎ 州治　⊙ 郡治　● 縣治；下劃線表示僑州、僑郡、僑縣。只在本年正文所列東晉實控政區繪州郡界；西晉政權外框是共同參考範圍，北方空白不是漏繪。僑置原籍不作寄治點；境內資料未定區域仍保持東晉底色。';
     yearMapNote.textContent=map.note||map.notes?.join(' ')||'年度州郡縣按正文沿革接合CHGIS治所及既有西晉參考界；382年譚圖用於該斷面的參照。疆界擬合與未定位記錄保留待後續修訂。';
-    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapLoadUhd.hidden=true;yearMapExport.hidden=false;
+    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapExport.hidden=false;
     const rendered=window.EASTERN_JIN_MAP_VIEW.draw(map,yearMapOverlay,{svgNode,seatSymbol:mapSeatSymbol,areaGuard:mapTerritoryLabelGuard});
     currentMapFeatures=rendered.features;
     appendHotspots(yearMapOverlay,rendered.features.filter(feature=>feature.coordinate_role==='administrative_seat'&&feature.renderSeat!==false));
@@ -2722,7 +2716,7 @@
     if(currentMap?.year!==year||currentMap?.dynasty!=='liu-song')clearMapLinkHighlights();
     yearMapPanel.hidden=false;textMapLinkControl.hidden=false;
     results.classList.toggle('text-map-link-enabled',Boolean(textMapLinkToggle.checked));
-    currentMap={year,width:map.width,height:map.height,dynasty:'liu-song'};mapUhdLoaded=false;
+    currentMap={year,width:map.width,height:map.height,dynasty:'liu-song'};
     yearMapStage.style.paddingBottom='0px';
     yearMapOverlay.setAttribute('viewBox',`0 0 ${map.width} ${map.height}`);
     yearMapOverlay.setAttribute('aria-label',`${year}年劉宋州郡縣參考圖`);
@@ -2732,7 +2726,7 @@
     $('yearMapZoomHelp').textContent='100%–1200%；低於300%顯示州名，300%起增加郡名，超過700%增加縣名。可拖曳、縮放、進入讀圖模式及與文字聯動。';
     $('yearMapLegend').textContent='◎ 州治　⊙ 郡治　● 縣治；下劃線表示僑州、僑郡、僑縣。侨置與實土互相獨立；不繪縣界，無實土機構不畫面。明確治所或寄地可獨立落點，未定統屬不藉地點補造行政歸屬。';
     yearMapNote.textContent=map.note||map.notes?.join(' ')||'CHGIS當年有效治所、州郡界與譚圖464／497年範圍相互參照；465—468依正文沿革逐年過渡，469年起採497年圖政權範圍作參考。未定界線留待續考。';
-    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapLoadUhd.hidden=true;yearMapExport.hidden=false;
+    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapExport.hidden=false;
     const rendered=window.LIU_SONG_MAP_VIEW.draw(map,yearMapOverlay,{svgNode,seatSymbol:mapSeatSymbol,areaGuard:mapTerritoryLabelGuard});
     currentMapFeatures=rendered.features;
     appendHotspots(yearMapOverlay,rendered.features.filter(feature=>feature.coordinate_role==='administrative_seat'&&feature.renderSeat!==false));
@@ -2762,7 +2756,7 @@
     if(currentMap?.year!==year||currentMap?.dynasty!=='southern-qi')clearMapLinkHighlights();
     yearMapPanel.hidden=false;textMapLinkControl.hidden=false;
     results.classList.toggle('text-map-link-enabled',Boolean(textMapLinkToggle.checked));
-    currentMap={year,width:map.width,height:map.height,dynasty:'southern-qi'};mapUhdLoaded=false;
+    currentMap={year,width:map.width,height:map.height,dynasty:'southern-qi'};
     yearMapStage.style.paddingBottom='0px';
     yearMapOverlay.setAttribute('viewBox',`0 0 ${map.width} ${map.height}`);
     yearMapOverlay.setAttribute('aria-label',`${year}年南齊州郡縣參考圖`);
@@ -2772,7 +2766,7 @@
     $('yearMapZoomHelp').textContent='100%–1200%；低於300%顯示州名，300%起增加郡名，超過700%增加縣名。可拖曳、縮放、進入讀圖模式及與文字聯動。';
     $('yearMapLegend').textContent='◎ 州治　⊙ 郡治／輔助機構治　● 縣治；下劃線表示僑州、僑郡、僑縣。僑置、實土、人口與行政活動互相獨立；輔助機構不另造州郡面；不繪縣界，無實土機構不畫面。明確治所或寄地可獨立落點，未定統屬不藉地點補造行政歸屬。';
     yearMapNote.textContent=map.note||map.notes?.join(' ')||'CHGIS當年有效治所與郡界、譚圖497年範圍及南齊年度沿革相互參照；缺少可靠郡界處不作新擬合，參考範圍不等同當年精確控制線。';
-    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapLoadUhd.hidden=true;yearMapExport.hidden=false;
+    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');yearMapExport.hidden=false;
     const rendered=window.SOUTHERN_QI_MAP_VIEW.draw(map,yearMapOverlay,{svgNode,seatSymbol:mapSeatSymbol,areaGuard:mapTerritoryLabelGuard});
     currentMapFeatures=rendered.features;
     appendHotspots(yearMapOverlay,rendered.features.filter(feature=>feature.coordinate_role==='administrative_seat'&&feature.renderSeat!==false));
@@ -2810,7 +2804,7 @@
     if(currentDynasty.key==='eastern-jin') {
       currentMap=null;currentMapFeatures=[];mapLabelLayouts.delete(yearMapOverlay);yearMapOverlay.replaceChildren();
       yearMapPanel.hidden=false;textMapLinkControl.hidden=true;
-      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd,yearMapLoadUhd])control.hidden=true;
+      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd])control.hidden=true;
       $('mapBoundaryResearch').hidden=true;$('liangMapMissing').hidden=true;$('liangMapReference555').hidden=true;
       yearMapImage.removeAttribute('src');yearMapImage.alt=`正在載入${year}年東晉參考圖`;
       $('yearMapTitle').textContent=`${year}年東晉州郡縣`;
@@ -2826,7 +2820,7 @@
     if(currentDynasty.key==='liu-song') {
       currentMap=null;currentMapFeatures=[];mapLabelLayouts.delete(yearMapOverlay);yearMapOverlay.replaceChildren();
       yearMapPanel.hidden=false;textMapLinkControl.hidden=true;
-      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd,yearMapLoadUhd])control.hidden=true;
+      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd])control.hidden=true;
       $('mapBoundaryResearch').hidden=true;$('liangMapMissing').hidden=true;$('liangMapReference555').hidden=true;
       yearMapImage.removeAttribute('src');yearMapImage.alt=`正在載入${year}年劉宋參考圖`;
       $('yearMapTitle').textContent=`${year}年劉宋州郡縣`;
@@ -2842,7 +2836,7 @@
     if(currentDynasty.key==='southern-qi') {
       currentMap=null;currentMapFeatures=[];mapLabelLayouts.delete(yearMapOverlay);yearMapOverlay.replaceChildren();
       yearMapPanel.hidden=false;textMapLinkControl.hidden=true;
-      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd,yearMapLoadUhd])control.hidden=true;
+      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd])control.hidden=true;
       $('mapBoundaryResearch').hidden=true;$('liangMapMissing').hidden=true;$('liangMapReference555').hidden=true;
       yearMapImage.removeAttribute('src');yearMapImage.alt=`正在載入${year}年南齊參考圖`;
       $('yearMapTitle').textContent=`${year}年南齊州郡縣`;
@@ -2858,7 +2852,7 @@
     if(currentDynasty.key==='western-jin') {
       currentMap=null;currentMapFeatures=[];mapLabelLayouts.delete(yearMapOverlay);yearMapOverlay.replaceChildren();
       yearMapPanel.hidden=false;textMapLinkControl.hidden=true;
-      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd,yearMapLoadUhd])control.hidden=true;
+      for(const control of [yearMapExport,yearMapCsv,yearMapGeoJson,yearMapUhd])control.hidden=true;
       yearMapImage.removeAttribute('src');yearMapImage.alt=`正在載入${year}年西晉年度圖`;
       $('yearMapTitle').textContent=`${year}年西晉州郡與封國`;
       $('yearMapStatus').textContent='正在載入本年政區、疆域與封國…';
@@ -2891,12 +2885,13 @@
     results.classList.toggle('text-map-link-enabled',Boolean(dynamic&&textMapLinkToggle.checked));
     yearMapStage.style.paddingBottom='0px';
     if(!dynamic&&!liang){currentMap=null;currentMapFeatures=[];yearMapOverlay.replaceChildren();return;}
+    yearMapImage.src='assets/maps/liang-chen-coast.svg';
     if(liang) {
       if(dynamic&&window.LIANG_MAP_MODEL){
         currentMap={year,width:dynamic.width,height:dynamic.height,dynasty:'southern-liang'};
         yearMapOverlay.setAttribute('viewBox',`0 0 ${dynamic.width} ${dynamic.height}`);
         yearMapOverlay.setAttribute('aria-label',`${year}年蕭梁治所參考圖層`);
-        yearMapImage.src=dynamic.base;yearMapImage.alt=`${year}年蕭梁年度治所參考圖`;
+        yearMapImage.alt=`${year}年蕭梁年度治所參考圖`;
         $('yearMapTitle').textContent=`公元${year}年蕭梁州郡縣 · 年度地理參考`;
         $('yearMapZoomHelp').textContent='100%–1200%；300%起顯示郡名，超過700%顯示縣名；名稱、治所與正文可聯動。';
         yearMapNote.textContent='年度治所和參考郡界取自新提供的CHGIS V6，州治以V4地理坐標欄補充。名稱按年表所屬地域窗口與本年有效資料匹配；同名仍有多個候選者保留未定位。這些匹配供地理參考，不能代替行政沿革考證，郡界亦不等同梁朝疆域。各筆起止年、CHGIS判年規則、來源ID及匹配方法隨CSV／GeoJSON匯出；V4坐標未作測量級基準轉換。534／555年原圖另列，不外推為其他年份疆域。';
@@ -2904,43 +2899,42 @@
         yearMapUhd.setAttribute('download','');
         yearMapCsv.hidden=false;yearMapCsv.textContent='下載本年已連接治所 CSV';
         yearMapGeoJson.hidden=false;yearMapGeoJson.textContent='下載本年已連接治所 GeoJSON';
-        yearMapExport.hidden=false;yearMapLoadUhd.hidden=true;mapUhdLoaded=false;
+        yearMapExport.hidden=false;
         renderLiangDynamicMap(year,snapshot,dynamic);resetMapView();return;
       }
       $('yearMapZoomHelp').textContent='100%–1200%；此為原圖參考斷面，原圖內文字隨圖顯示。滾輪縮放，拖曳或聚焦地圖後用方向鍵平移。';
       const early=year<=544;
       const src=early?'assets/maps/reference/liang-534-chgis.png':'assets/maps/reference/liang-555-max-chgis.png';
       const width=early?4800:3960,height=early?4128:4290,referenceYear=early?534:555;
-      currentMap={year,width,height,uhd:src,reference:true};currentMapFeatures=[];mapUhdLoaded=false;
+      currentMap={year,width,height,uhd:src,reference:true};currentMapFeatures=[];
       yearMapOverlay.replaceChildren();yearMapOverlay.setAttribute('viewBox',`0 0 ${width} ${height}`);
       yearMapOverlay.setAttribute('aria-label',`${referenceYear}年蕭梁CHGIS基準地圖`);
       yearMapImage.src=src;yearMapImage.alt=`公元${referenceYear}年蕭梁CHGIS基準地圖`;
       $('yearMapTitle').textContent=`公元${year}年蕭梁政區 · ${referenceYear}年CHGIS基準斷面`;
       $('yearMapStatus').textContent=`所選${year}年顯示最接近的${referenceYear}年CHGIS基準地圖；地圖只作空間參考，不將該年邊界外推為逐年精確疆域。`;
       yearMapNote.textContent='蕭梁州郡沿革按502—557年逐年重建；目前只有534年與555年兩個CHGIS基準斷面。地圖不承擔逐年邊界判定，表格資料仍以《中國行政區劃通史》沿革為準。';
-      yearMapUhd.hidden=true;yearMapCsv.hidden=true;yearMapGeoJson.hidden=true;yearMapExport.hidden=true;yearMapLoadUhd.hidden=true;
+      yearMapUhd.hidden=true;yearMapCsv.hidden=true;yearMapGeoJson.hidden=true;yearMapExport.hidden=true;
       resetMapView();return;
     }
-    yearMapUhd.hidden=false;yearMapCsv.hidden=false;yearMapGeoJson.hidden=false;yearMapExport.hidden=false;
-    yearMapUhd.textContent='下載588年舊版覆核原圖（未更新標注）';yearMapCsv.textContent='下載588年 CSV';
+    yearMapUhd.hidden=true;yearMapUhd.removeAttribute('href');
+    yearMapCsv.hidden=false;yearMapGeoJson.hidden=false;yearMapExport.hidden=false;
+    yearMapCsv.textContent='下載588年 CSV';
     yearMapGeoJson.textContent='下載史圖館分期疆域 GeoJSON';yearMapGeoJson.href='data/chen-territories.geojson';
-    for(const link of [yearMapUhd,yearMapCsv,yearMapGeoJson])link.setAttribute('download','');
+    for(const link of [yearMapCsv,yearMapGeoJson])link.setAttribute('download','');
     $('yearMapZoomHelp').textContent='100%–1200%；低於300%只顯示州名，300%–700%顯示州郡名，超過700%顯示州郡縣名。滾輪縮放，拖曳或聚焦地圖後用方向鍵平移。';
     const territory=chenTerritoryFeature(year);
     const territoryNote=territory
-      ? `${year}年陳境採史圖館${territory.properties.source_year}年圖矢量化${territory.properties.year_relation==='exact'?'':'（最近可用年份）'}；以建康、江陵、武陵、廣州、交趾、海南六處分布式控制點配準CHGIS／經緯網，東南海岸另依地形底圖校準，海南與大陸之間保留瓊州海峽。${year===569?'廣州叛亂區先依海陸掩膜裁至陸地，仍計入陳境，另以綠色叛亂層疊加。':''}`
+      ? `${year}年陳境採史圖館${territory.properties.source_year}年圖矢量化${territory.properties.year_relation==='exact'?'':'（最近可用年份）'}；以建康、江陵、武陵、廣州、交趾、海南六處分布式控制點配準CHGIS／經緯網，東南海岸另經海陸掩膜校準，海南與大陸之間保留瓊州海峽。${year===569?'廣州叛亂區先依海陸掩膜裁至陸地，仍計入陳境，另以綠色叛亂層疊加。':''}`
       : '本年尚無史圖館分期矢量，政權疆域仍以ChinaXMap 572年斷面近似。';
-    yearMapNote.textContent=`${year===557?'557年不反向補造正文行政資料。':'各年共用一份地形底圖，州郡縣、封國及可用邊界按年即時繪製。'}${territoryNote} 州郡縣治所與邊界以CHGIS V6為主、V4／V5補足；缺坐標者不臆測。縮放範圍100%–1200%：低於300%只顯示州名；300%至700%（含兩端）顯示州與郡國名；超過700%顯示全部州、郡國、縣名，封國按所屬行政層級同步顯示。範圍名使用較大字，完整文字須在對應參考界內；界內無空位時暫隱，不移至界外。治所名使用接近縣名的小字，州治雙圈、郡治圈中點、縣治實心點；移位治所名用細線指回原位置，同治所分列。封國文字與治所沿用正文當年封君色，未能唯一判定者黑色。總覽過密時，剩餘治所名列於圖下並一併匯出。點擊名稱或治所會持續高亮對應文字、位置及引線；點選尚未顯示名稱的治所時自動放大至該層級。讀圖模式佔滿視窗並保留圖中位置，可按Esc退出或按「查看正文」定位年表。588年舊版人工覆核原圖仍可下載，未套用本輪標注；請用「匯出當前年份 PNG」取得新圖。`;
-    currentMap={year,width:dynamic.width,height:dynamic.height,uhd:dynamic.map588.uhd};
+    yearMapNote.textContent=`${year===557?'557年不反向補造正文行政資料。':'州郡縣、封國及可用邊界按年繪製。'}${territoryNote} 州郡縣治所與邊界以CHGIS V6為主、V4／V5補足；缺坐標者不臆測。縮放範圍100%–1200%：低於300%只顯示州名；300%至700%（含兩端）顯示州與郡國名；超過700%顯示全部州、郡國、縣名，封國按所屬行政層級同步顯示。範圍名使用較大字，完整文字須在對應參考界內；界內無空位時暫隱，不移至界外。治所名使用接近縣名的小字，州治雙圈、郡治圈中點、縣治實心點；移位治所名用細線指回原位置，同治所分列。封國文字與治所沿用正文當年封君色，未能唯一判定者黑色。總覽過密時，剩餘治所名列於圖下並一併匯出。點擊名稱或治所會持續高亮對應文字、位置及引線；點選尚未顯示名稱的治所時自動放大至該層級。讀圖模式佔滿視窗並保留圖中位置，可按Esc退出或按「查看正文」定位年表。`;
+    currentMap={year,width:dynamic.width,height:dynamic.height};
     yearMapOverlay.setAttribute('viewBox',`0 0 ${dynamic.width} ${dynamic.height}`);
     yearMapOverlay.setAttribute('aria-label',`${year}年州郡縣治所可點擊定位圖層`);
     $('yearMapTitle').textContent=`公元${year}年南陳與同時期政權州郡縣封國`;
-    $('yearMapUhd').href=dynamic.map588.uhd;$('yearMapCsv').href=dynamic.map588.csv;
-    mapUhdLoaded=false;yearMapLoadUhd.hidden=true;
-    yearMapImage.src=dynamic.base;
+    yearMapCsv.href=dynamic.map588.csv;
     currentMapFeatures=renderDynamicMap(year,snapshot,dynamic);
-    $('yearMapStatus').textContent=`${year}年以共用地形和年度向量層即時繪製；${currentMapFeatures.length}個年表政區取得可用坐標。點擊名稱或治所符號可聯動高亮；300%開始顯示郡名，超過700%顯示縣名。`;
-    yearMapImage.alt=`公元${year}年南陳與同時期政權州郡縣封國地形圖`;
+    $('yearMapStatus').textContent=`${year}年政區與治所按年度向量資料繪製；${currentMapFeatures.length}個年表政區取得可用坐標。點擊名稱或治所符號可聯動高亮；300%開始顯示郡名，超過700%顯示縣名。`;
+    yearMapImage.alt=`公元${year}年南陳與同時期政權州郡縣封國圖`;
     resetMapView();
   }
 
@@ -2984,7 +2978,7 @@
       '本年條目有姓名而省略完整官銜時，另列同一人物、同州的此前官銜參照，明示原載紀年，詳情附該年原文及考證。連續省寫可回溯更早記載，必要時並列中間進號；遇離任、替任、死亡或姓名歧義即停止。本年明載的變動仍優先。',
       '南陳刺史年表與正文都督／刺史僅姓名及緊連姓名的爵號著色，官銜、月份及說明用黑色；原格字體、字號、粗斜體、下劃線、背景和換行保留。非陳姓人物用綠色；陳姓宗室據《陳書》明載父子關係及當年皇位，補足皇弟、皇子等身份色並校驗同父兄弟，嗣王依本表既有承襲與服喪年度。559、566年內易帝者保留原表姓名色；世系未明者保留可確認的原色。懸停姓名可查看依據。封君姓名與背景沿用相應人物色；地圖郡國、縣國名稱仍採本年封國顯示規則。',
       '地方長官以master_officials_final.xlsx任次主表為唯一歷史主表，只按既有結構化任期邊界、明確在任錨點、人工逐年裁決及既有職業鏈關係，投射為「本年曾任」記錄，不要求十二月末仍在任，也不從史料文字另行推測任期。缺乏進一步信息時，三年只是推定範圍的上限，不能擴大已有明確任期；起卸任邊界、前後任、相鄰年度延續及既有事件時間只用於收縮範圍或排列年內順序。annual_presence_status為confirmed者用正常字體，probable者用斜體；tenure_boundary_status另行記錄任期邊界確定性，二者不再混用。郡、縣兩級均按穩定ID精確連接；無唯一行政快照實體者完整保留於「本年地方長官未連接記錄」。同地同年可以顯示多任；年內次序優先採用既有精確日期及人工前後任結論，其次使用既有前後任關係與相鄰年度延續，明確並任者不強排先後，仍不能判斷時明示「年內先後未詳」。',
-      '明州、利州等正文只知所領縣而所領郡乏考者，表格標為「郡無考」，不使用後世概念「州直領」。地圖治所與可用行政界線以CHGIS V6為主，V4補州界、V5補郡界；沒有坐標者不臆造位置。永定元年至天嘉三年、太建五年至太建十一年改用使用者保存的史圖館相應或最近年份地圖矢量化疆域，其餘年份仍明示採ChinaXMap 572年斷面近似。史圖館固定畫布以建康、江陵、武陵、廣州（番禺）、交趾、海南六處控制點配準至CHGIS／網頁經緯網；江陵本屬後梁，只作為地理錨點，不據此併入陳境。配準後僅在海岸帶依地形底圖校準東南海岸，大陸海岸約束先排除海南，海南只在史圖館原圖判定屬陳時以獨立島形併入，保留瓊州海峽。太建元年廣州叛亂面先依海陸掩膜裁至陸地，再保留在陳境內並另作疊加層。'
+      '明州、利州等正文只知所領縣而所領郡乏考者，表格標為「郡無考」，不使用後世概念「州直領」。地圖治所與可用行政界線以CHGIS V6為主，V4補州界、V5補郡界；沒有坐標者不臆造位置。永定元年至天嘉三年、太建五年至太建十一年改用使用者保存的史圖館相應或最近年份地圖矢量化疆域，其餘年份仍明示採ChinaXMap 572年斷面近似。史圖館固定畫布以建康、江陵、武陵、廣州（番禺）、交趾、海南六處控制點配準至CHGIS／網頁經緯網；江陵本屬後梁，只作為地理錨點，不據此併入陳境。配準後僅在海岸帶依海陸掩膜校準東南海岸，大陸海岸約束先排除海南，海南只在史圖館原圖判定屬陳時以獨立島形併入，保留瓊州海峽。太建元年廣州叛亂面先依海陸掩膜裁至陸地，再保留在陳境內並另作疊加層。'
     ] : currentDynasty.key==='southern-liang' ? [
       '頁面依據《中國行政區劃通史·三國兩晉南朝卷（下）》第八編，按書中原有次序重建公元502—557年蕭梁州、郡級政區的逐年年末狀態。原書以問號、「前」「後」等表示的斷限仍以「※」保留，不改作確定年份。',
       '744條梁實縣以《蕭梁未確認縣郡歸屬_機器複核.xlsx》及其中後加人工裁決為依據，縣直接隨郡列示。已知建縣、改名、改屬、得失及省廢時段分別生效，按人工表保留改屬／省廢當年；這一縣級沿革口徑與州郡年末快照有別。表中502、557等展示界不是一律確定的建廢年，人工暫定與年代存疑仍以※顯示。只接入同年、同地域且唯一對應的郡；只知州、同名郡多候選及年代未能投射者可在頁末查閱原意見。',
@@ -3048,7 +3042,11 @@
 
   function populateYears() {
     yearSelect.replaceChildren();const [start,end]=currentDynasty.years;
-    for(let y=start;y<=end;y++){const o=document.createElement('option');o.value=String(y);o.textContent=formatYearLabel(y);if(y===currentDynasty.defaultYear)o.selected=true;yearSelect.appendChild(o);}
+    const mappedYears = window.ResearchMaps.yearsFor(currentDynasty.key);
+    for (let year = start; year <= end; year++) {
+      const label = formatYearLabel(year) + (mappedYears.has(year) ? ' · 有編繪圖' : '');
+      yearSelect.add(new Option(label, String(year), false, year === currentDynasty.defaultYear));
+    }
   }
 
   function populateStates(year) {
@@ -3077,6 +3075,7 @@
     const visible=renderResults(compared.states,compared.virtualFiefs,compared.extraGovernorStates,compared.detachedLocalOfficers,year,compared.pendingCountyAssignments), removed=filterRemoved(compared.removedChanges);
     renderSummary(visible,removed);renderChangePanel(visible,removed);
     renderYearMap(year,current);
+    window.ResearchMaps.registerYear(currentDynasty.key, year, current, currentDynasty.label);
     $('statusText').textContent=currentDynasty.key==='chen'&&year===557
       ? `永定元年（557）只顯示史圖館矢量化疆域；現有《中國行政區劃通史》州郡縣資料從558年開始，故本年不反向補造行政區劃表。本年${localOfficerRecords(year).length}條地方長官記錄保留在「未連接記錄」區，不反向補造行政隸屬。`
       : baseline
@@ -3163,6 +3162,7 @@
     if(liangReviewCount)liangReviewCount.textContent=window.LIANG_COUNTY_REVIEWED?.meta?.manual_records??0;
     searchInput.value='';changedOnly.checked=false;populateYears();
     if(!initialLocationApplied&&requestedDynasty===currentDynasty.key&&requestedYear&&[...yearSelect.options].some((option)=>Number(option.value)===requestedYear))yearSelect.value=String(requestedYear);
+    window.ResearchMaps.selectYear(currentDynasty.key, Number(yearSelect.value));
     if(currentDynasty.key==='liu-song'&&!await prepareLiuSongYear(Number(yearSelect.value),selectionRequest))return;
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(Number(yearSelect.value),selectionRequest))return;
     populateStates(Number(yearSelect.value));
@@ -3272,6 +3272,7 @@
   dynastySelect.addEventListener('change',switchDynasty);
   yearSelect.addEventListener('change',async()=>{
     const selectionRequest=++annualLoadRequest,year=Number(yearSelect.value);
+    window.ResearchMaps.selectYear(currentDynasty.key, year, mapReadingMode);
     if(currentDynasty.key==='liu-song'&&!await prepareLiuSongYear(year,selectionRequest))return;
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(year,selectionRequest))return;
     populateStates(year);syncMainLocation();render();
@@ -3298,12 +3299,17 @@
   $('yearMapReset').addEventListener('click',()=>{resetMapView();clearMapLinkHighlights();});
   $('jinMapMinimapToggle').addEventListener('click',toggleJinMapMinimap);
   yearMapViewport.addEventListener('scroll',syncJinMapMinimap,{passive:true});
+  $('showResearchMap').addEventListener('click', () => {
+    if (mapReadingMode) setMapReadingMode(false);
+    window.ResearchMaps.showResearch();
+  });
   $('yearMapReading').addEventListener('click',()=>setMapReadingMode(!mapReadingMode));
   $('jinBoundaryView').addEventListener('click',()=>setJinBoundaryView(!jinBoundaryMode));
   $('jinBoundaryNames').addEventListener('click',()=>{jinBoundaryNames=!jinBoundaryNames;syncJinBoundaryControls();layoutDynamicMapLabels();});
   $('jinBoundaryDownload').addEventListener('click',downloadJinBoundaryMap);
   $('jinBoundaryYear').addEventListener('change',event=>{
-    yearSelect.value=event.target.value;populateStates(Number(yearSelect.value));syncMainLocation();render();
+    yearSelect.value=event.target.value;
+    yearSelect.dispatchEvent(new Event('change'));
   });
   $('yearMapLocateText').addEventListener('click',()=>{
     const entityId=activeMapKey.startsWith('entity:')?activeMapKey.slice(7):'';
@@ -3329,7 +3335,6 @@
     } else if(event.key==='+'||event.key==='='){event.preventDefault();applyMapZoom(mapZoom*1.25);}
     else if(event.key==='-'){event.preventDefault();applyMapZoom(mapZoom/1.25);}
   });
-  yearMapLoadUhd.addEventListener('click',load588Uhd);
   $('yearMapExport').addEventListener('click',exportCurrentYearMap);
   yearMapViewport.addEventListener('wheel',(event)=>{
     if(!currentMap)return;
