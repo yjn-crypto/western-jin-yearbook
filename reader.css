@@ -221,3 +221,16 @@ body[data-layout="text"] .text-pane th:first-child, body[data-layout="text"] .te
 @media print {
   .reader-focus-toggle, .reader-focus-exit { display: none; }
 }
+
+/* 依年度分列的治所和僑寄，不干擾原政區定位按鈕。 */
+.reader-navigation #wuConcurrent[hidden] { display:none }
+#results .annual-place {
+  display:block; width:fit-content; max-width:100%; margin:4px 0;
+  font:normal .83rem/1.45 system-ui,sans-serif; background:none;
+  padding:0; border:0; color:inherit; opacity:.86;
+  text-decoration:underline dotted; text-underline-offset:3px;
+}
+#results h2 .annual-place { display:inline-block; margin-inline-start:.65rem; vertical-align:middle }
+#results .annual-place:hover { opacity:1; text-decoration-style:solid }
+#results .intra-year { margin-bottom:16px }
+#results .intra-year p { line-height:1.7; margin:.4em 0 }

@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  const route = new URLSearchParams(location.search);
+  if (route.get('dynasty') === 'three-kingdoms') {
+    route.delete('dynasty');
+    location.replace('three-kingdoms.html?' + route);
+    return;
+  }
+
   const DYNASTIES = {
     'western-jin': {
       key: 'western-jin', label: '西晉', theme: 'metal', data: window.JIN_DATA,
@@ -1020,13 +1027,39 @@
     return window.EASTERN_JIN_VIEW.buildSnapshot(year);
   }
 
-  function buildSnapshot(year) {
+  function dynastySnapshot(year) {
     if (currentDynasty.key==='eastern-jin') return buildEasternJinSnapshot(year);
     if (currentDynasty.key==='liu-song') return window.LIU_SONG_VIEW.buildSnapshot(year);
     if (currentDynasty.key==='southern-qi') return window.SOUTHERN_QI_VIEW.buildSnapshot(year);
     if (currentDynasty.key==='chen') return buildChenSnapshot(year);
     if (currentDynasty.key==='southern-liang') return buildLiangSnapshot(year);
     return buildJinSnapshot(year);
+  }
+
+  function buildSnapshot(year) {
+    const snapshot = dynastySnapshot(year);
+    for (const state of snapshot.states) {
+      for (const item of [state,...state.rows]) {
+        item.annualPlace = window.ANNUAL_PLACES.get(currentDynasty.key,item,year);
+      }
+    }
+    return snapshot;
+  }
+
+  function comparePlace(item, previous, notes, sources) {
+    const before = previous?.annualPlace, now = item.annualPlace;
+    if (!before || !now || before.text === now.text) return;
+    notes.push(item.name+'本年所列治所或寄地由「'+before.text+'」變為「'+now.text+'」。'+now.note);
+    sources.push(item.source, previous.source);
+  }
+
+  function appendPlace(parent,item) {
+    const place = item.annualPlace;
+    if (!place) return;
+    const text = place.text+(place.inferred?'※':'');
+    const detail = {title:item.name+' · '+text,summary:place.note,
+      sources:[{source_label:'治所與寄地',excerpt:place.note},item.source].filter(Boolean)};
+    parent.appendChild(createAuxButton(text,detail,'annual-place'));
   }
 
   function compareSnapshots(current,previous,year) {
@@ -1036,6 +1069,7 @@
       if (!oldState) { stateNotes.push(`${state.name}於本年${['western-jin','eastern-jin','liu-song','southern-qi'].includes(currentDynasty.key)?'':'年末'}見於表中`); stateSources.push(state.source); }
       else if (oldState.name!==state.name) { stateNotes.push(`${oldState.name}改稱${state.name}`); stateSources.push(state.source,oldState.source); }
       if(hasResearchAnnualView()&&oldState&&oldState.qiao!==state.qiao){stateNotes.push(`${state.name}本年僑置標記變更；見沿革依據`);stateSources.push(state.source);}
+      comparePlace(state,oldState,stateNotes,stateSources);
       state.annotation=hasResearchAnnualView()?researchAnnualView().annotation(state):yearNote(state.entity,year);
       state.qiaoAnnotation=hasResearchAnnualView()?null:qiaoNote(state.entity,state.phase,year);
       const oldPrefMap=mapById(oldState?oldState.rows:[]);
@@ -1045,6 +1079,7 @@
         if (!oldRow) { rowNotes.push(hasResearchAnnualView()?`${rowName}本年首次列於${state.name}；並非必然為始置年`:`${rowName}為本年新增、復置或改隸至本州`); rowSources.push(row.source); }
         else if (oldRow.name!==row.name) { rowNotes.push(`${oldRowName}改稱${rowName}`); rowSources.push(row.source,oldRow.source); }
         if(hasResearchAnnualView()&&oldRow&&oldRow.qiao!==row.qiao){rowNotes.push(`${rowName}本年僑置標記變更；見沿革依據`);rowSources.push(row.source);}
+        comparePlace(row,oldRow,rowNotes,rowSources);
         row.annotation=hasResearchAnnualView()&&!row.directCounties?researchAnnualView().annotation(row):yearNote(row.entity,year);
         row.qiaoAnnotation=hasResearchAnnualView()?null:qiaoNote(row.entity,row.phase,year);
         const oldCountyMap=mapById(oldRow?oldRow.counties:[]);
@@ -1353,21 +1388,21 @@
       if (!any) return false;
     }
     if (!query) return true;
-    const text=[state.name,...(state.governor?.summary_lines||[]),...state.rows.flatMap((r)=>[r.name,itemDisplayName(r),...(r.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(r),...r.counties.flatMap((c)=>[c.name,...(c.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(c)])])].join(' ');
+    const text=[state.name,state.annualPlace?.text,...(state.governor?.summary_lines||[]),...state.rows.flatMap((r)=>[r.name,itemDisplayName(r),r.annualPlace?.text,...(r.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(r),...r.counties.flatMap((c)=>[c.name,itemDisplayName(c),...(c.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(c)])])].join(' ');
     return normalizeName(text).includes(query);
   }
 
   function filteredStateCopy(state) {
     const query=normalizeName(searchInput.value.trim());
     if (!query) return state;
-    if (normalizeName(state.name).includes(query))return state;
+    if (normalizeName(state.name).includes(query)||normalizeName(state.annualPlace?.text).includes(query))return state;
     if(currentDynasty.key==='southern-liang'&&(window.LIANG_ENTITY_LINKS?.unnumbered_prefecture_audit||[]).some(x=>x.state_id===state.id&&normalizeName(x.name).includes(query)))return state;
     if (state.governor && normalizeName([state.name,...(state.governor.summary_lines||[])].join(' ')).includes(query)) return state;
     if(currentDynasty.key==='southern-qi'){
       const officeMatches=new Set(state.rows.filter(r=>r.administrativeOfficeHeader&&normalizeName(r.name).includes(query)).map(r=>r.id));
       const matches=new Map(),neededOffices=new Set(officeMatches);
       for(const row of state.rows){
-        const full=normalizeName(row.name||'').includes(query)||(row.office_chain||[]).some(id=>officeMatches.has(id));
+        const full=normalizeName(row.name||'').includes(query)||normalizeName(row.annualPlace?.text).includes(query)||(row.office_chain||[]).some(id=>officeMatches.has(id));
         const counties=row.counties.filter(c=>normalizeName(c.name).includes(query));
         if(full||counties.length){matches.set(row.id,{...row,counties:full?row.counties:counties});for(const id of row.office_chain||[])neededOffices.add(id);}
       }
@@ -1380,8 +1415,8 @@
         const ids=new Set(matchedGroups.flatMap(group=>group.county_ids));
         copy.rows.push({...row,counties:row.counties.filter(county=>ids.has(county.id))});continue;
       }
-      const rowText=normalizeName([row.name,itemDisplayName(row),...(row.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(row)].join(' '));
-      const counties=row.counties.filter((c)=>normalizeName([c.name,...(c.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(c)].join(' ')).includes(query));
+      const rowText=normalizeName([row.name,itemDisplayName(row),row.annualPlace?.text,...(row.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(row)].join(' '));
+      const counties=row.counties.filter((c)=>normalizeName([c.name,itemDisplayName(c),...(c.localOfficers||[]).map(localOfficerSearchText),...itemFiefLabels(c)].join(' ')).includes(query));
       if (rowText.includes(query) || counties.length) copy.rows.push({...row,counties:rowText.includes(query)?row.counties:counties});
     }
     return copy;
@@ -1394,7 +1429,7 @@
     const h2=document.createElement('h2'),stateName=makeNameSpan(state,'',state.governor&&currentDynasty.key!=='chen'?governorInfo(state.governor,year):null);
     const governorIndex=createGovernorIndexButton(state.governor,year,state.governorIndex);
     if(governorIndex)stateName.insertBefore(governorIndex,stateName.children[1]||null);
-    h2.appendChild(stateName);
+    h2.appendChild(stateName);appendPlace(h2,state);
     if(state.residual){const badge=document.createElement('span');badge.className='regime-badge';badge.textContent='原轄存續郡縣';h2.appendChild(badge);}
     if (currentDynasty.key==='chen' && state.group!=='chen') { const badge=document.createElement('span'); badge.className='regime-badge'; badge.textContent=state.groupLabel; h2.appendChild(badge); }
     const meta=document.createElement('span'); meta.className='state-meta'; const prefCount=state.rows.filter((r)=>!r.directCounties&&r.phase?.administrative_count!==false).length; meta.textContent=`${prefCount} 郡級政區`; if(state.region)meta.textContent+=` · ${state.region}`; if(state.rows.some((r)=>r.directCounties)) meta.textContent+=`，另有郡無考縣`;
@@ -1434,6 +1469,7 @@
       if(!hasResearchAnnualView()&&window.JIN_KINGDOM_TABLE.joinsNext(row,displayRows[rowIndex+1]))tr.classList.add('jin-kingdom-continues');
       if (row.directCounties) { const d=document.createElement('span'); d.className='direct-counties-label'; d.textContent=`（${row.displayLabel || '郡無考'}）`; td1.appendChild(d); } else td1.appendChild(makeNameSpan(row,'pref-name'));
       if (row.kingdom) {const b=document.createElement('span');b.className='type-badge kingdom';b.textContent=currentDynasty.key==='western-jin'&&row.fiefRank?`${row.fiefRank}國`:'封國';td1.appendChild(b);}
+      appendPlace(td1,row);
       appendFiefDetails(td1,row,'prefecture',year);
       const officerBox=renderLocalOfficerBox(row.localOfficers,year,'郡級長官');if(officerBox)td1.appendChild(officerBox);
       const ref=document.createElement('span');ref.className='source-ref';
@@ -1562,6 +1598,35 @@
     return card;
   }
 
+  function northYongCard(year) {
+    if (year!==418 || stateSelect.value) return null;
+    const records = window.EASTERN_JIN_DATA.annual[year].intra_year_records;
+    const name = r => r.name.replace(/[长蓝郑冯临晋风阳]/g,c=>'長藍鄭馮臨晉風陽'['长蓝郑冯临晋风阳'.indexOf(c)]);
+    const q = normalizeName(searchInput.value);
+    if (q && !records.some(r=>normalizeName([r.name,name(r),r.seat?.raw].join(' ')).includes(q))) return null;
+    const card=document.createElement('details');card.className='eastern-jin-pending intra-year';card.open=!!q;
+    const title=document.createElement('summary');
+    title.textContent='年內建置 · 北雍州七郡六縣（另計）';
+    const intro=document.createElement('p');
+    intro.textContent='義熙十四年正月關中略定，十一月長安失陷。下列州郡縣見於年內，未併入年度主表及地圖。';
+    card.append(title,intro);
+    const entry = r => {
+      const detail=window.EASTERN_JIN_VIEW.annotation(r);
+      const label=name(r)+(r.seat?.raw?'（治'+r.seat.raw+'）':'');
+      return createAuxButton(label,{title:name(r)+' · 北雍州年內記錄',summary:r.note,sources:detail.sources},'eastern-jin-pending-link');
+    };
+    card.append(entry(records.find(r=>r.level==='state')));
+    for(const r of records.filter(r=>r.level==='prefecture')){
+      const line=document.createElement('p');
+      line.append(entry(r),'　');
+      const children=records.filter(c=>c.parent_id===r.entity_id);
+      children.forEach((c,i)=>line.append(i?'、':'',entry(c)));
+      if(!children.length)line.append('屬縣乏考');
+      card.append(line);
+    }
+    return card;
+  }
+
   function renderPendingEasternJin(year) {
     if(stateSelect.value||changedOnly.checked)return null;
     const query=normalizeName(searchInput.value.trim());
@@ -1623,11 +1688,13 @@
 
   function renderResults(states,virtualFiefs,extraGovernorStates,detachedLocalOfficers,year,pendingCountyAssignments=[]) {
     results.replaceChildren();
-    const filtered=states.filter(stateMatches).map(filteredStateCopy).filter((s)=>s.rows.length || !normalizeName(searchInput.value.trim()) || hasResearchAnnualView()&&normalizeName(s.name).includes(normalizeName(searchInput.value.trim())));
+    const filtered=states.filter(stateMatches).map(filteredStateCopy).filter((s)=>s.rows.length || !normalizeName(searchInput.value.trim()) || normalizeName(s.annualPlace?.text).includes(normalizeName(searchInput.value.trim())) || hasResearchAnnualView()&&normalizeName(s.name).includes(normalizeName(searchInput.value.trim())));
     if (hasResearchAnnualView()) {
+      const intra=currentDynasty.key==='eastern-jin' && northYongCard(year);
+      if(intra)results.append(intra);
       for(const state of filtered)results.appendChild(renderState(state,year));
       const pending=currentDynasty.key==='southern-qi'?renderPendingSouthernQi(year):currentDynasty.key==='liu-song'?renderPendingLiuSong(year):renderPendingEasternJin(year);if(pending)results.appendChild(pending);
-      if(!filtered.length&&!pending)results.innerHTML='<div class="no-results">沒有符合目前條件的政區。</div>';
+      if(!filtered.length&&!pending&&!intra)results.innerHTML='<div class="no-results">沒有符合目前條件的政區。</div>';
       return filtered;
     }
     if (currentDynasty.key==='western-jin') {
@@ -2827,6 +2894,12 @@
     if(currentDynasty.key==='southern-qi'&&(!window.SOUTHERN_QI_DATA.getYear(year)||(year>479&&!window.SOUTHERN_QI_DATA.getYear(year-1))))return;
     if(currentDynasty.key==='liu-song'&&(!window.LIU_SONG_DATA.getYear(year)||(year>420&&!window.LIU_SONG_DATA.getYear(year-1))))return;auxInfoRegistry.clear();auxInfoSequence=0;
     updateGovernorYearbookSwitch(year);
+    const wu = $('wuConcurrent');
+    wu.hidden = currentDynasty.key !== 'western-jin' || year > 280;
+    if (!wu.hidden) {
+      wu.href = 'three-kingdoms.html?year=' + Math.min(year,279) + '&power=孫吳';
+      wu.textContent = year === 280 ? '吳末 279 年' : '同年孫吳表';
+    }
     const chenAdministrativeBaseline=currentDynasty.key==='chen'&&year===558;
     const current=buildSnapshot(year), baseline=year===currentDynasty.years[0]||chenAdministrativeBaseline, previous=baseline?current:buildSnapshot(year-1), compared=compareSnapshots(current,previous,year);
     const visible=renderResults(compared.states,compared.virtualFiefs,compared.extraGovernorStates,compared.detachedLocalOfficers,year,compared.pendingCountyAssignments), removed=filterRemoved(compared.removedChanges);
@@ -2893,7 +2966,8 @@
   async function switchDynasty() {
     if (dynastySelect.value === 'three-kingdoms') {
       dynastySelect.value = currentDynasty.key;
-      location.assign('three-kingdoms.html');
+      const year = Number(yearSelect.value);
+      location.assign('three-kingdoms.html' + (year>=266 && year<=279 ? '?year='+year : ''));
       return;
     }
     const selectionRequest=++annualLoadRequest;
@@ -2930,11 +3004,13 @@
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(Number(yearSelect.value),selectionRequest))return;
     populateStates(Number(yearSelect.value));
     if(!initialLocationApplied&&requestedDynasty===currentDynasty.key&&requestedState){const option=[...stateSelect.options].find((item)=>normalizeName(item.textContent)===normalizeName(requestedState));if(option)stateSelect.value=option.value;}
+    if(!initialLocationApplied && initialParams.has('q')) searchInput.value=initialParams.get('q');
     initialLocationApplied=true;syncMainLocation();updateMethod();render();
   }
 
   function syncMainLocation() {
     const url=new URL(window.location.href);
+    if(searchInput.value)url.searchParams.set('q',searchInput.value);else url.searchParams.delete('q');
     if(currentDynasty.key==='western-jin')url.searchParams.delete('dynasty');else url.searchParams.set('dynasty',currentDynasty.key);
     if(['western-jin','eastern-jin','liu-song','southern-qi','southern-liang','chen'].includes(currentDynasty.key)){
       url.searchParams.set('year',String(yearSelect.value));
@@ -3047,7 +3123,7 @@
     if(currentDynasty.key==='southern-qi'&&!await prepareSouthernQiYear(year,selectionRequest))return;
     populateStates(year);syncMainLocation();render();
   });
-  stateSelect.addEventListener('change',()=>{syncMainLocation();render();});searchInput.addEventListener('input',render);changedOnly.addEventListener('change',render);
+  stateSelect.addEventListener('change',()=>{syncMainLocation();render();});searchInput.addEventListener('input',()=>{syncMainLocation();render();});changedOnly.addEventListener('change',render);
   document.addEventListener('click',(event)=>{
     const c=event.target.closest('[data-citation]');if(c){openCitation(c.dataset.citation);return;}
     const i=event.target.closest('[data-info]');if(i){openAuxInfo(i.dataset.info);return;}

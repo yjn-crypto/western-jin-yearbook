@@ -6,7 +6,7 @@
   <title>漢魏六朝年度州郡縣表</title>
   <meta name="description" content="依據《中國行政區劃通史》逐年重建漢魏六朝州郡縣，並附封國資料。">
   <link rel="stylesheet" href="style.css?v=20261020.reader4">
-  <link rel="stylesheet" href="reader.css?v=20261207">
+  <link rel="stylesheet" href="reader.css?v=20261212a">
   <link rel="stylesheet" href="research-maps.css?v=20261207c">
 </head>
 <body data-theme="metal" data-layout="split" data-map-downloads="paused">
@@ -27,7 +27,7 @@
           <select id="dynastySelect" aria-label="選擇朝代">
             <option value="western-han" disabled>西漢（待建）</option>
             <option value="eastern-han" disabled>東漢（待建）</option>
-            <option value="three-kingdoms">三國（斷代）</option>
+            <option value="three-kingdoms">三國（逐年）</option>
             <option value="western-jin" selected>西晉</option>
             <option value="eastern-jin">東晉</option>
             <option value="liu-song">劉宋</option>
@@ -61,6 +61,7 @@
         </div>
         <button id="readerFocus" class="reader-focus-toggle" type="button" aria-controls="readerWorkspace">⛶ 沉浸閱覽</button>
         <a class="research-index-link" href="research-maps.html">歷年圖集</a>
+        <a class="research-index-link" id="wuConcurrent" hidden></a>
         <div class="year-stepper" role="group" aria-label="逐年瀏覽">
           <button id="previousYear" type="button" aria-label="上一年">←</button>
           <span id="readerYearLabel" aria-live="polite">公元304年</span>
@@ -72,7 +73,7 @@
         <span><i class="legend-normal">郡縣</i> 宋體類字體</span>
         <span><i class="legend-kingdom">封國</i> 楷體類字體</span>
         <span><i class="legend-change">本年變動</i> 加粗</span>
-        <span><i class="legend-uncertain">※</i> 年代或辨字存疑</span>
+        <span><i class="legend-uncertain">※</i> 年代、治所或辨字存疑</span>
         <span><i class="legend-citation">[1]</i> 點擊查看依據</span>
         <span id="fiefLegend"><i class="legend-ruler">某王之二年</i> 國主年次</span>
         <span id="qiaoLegend" hidden><i class="legend-qiao">僑郡／僑縣</i> 下劃線</span>
@@ -325,11 +326,12 @@
   <script src="registered-map-view.js?v=20261212"></script>
   <script src="research-maps.js?v=20261207c"></script>
   <script src="data/tongshi-jin.js?v=20261212"></script>
-  <script src="data/tongshi-eastern-jin.js?v=20261212"></script>
-  <script src="data/tongshi-liu-song.js?v=20261212"></script>
-  <script src="data/tongshi-southern-qi.js?v=20261212"></script>
-  <script src="data/tongshi-liang.js?v=20261212"></script>
+  <script src="data/tongshi-eastern-jin.js?v=20261212a"></script>
+  <script src="data/tongshi-liu-song.js?v=20261212a"></script>
+  <script src="data/tongshi-southern-qi.js?v=20261212a"></script>
+  <script src="data/tongshi-liang.js?v=20261212a"></script>
   <script src="data/tongshi-chen.js?v=20261212"></script>
-  <script src="app.js?v=20261212"></script>
+  <script src="data/annual-places.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
 </body>
 </html>

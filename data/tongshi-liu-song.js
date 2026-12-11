@@ -82,6 +82,14 @@
           note(row,'《通史》第六編治所欄校讀　'+seat.raw+'。');
         }
       }
+      // 舊版拆欄把下段按語連到寄地。只清理寄地顯示，原錄及證據編號仍在。
+      if (row.qiao_annotation?.context && hostPeriods[row.entity_id]) {
+        for (const c of row.qiao_annotation.context) {
+          if (c.kind!=='hosted_at' || !c.label?.includes('按：')) continue;
+          c.before_epub=c.label;
+          c.label=c.label.split('按：')[0].trim();
+        }
+      }
       if (row.entity_id==='ls6_c422' && row.parent_id==='ls6_p202') {
         note(row,'《通史》第六編第十一節列于湖。大明六至七年（462—463）淮南併宣城，仍按本項目《宋書》校訂暫列宣城。');
       }
@@ -152,6 +160,81 @@
       annual.unassigned_counts[level] += 1 - delta;
     }
   }
+  // 限原表當年已存在的州郡。州治、郡級僑寄地分欄記錄，不能用寄地推算縣治。
+  const seatPeriods = {
+    ls6_s540:[[431,478,'京口','第六編第一章第三節','元嘉八年分江南為南徐州。此前治廣陵的同名州另列。']],
+    ls6_s782:[
+      [431,450,'廣陵','第六編第一章第五節','元嘉八年割江淮之間為境。'],
+      [451,452,'盱眙','第六編第一章第五節','元嘉二十八年徙治盱眙，三十年省入南徐。'],
+      [454,478,'廣陵','第六編第一章第五節','孝建元年復立南兗，還治廣陵。']
+    ],
+    ls6_s1680:[
+      [422,429,'歷陽','第六編第一章第十一節','永初三年分置。'],
+      [439,444,'歷陽','第六編第一章第十一節、第十編第一章豫州表','依兩豫分合及遷治先後推列。'],
+      [459,460,'歷陽','第六編第一章第十一節、第十編第一章豫州表','依徙治姑熟前舊治推列。'],
+      [461,465,'姑熟','第六編第一章第十一節','大明五年割淮南、宣城，徙治姑孰，斷表作姑熟。'],
+      [466,466,'歷陽','第六編第一章第十一節','泰始二年九月復分，還治歷陽。'],
+      [471,478,'歷陽','第六編第一章第十一節、第十編第一章豫州表','依泰始七年復分、州治還歷陽推列。']
+    ],
+    ls6_s3238:[[421,478,'襄陽','第十編第二章雍州表、第六編第一章第十八節','元嘉二十六年割荊州四郡以後始有實土。']],
+    ls6_s3498:[
+      [440,440,'豫章','第六編第一章第十九節','元嘉十七年十月劉義康出鎮，復治尋陽的確年不詳。'],
+      [454,454,'尋陽','第六編第一章第十九節','據孝建元年臧質起兵事。']
+    ],
+    ls6_s1916:[
+      [421,455,'東陽城','第六編第一章第十二節','州治初在東陽城。'],
+      [456,463,'歷城','第六編第一章第十二節、第十編第三章青州表','《宋志》作孝建二年，依《通史》據《垣護之傳》《通鑑》改從孝建三年。'],
+      [464,468,'東陽城','第六編第一章第十二節','大明八年還治東陽，泰始五年初陷。']
+    ],
+    ls6_s1050:[
+      [468,471,'鍾離','第六編第一章第七節','淮北失後僑立，依本州原定展示起年。'],
+      [472,472,'東海朐','第六編第一章第七節','泰豫元年移治東海朐。'],
+      [473,478,'鍾離','第六編第一章第七節','元徽元年割鍾離等郡，還治鍾離。']
+    ],
+    ls6_s5352:[[470,478,'義陽','第十編第一章司州表、第六編第一章第二十六節','泰始六年立於義陽，元徽四年義陽等三郡方度屬司州。']],
+    ls10_s1574_1:[[421,478,'漢中','第十編第二章秦州表','此為僑秦州。']],
+    ls10_s1595_1:[[470,478,'郁洲','第十編第三章青州表','泰始六年始治郁洲，與淮北舊州分列。']]
+  };
+  // 雍州諸僑郡以割得實縣後為限，不向前推到初僑襄陽之時。
+  const hostPeriods = {
+    ls6_p418:[421,478,'于湖','第一、十一節','淮南併宣城期間不另列。'],
+    ls6_p444:[421,478,'江乘金城','第一、三節','元嘉八年隨郡改屬南徐州。'],
+    ls6_p606:[431,478,'京口','第三節'], ls6_p682:[421,478,'射陽境之山陽','第三至五節'],
+    ls6_p1014:[421,467,'角城','第六節'], ls6_p1024:[457,466,'睢陵','第六節','大明元年始割睢陵為實土。'],
+    ls6_p1034:[454,467,'城武','第六節'], ls6_p1624:[464,478,'合肥','第十、十一節'],
+    ls6_p1646:[421,478,'西陽','第十、十六節','寄地與州屬分列。'],
+    ls6_p2068:[433,468,'升城','第十二節'], ls6_p2752:[421,478,'黥布舊城','第十五、十九節'],
+    ls6_p3366:[457,478,'今湖北襄陽市襄州區西北','第十八節'],
+    ls6_p3382:[464,478,'今湖北丹江口市西北','第十八節'],
+    ls6_p3402:[457,478,'今湖北穀城縣東北','第十八節'],
+    ls6_p3416:[457,478,'今河南南陽市東南','第十八節'],
+    ls6_p3444:[464,478,'今河南鄧州市東南','第十八節'],
+    ls6_p3464:[464,478,'今湖北宜城市東南','第十八節'],
+    ls6_p3480:[457,478,'今湖北宜城市北','第十八節'],
+    ls6_p4140:[421,478,'萇陽','第二十一節'], ls6_p4148:[421,478,'廣都','第二十一節']
+  };
+  function supplyPlaces(annual) {
+    const y=annual.year;
+    for (const state of annual.states) {
+      const observed=state.boundary_projection ? (y===420?421:y===479?478:y) : y;
+      const line=seatPeriods[state.entity_id]?.find(([a,b])=>a<=observed && observed<=b);
+      if (line && !(y===464 && seats464[state.entity_id])) {
+        const [start,end,place,source,detail]=line;
+        const seat={...state.map_handoff?.seat,raw:'治'+place,coordinates:null,source,start,end,before_epub:state.map_handoff?.seat?.raw};
+        if (observed!==y) seat.projection_year=observed;
+        state.map_handoff={...state.map_handoff,seat};
+        note(state,'《通史》'+source+'　州治'+place+'。'+detail+(observed===y?'':'本交替年據'+observed+'年推列。'));
+      }
+      for (const p of state.prefectures) {
+        const span=hostPeriods[p.entity_id];
+        if (!span || y<span[0] || y>span[1] || y===464) continue;
+        const [start,end,raw,section,detail='']=span;
+        const source='《通史》第六編第一章'+section+'本郡條';
+        p.map_handoff={...p.map_handoff,hosted_at:{raw,source,start,end}};
+        note(p,source+'　僑寄'+raw+'。'+detail);
+      }
+    }
+  }
   global.TongshiSongYear = function (annual) {
     if (annual.year <= 422) addXi(annual);
     if (annual.year >= 469) addXiyang(annual);
@@ -159,6 +242,7 @@
       annual.counts.county.non_qiao--;
       annual.counts.county.qiao++;
     }
+    supplyPlaces(annual);
     if (annual.year===464) for (const s of annual.states) {
       const source = '《通史》第六編第二章大明八年表';
       const place = seats464[s.entity_id];

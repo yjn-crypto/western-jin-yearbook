@@ -49,6 +49,8 @@
   state(80,[549,550,'齊州','僅列兩次見載年。郡題？—551後與州按不盡合']);
   state(112,[542,557,'羅州','原文542前—557，大同八年已有刺史，此前置年未詳']);
   state(120,[504,534,'梁州','失南鄭後移鎮魏興，與漢中舊治分列'],[535,535,'南梁州','大同元年後改東梁州，改名確年未詳'],[536,551,'東梁州','546年斷代表作東梁州，承聖元年正月陷']);
+  state(126,[519,551,'岐州','州題519前，郡條明言天監末始自梁州移入。取前段終點次年作展示界，立州確年未詳']);
+  state(134,[537,552,'鄰州','州題537—552後，按語稱沒於552至554年間。循鄰近渠州處理，暫列至552年']);
   state(133,[537,552,'渠州','大同三年置，承聖元年至三年間沒，僅列至元年']);
   state(151,[538,553,'巂州','原文537後—553，546年有據，起界為推定']);
   function edit(n,i,spans,note) {
@@ -143,6 +145,7 @@
     links.supplemental_prefectures.push({id,state_id:s.id,n:name,o,q:!!q,ph,research_source:src});
     if(existing) Object.assign(existing,{status:'epub_observation', display_spans:[[a,b]]});
   }
+  for (const i of [1,2]) edit(126,i,[[519,551]],'新城、上庸先屬治南鄭的梁州，504年移屬治魏興的梁州，天監末來屬岐州。按前段至518年，暫自519年列。');
   edit(15,3,[[546,551]],'廣業郡尋改神農，改名年未詳。546年斷代表已作神農，郡題止551年。');
   const counties = new Map(reviewed.counties.map(c => [c.id,c]));
   const cid = i => 'lc_'+String(i).padStart(4,'0');
@@ -193,8 +196,8 @@
   one(47,555,557,[[1,10]],'承聖中復置，僅從年號結束後列新寧郡，確年未詳。');
   const lanling=reviewed.assignments.find(a=>a.county_id===cid(73));
   lanling.prefecture_name='蘭陵郡';
-  lanling.issues=['《通史》第八編南徐州蘭陵郡條明記武進改蘭陵，隸蘭陵僑郡。改名年未詳，未逐年投射。'];
-  lanling.source={...lanling.source,excerpt:'原表繫義興，據南徐州蘭陵郡條校正。武進改名年未詳，留在待考。'};
+  lanling.issues=['《通史》第八編南徐州蘭陵郡條明記武進改蘭陵，隸蘭陵僑郡。改名年未詳，一縣兩名合列。'];
+  lanling.source={...lanling.source,excerpt:'原表繫義興，據南徐州蘭陵郡條校正。武進改名年未詳，舊稱與新稱並存於一條。'};
   one(68,507,557,[[7,2]],'南徐州信義郡條據析婁置縣推郡縣同置，《隋志》並記信義、南沙等縣。');
   assign(79,[[502,506,[[7,1]]],[507,557,[[7,2]]]],'信義郡條列南沙為治，507年自晉陵郡析置為書中推定。');
   one(96,546,557,[[8,'太原郡']],'江州太原僑郡寄治彭澤，第二章已見。557年西江州旋廢，縣依還屬後列。');
@@ -249,11 +252,116 @@
   one(735,502,553,[[139,'南陰平郡'],[149,'南陰平郡']],'綿竹屬南陰平僑郡，隨郡自益州移屬西益、潼二州。');
   for(const x of links.county_links) if(['lc_0598','lc_0617'].includes(x.county_id))
     x.prefecture_ids.push(pref(70).id);
+  // 續訂。補入未能列出的縣與轉隸缺段。第一章「實縣存考」不列完整年限，
+  // 故分別採郡治、相接郡段、改置前末年等證據，不改工作簿的斷限或人工意見。
+  // 「甲／乙」同一縣只列一次。保留原名稱作資料連接，以顯示名供新舊兩名檢索。
+  const pairedNames=new Map();
+  function uncertainName(i, label, targets, note) {
+    pairedNames.set(cid(i),label);
+    one(i,502,557,targets,note+' 本年用名未能確定，兩名合列一縣。');
+  }
+  uncertainName(73,'武進／蘭陵',[[7,'蘭陵郡']],'南徐州蘭陵郡條及實縣第73條載梁改武進為蘭陵，第九編南徐州仍稱蘭陵。郡改名之502年不能用作縣改名年。');
+  for(const [i,label] of [[392,'始成／熙潭'],[394,'招集／懷集'],[395,'新熙／新建']])
+    uncertainName(i,label,[[87,10]],'嶺南實縣第14、16、17條及第七、九編新會郡條。齊末用前名，陳表用後名，《方輿紀要》只記梁陳間改名。');
+  uncertainName(422,'龍潭／銅陵',[[87,18],[89]],'嶺南實縣第44條及第七、九編新寧郡條。龍潭於梁陳間改銅陵，隨新寧郡轉屬新州。');
+  uncertainName(622,'觀陽／灌陽',[[115,4]],'沅湘實縣第27條及第九編零陵郡。齊、梁、陳縣題皆作觀陽，《方輿紀要》稱梁陳間訛作灌陽，未必是正式更名。');
+  uncertainName(634,'扶／扶夷',[[115,8]],'沅湘實縣第39條、第七編邵陵郡及第九編附二王琳轄區。齊作扶，558年表作扶夷，改名無確年。');
+  one(106,502,502,[[8,3]],'實縣第106條稱齊末廬陵郡已有高昌，梁仍有此縣，後併石陽。只取梁初承齊一點，並縣年未詳。');
+  one(145,502,555,[[8,2],[11]],'江州沿革、豫寧郡及實縣第142—146條。新吳原屬豫章，紹泰元年後析郡有四、五縣兩說。只列分歧前，未判此後屬豫寧。');
+  one(455,546,557,[[87,13]],'廣州梁泰郡治梁泰，546年斷表可核，《隋志》記平陳後改縣名。實縣第77、86條同引平興條，按第77條列一次，第86條留作互見。');
+  one(546,546,546,[[111,4]],'越州百梁郡及實縣第168條並稱存廢有疑。第二章以百梁為郡治，只列546年一點，不連帶推定始昌、宋西。');
+  one(585,556,557,[[113,1],[114,2]],'實縣第207條引《元和志》稱承聖末析湞陽置翁源。依原表暫繫清遠，從承聖年段過後始列，557年隨清遠移屬。');
+  assign(591,[[502,506,[[115,11]]],[507,557,[[113,3],[114,4]]]],'實縣第213條引《隋志》熙平郡桂陽條，梁置陽山郡。從齊末始興舊屬，507年依陽山郡條暫轉，557年隨郡。別於治郴的桂陽郡。');
+  one(645,502,502,[[119,8]],'巴漢實縣第11條引《隋志》金川條，梁初作上廉。取梁初承齊的上庸郡舊屬，改吉陽年未詳，後段不連補。');
+  assign(652,[[502,518,[[119,8],[120,7]]],[519,551,[[126,2]],false]],'巴漢實縣第18條，新豐從上庸郡。504年隨郡轉屬治魏興的梁州，天監末轉岐州，暫以519年分段。');
+  assign(653,[[502,518,[[119,7],[120,6]]],[519,551,[[126,1]],false]],'巴漢實縣第19條，原判綏陽從新城郡，504年隨郡移屬，天監末暫以519年轉岐州。另有綏州治所之說，所領郡乏考。');
+  one(665,525,553,[[121,8],[131,4]],'巴漢實縣第31條。縣題與所引《寰宇記》卷139均作平州，結語作平川。採縣題，普通六年置，535年隨遂寧郡轉巴州。');
+  one(672,547,553,[[131,13]],'巴州景陽郡及實縣第38條。《隋志》作境陽，郡條辨境、景音通。據《寰宇記》卷139，太清元年置郡及宕渠縣，至巴州沒前。');
+  one(717,544,553,[[142]],'戎州六同郡及實縣第23條。犍為為齊末及隋代之屬，梁大同十年立六同郡治僰道，546年斷表同。');
+  one(739,502,553,[[152,1]],'寧州及建平郡條都以味為治，546年斷表同。實縣第45條原屬齊建寧，梁末失陷，隨州列至553。原繫益州齊基郡與地望不合。');
+  one(744,502,546,[[152,14]],'寧州興古郡及實縣第50條。齊末有西中，546年斷表列為郡治，梁末廢，未詳其年。暫接至546年所見。');
+
+  // 人工已定郡屬者按原意見掛接。書表郡名有歧異時只標明州屬，附原判與郡治線索。
+  // 欄位依次為來源號、起訖、州號、郡號或郡名（null 表示只列州）、據以分段的條目。
+  const observations = [
+    [206,526,549,20,null,'淮南豫州、實縣第50條。526年克壽陽，547年改州名，549年沒。原判繫豫州梁郡，書列南梁郡、武安郡，未逕改郡名。'],
+    [214,548,548,43,null,'淮北實縣第2條，梁改招遠，549年復舊。依地望列於青、冀二州最後一個表年，原判東莞、琅琊二郡未見同年郡段。'],
+    [215,548,548,43,null,'淮北實縣第3條，梁置海安，魏因之。依第2條同例，僅列州陷前末年。非廣州東官郡海安。'],
+    [219,548,548,43,null,'淮北實縣第7條，東魏武定七年改高密為洛要。暫列青、冀二州末年，原書推屬僑齊郡，郡段未明。'],
+    [222,527,547,36,'南譙郡','西徐州及南譙郡條均治渦陽，與實縣第10條合。人工所指西徐州首郡，依原書作南譙，548年正月陷。'],
+    [226,548,548,37,1,'淮北實縣第14條引《地形志》，549年併平原、清河置臨泗。依人工暫繫宿預，只列東徐州末年。'],
+    [227,548,548,37,1,'淮北實縣第14、15條。549年併平原、清河置臨泗。依人工暫繫宿預，只列東徐州末年，別於青冀及陳州清河。'],
+    [236,532,532,38,null,'譙州及淮北實縣第24條，532年僅守譙城七月，所領郡乏考。原判暫繫西徐州譙郡，未據此混同渦陽所治南譙郡。'],
+    [241,547,547,42,null,'淮北實縣第29條、陳州條均指梁潁川郡，東魏武定六年（548）改置。僅取改置前一表年，未補造郡段。'],
+    [264,547,547,46,'汝南郡','河南豫州汝南郡條明定547年，治上蔡，次年正月失陷。依人工暫繫汝南，與治廣陵城的西豫州分列。'],
+    [268,547,547,50,null,'河南殷州及實縣第5條，547年以項為州治，半年後沒。郡條推屬陳郡，人工僅定到州，依原判列此。'],
+    [337,546,549,76,null,'北郢州及實縣第69條。546年斷表治定陽，州題止549年。依人工只繫州，未因上明為唯一已知郡而改屬。'],
+    [474,546,557,94,null,'雙州及實縣第96條。546年斷表以開陽為開陽郡治，第九編雙州亦引《方輿紀要》稱梁置縣為開陽郡治。原判繫永熙郡，保留兩說。'],
+    [503,546,557,99,null,'靜州及實縣第125條。546年斷表列武城治豪靜、開江治開江。原判兩郡合題，故不拆配，縣列一次。'],
+    [562,546,557,107,null,'利州及實縣第184條。546年斷表利州治金寧，領郡乏考。原判日南郡見隋制，未據以補梁郡。'],
+    [563,546,557,108,null,'明州及實縣第185條。546年斷表明州治交谷，領郡乏考。原判日南郡見隋制，未據以補梁郡。'],
+    [570,557,557,109,null,'嶺南實縣第192條引《方輿紀要》稱梁置。第九編德州九德郡有此縣，原判日南為隋屬。只按陳初州屬回推梁末一點。'],
+    [616,520,557,115,3,'沅湘實縣第21條引《元和志》稱天監中分陰山置湘潭。天監年號終後始列，依人工繫衡陽，建縣確年未詳。第九編王琳、陳表繫湘東，後代郡屬不回填梁。'],
+    [650,502,503,119,7,'梁州新城郡條明言齊末南新城即梁新城，治房陵。原判南新城郡，隨同一郡地列。'],
+    [650,504,518,120,6,'漢中沒後移屬治魏興之梁州，郡治房陵。取原表天監末分段，轉屬岐州確年未詳。'],
+    [650,519,551,126,1,'岐州新城郡條明言天監末來屬，546年斷表仍治房陵。519為接續展示界。'],
+    [659,502,504,119,null,'梁州南部郡治南部，郡按辨齊梁之際存廢不一，原判另繫巴西郡，暫只列州。'],
+    [659,505,552,121,null,'南梁、北巴州南部郡條及546年斷表均治南部，原判另繫巴西郡，暫只列州。'],
+    [662,502,504,119,null,'梁州歸化郡治曾口，505年沒。原判清化郡，該名見《隋志》，只列州屬。'],
+    [662,535,553,131,null,'巴州歸化郡治增口，與前段曾口今地相合。535年復得，原判繫清化郡，暫只列州。'],
+    [663,525,534,121,null,'南梁、北巴州哀戎郡條引《寰宇記》普通六年置郡及其章縣。原判清化郡，該名見《隋志》，暫只列州。'],
+    [663,535,553,131,null,'535年哀戎郡移巴州，郡治其章，546年斷表同。原判繫清化郡，暫只列州。'],
+    [674,502,504,119,5,'巴漢實縣第40條，天監元年分閬中置大寅。原判巴西郡，按閬中地望暫繫梁州北巴西郡。'],
+    [674,505,552,121,1,'南梁、北巴州條載巴西復歸，首郡北巴西治閬中。依人工巴西郡及析縣地望暫繫，別於蜀中巴西、梓潼二郡。'],
+    [678,537,552,134,null,'鄰州及巴漢實縣第44條，大同三年置鄰州、鄰山縣，郡乏考。州沒於552至554年間，暫列至552年。'],
+    [679,537,552,134,null,'鄰州及巴漢實縣第45條，大同三年置鄰水，寄理州城。州沒於552至554年間，暫列至552年。'],
+    [681,536,553,135,null,'萬州開巴郡條及546年斷表均治東鄉。原判繫通川郡，該名見《隋志》，暫只列州。'],
+    [685,552,552,138,null,'巴漢安州及實縣第51條以南安為州治，所繫南安僑郡無獨立郡段。承聖二年春失陷，只取前一表年。']
+  ];
+  function attachObservations(result, states, year) {
+    const waiting = new Map(result.pending.map(p => [p.county.id,p]));
+    for (const [index,start,end,n,target,note] of observations) {
+      if (year<start || year>end) continue;
+      const entry=waiting.get(cid(index)), state=states.find(s=>s.id===sid(n));
+      if (!entry || !state) continue;
+      const {county,assignment,source:src}=entry;
+      let row;
+      if (target===null) {
+        const id=sid(n)+'_unassigned';
+        row=state.rows.find(r=>r.id===id);
+        if (!row) {
+          const label='郡屬待考';
+          const ph={...state.phase,name:label,raw:'僅列州屬，各縣斷限見縣注',uncertain:true,administrative_count:false};
+          const ref=source(state.entity,label,'本欄按州收有據的縣。郡屬未明或各說不一，不計作郡或州直轄。');
+          row={id,name:label,displayLabel:label,phase:ph,entity:{id,n:label,ph:[ph]},source:ref,
+            order:999,uncertain:true,qiao:false,unknownPrefecture:true,directCounties:true,kingdom:false,
+            ruler:null,fiveRankFiefs:[],chenFiefs:[],liangFiefs:[],counties:[]};
+          state.rows.push(row);
+        }
+      } else {
+        row=state.rows.find(r=>typeof target==='string'?r.name===target:r.id===pid(n,target));
+        if (!row) continue;
+      }
+      const evidence={...src,source_label:book+section(county.region)+' · '+county.name+'；'+src.source_label,
+        excerpt:'續訂 · '+year+'年 '+state.name+' '+row.name+' '+county.name+'。'+note+'\n\n原表及覆核意見\n'+src.excerpt.replace('展示時段：','原縣表時段：'),
+        editorial_note:'※ 所列為有據或推定可見期，不據此判定建廢年。原縣表時段及人工意見保留。'};
+      row.counties.push({id:county.id,name:county.name,order:index,uncertain:true,timeless:false,qiao:!!county.q,
+        source:evidence,entity:{...county,n:county.name,source:evidence},reviewedAssignment:assignment,
+        phase:{...phase(county.name,start,end,note),source:evidence},kingdom:false,ruler:null,
+        fiveRankFiefs:[],chenFiefs:[],liangFiefs:[],localOfficers:[]});
+      row.counties.sort((a,b)=>a.order-b.order);
+      waiting.delete(county.id);
+      result.attached++;
+    }
+    result.pending=result.pending.filter(p=>waiting.has(p.county.id));
+  }
   // 工作簿的歷史結論仍留在原始資料。冊頁提示按當年實際所繫郡解讀。
   const attached = G.LIANG_COUNTY_MODEL.attachCounties;
   G.LIANG_COUNTY_MODEL.attachCounties = (states,year) => {
     const result=attached(states,year);
+    attachObservations(result, states, year);
     for (const s of states) for(const r of s.rows) for(const c of r.counties) {
+      if(pairedNames.has(c.id)) c.displayName=pairedNames.get(c.id);
       const link=c.entityLink;
       if (!link?.id.startsWith('ts-')) continue;
       const q=c.reviewedAssignment;
@@ -275,7 +383,10 @@
     };
     for(const s of snapshot.states) {
       add(s);
-      for(const r of s.rows) {add(r,s.id);for(const c of r.counties) add(c,r.id);}
+      for(const r of s.rows) {
+        if(!r.directCounties) add(r,s.id);
+        for(const c of r.counties) add(c,r.directCounties?s.id:r.id);
+      }
     }
     const moves=new Map();
     for(const [n,idx,dest,name] of [

@@ -208,6 +208,74 @@
     return {...item,seat:item.seat || (state && !label.startsWith('治所') ? source : null),
       tongshi_place:source,notes:[note,...item.notes]};
   }
+  // 第一章與第十編可繫年的治所、寄地。資料解碼後不同年共用物件，必須先複製才附本年說明。
+  // [起、迄、地名、出處、補注]。起迄只用來篩選該年已列的實體。
+  const annualPlaces = {
+    ej5_s18431:[[317,420,'建康','第五編第一章第一節揚州序']],
+    ej5_s19037:[[411,420,'彭城','第五編第一章第三節北徐州序','義熙七年始分淮北為北徐州。']],
+    ej5_s19183:[[418,420,'滑臺','第五編第一章第四節、第十編第一章兗州表','取劉裕平河南後一段，不與廣陵僑兗州相混。']],
+    // 刺史往返頻繁，按年記所見，不由一次駐鎮推及整個任期。
+    ej5_s19357:[
+      [322,'壽春'],[329,'蕪湖'],[338,'邾城'],[340,'武昌'],[342,'蕪湖'],[345,'牛渚'],
+      [346,'蕪湖'],[349,'壽春'],[362,'壽春'],[371,'歷陽'],[373,'姑熟'],[385,'馬頭'],
+      [387,'歷陽'],[406,'姑熟']
+    ].map(([y,name])=>[y,y,name,'第十編第一章豫州表，參《南齊書》卷十四豫州條','只錄本年所見刺史治所。']),
+    ej5_s19603:[[410,420,'東陽','第五編第一章第六節青州序','平廣固後為北青州治。']],
+    ej5_s19743:[[418,420,'虎牢','第五編第一章第七節所引《宋書·州郡志》及第十編第一章司州表','州序總題及義熙十四年斷表作治所乏考。此處只取關洛平定後的記載，起年從寬留疑。']],
+    ej5_s20413:[[317,328,'臨湘','第五編第一章第十節湘州序'],[412,416,'臨湘','第五編第一章第十節湘州序']],
+    ej5_s20607:[[317,339,'豫章','第五編第一章第十一節江州序','咸康六年始徙尋陽，後又還治豫章。']],
+    ej5_s21601:[[317,420,'番禺','第五編第一章第十六節廣州序']],
+    ej5_s22029:[[317,420,'龍編','第五編第一章第十七節交州序']],
+    ej5_p18757:[[329,411,'江南','第五編第一章第一節淮南郡條','郡與同名實郡分列，未以後來的郡境指認早期治所。'],
+      [412,420,'于湖','第五編第一章第一節淮南郡條','據所引錢大昕說，義熙八年割丹楊之于湖為境。']],
+    ej5_p18789:[[317,334,'丹陽郡','第五編第一章第一節琅邪郡條','初有相而無土地。'],
+      [335,420,'江乘金城','第五編第一章第一節琅邪郡條','咸康元年桓溫領郡，割江乘為境。']],
+    ej5_p18993:[[413,420,'射陽境之山陽','第五編第一章第二節山陽郡條']],
+    ej5_p19005:[[397,420,'堂邑','第五編第一章第二節秦郡條','安帝時改堂邑為秦郡，確年未詳。']],
+    ej5_p19169:[[413,420,'角城','第五編第一章第三節淮陽國條']],
+    ej5_p19577:[[329,394,'春谷','第五編第一章第五節廬江郡條','條下標「329後」，初年仍屬推定。'],
+      [395,420,'陽谷','第五編第一章第五節廬江郡春谷條','按縣目自395年稱陽谷，為避諱更名，並未遷治。']],
+    ej5_p19587:[[340,420,'西陽','第五編第一章第五節西陽郡條']],
+    ej5_p20395:[[373,420,'黥布舊城','第五編第一章第九節新蔡郡條','郡屬仍從原校列豫州。']],
+    ej5_p21061:[[319,420,'萇陽','第五編第一章第十二節陰平郡條','按本條記寄地，不據此推斷全期實控。']],
+    ej5_p21219:[[352,420,'廣都','第五編第一章第十三節寧蜀郡條','依條首所列寄地。按語明言諸志無寄治之文，屬考定。']]
+  };
+  function withAnnualPlace(item, year) {
+    const line=annualPlaces[item.id]?.find(([a,b])=>year>=a && year<=b);
+    // 418 年沿用原斷表。司州另列沿革異說，保留原觀察記錄。
+    if (year===418) {
+      item=attachPlace(item);
+      if (item.tongshi_place && item.id!=='ej5_s19743') return item;
+    }
+    if (!line) return item;
+    const [start,end,label,source,extra='']=line;
+    const state=item.level==='state';
+    const raw=(state?'州治':'僑寄')+label;
+    const place={raw,source,start,end,coordinates:null};
+    if (state && item.seat?.raw) place.before_epub=item.seat.raw;
+    if (item.id==='ej5_s19357') {
+      place.evidence_ids=[...new Set([...(item.evidence_ids||[]),'ejp_state_ev1530_1'])];
+      item={...item,evidence_ids:place.evidence_ids};
+    }
+    const note='《通史》'+source+'　'+raw+'。'+extra;
+    return {...item, [state?'seat':'hosted_at']:place,
+      tongshi_place:item.tongshi_place||place, notes:[note,...(item.notes||[])]};
+  }
+  // 義熙十四年北雍州得而復失，補足原有年內記錄的上下級關係，不入年度主表。
+  const northYong = {
+    s19839:[null,'長安'], p19841:['s19839','長安'], c19843:['p19841'], c19845:['p19841'], c19847:['p19841'],
+    p19849:['s19839','臨晉'], c19851:['p19849'], p19853:['s19839','池陽'], c19855:['p19853'],
+    p19857:['s19839'], p19859:['s19839','槐里'], c19861:['p19859'], p19863:['s19839'], p19865:['s19839']
+  };
+  years[418].intra_year_records=years[418].intra_year_records.map(row=>{
+    const span=northYong[row.entity_id.replace(/^ej5_/,'')];
+    if (!span) return row;
+    const [parent,seat]=span;
+    const note='《通史》第五編第一章第八節　義熙十四年正月關中略定，北雍州始有實土。十一月長安失陷，本條只記年內所見。'+
+      (seat ? '治'+seat+'。' : row.level==='prefecture'?'郡治及屬縣乏考。':'');
+    return {...row,parent_id:parent?'ej5_'+parent:null,seat:seat?{raw:seat,coordinates:null}:null,
+      notes:[note],note,previous_note:row.note,evidence_ids:[...new Set([...row.evidence_ids,'ej5_ev19839'])]};
+  });
   // 同一條的展示期段在341—372年間保持一致，原條所列342年仍見 raw。
   for (const [y,annual] of Object.entries(years)) {
     const year=Number(y);
@@ -246,12 +314,11 @@
           } : c);
         }
         counties.forEach(amend);
-        if (counties===pref.counties) return pref;
-        changed=true;
-        return {...pref,counties};
+        const updated=withAnnualPlace(counties===pref.counties ? pref : {...pref,counties},year);
+        if (updated!==pref) changed=true;
+        return updated;
       });
-      if (year===418) return attachPlace({...state,prefectures:prefectures.map(attachPlace)});
-      return changed?{...state,prefectures}:state;
+      return withAnnualPlace(changed?{...state,prefectures}:state,year);
     });
     for (const group of [annual.unassigned,annual.undated_refs]) group.forEach(amend);
   }

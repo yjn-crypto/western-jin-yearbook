@@ -1,8 +1,15 @@
 # 漢魏六朝年度州郡縣表
+## 三國逐年表及兩晉南朝續訂（2026 年 12 月 12 日）
+
+[三國逐年查詢](https://yjn-crypto.github.io/western-jin-yearbook/three-kingdoms.html) · [三張斷代表](https://yjn-crypto.github.io/western-jin-yearbook/three-kingdoms.html?year=all) · [續訂記錄及分朝用例](reports/three-kingdoms-annual.md)
+
+依《通史》第二版第三編各州郡縣沿革，分列 220—279 年。逐年表、歷年沿革與原書三個斷面可分開查詢，支援相鄰年度對讀、全 60 年或當前選表 CSV 匯出。266—279 年孫吳和西晉可同年互查。三國圖仍為 262 年斷面。
+
+兩晉南朝增補治所及僑寄地。東晉 418 年北雍州另列年內建置，南齊補讀司州，蕭梁續繫 46 個縣級來源編號。下列舊版數字隨原校記保留。
 
 ## 《中國行政區劃通史》電子本校訂（2026-12-12）
 
-[校訂總目與分朝記錄](reports/tongshi-20261212.md)　·　[三國斷代表](https://yjn-crypto.github.io/western-jin-yearbook/three-kingdoms.html)　·　[兩晉南朝年度表](https://yjn-crypto.github.io/western-jin-yearbook/)　·　[梁陳地方官制](https://yjn-crypto.github.io/liang-officials/?q=刺史)
+[校訂總目與分朝記錄](reports/tongshi-20261212.md)　·　[三國斷代表](https://yjn-crypto.github.io/western-jin-yearbook/three-kingdoms.html?year=all)　·　[兩晉南朝年度表](https://yjn-crypto.github.io/western-jin-yearbook/)　·　[梁陳地方官制](https://yjn-crypto.github.io/liang-officials/?q=刺史)
 
 新增 221、239、262 年三國州郡縣表。兩晉及宋、齊、梁、陳的年表按政區實體校名、修補領屬與治所，配準圖同步。梁陳刺史年表另附分州郡都督區考釋。以下歷次說明保留為各版記錄。
 
