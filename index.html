@@ -7,6 +7,7 @@
   <meta name="description" content="依據《中國行政區劃通史》逐年重建漢魏六朝州郡縣，並附封國資料。">
   <link rel="stylesheet" href="style.css?v=20261020.reader4">
   <link rel="stylesheet" href="reader.css?v=20261212a">
+  <link rel="stylesheet" href="qiao-351.css?v=20261212c">
   <link rel="stylesheet" href="research-maps.css?v=20261212b">
 </head>
 <body data-theme="metal" data-layout="split" data-map-downloads="paused">
@@ -56,7 +57,7 @@
       <div class="reader-navigation">
         <div class="layout-switch" role="group" aria-label="閱覽分區">
           <button type="button" data-reader-layout="split" aria-pressed="true" aria-controls="mapPane textPane"><span aria-hidden="true">▥</span> 圖文分區</button>
-          <button type="button" data-reader-layout="map" aria-pressed="false" aria-controls="mapPane textPane"><span aria-hidden="true">▧</span> 專覽地圖</button>
+          <button type="button" data-reader-layout="map" aria-pressed="false" aria-controls="mapPane textPane"><span aria-hidden="true">▧</span> <span id="mapLayoutCaption">專覽地圖</span></button>
           <button type="button" data-reader-layout="text" aria-pressed="false" aria-controls="mapPane textPane"><span aria-hidden="true">☰</span> 專覽年表</button>
         </div>
         <button id="readerFocus" class="reader-focus-toggle" type="button" aria-controls="readerWorkspace">⛶ 沉浸閱覽</button>
@@ -87,6 +88,7 @@
 
     <div id="readerWorkspace" class="reader-workspace">
     <div id="mapPane" class="map-pane">
+    <section id="qiao351" aria-label="永和七年僑置與原籍對照" hidden></section>
     <section id="researchMapPanel" class="year-map-panel" aria-label="本年編繪圖與配準圖" hidden></section>
     <section id="yearMapPanel" class="year-map-panel" aria-labelledby="yearMapTitle" hidden>
       <header class="year-map-heading">
@@ -326,7 +328,7 @@
   <script src="legacy-map-focus.js?v=20261212b"></script>
   <script src="registered-map-view.js?v=20261212b"></script>
   <script src="atlas-plate-frames.js?v=20261212b"></script>
-  <script src="research-maps.js?v=20261212b"></script>
+  <script src="research-maps.js?v=20261212c"></script>
   <script src="data/tongshi-jin.js?v=20261212"></script>
   <script src="data/tongshi-eastern-jin.js?v=20261212a"></script>
   <script src="data/tongshi-liu-song.js?v=20261212a"></script>
@@ -334,6 +336,7 @@
   <script src="data/tongshi-liang.js?v=20261212a"></script>
   <script src="data/tongshi-chen.js?v=20261212"></script>
   <script src="data/annual-places.js?v=20261212a"></script>
-  <script src="app.js?v=20261212b"></script>
+  <script src="qiao-351.js?v=20261212c"></script>
+  <script src="app.js?v=20261212c"></script>
 </body>
 </html>

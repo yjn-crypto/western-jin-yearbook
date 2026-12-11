@@ -113,6 +113,7 @@
     document.body.dataset.layout=layout;
     $('mapPane').hidden=layout==='text';
     $('textPane').hidden=layout==='map';
+    window.Qiao351.update(currentDynasty.key,Number(yearSelect.value),layout);
     for(const button of document.querySelectorAll('[data-reader-layout]'))button.setAttribute('aria-pressed',String(button.dataset.readerLayout===layout));
     const url=new URL(window.location.href);
     if(layout==='split')url.searchParams.delete('layout');else url.searchParams.set('layout',layout);
@@ -3056,6 +3057,7 @@
   }
 
   function syncMainLocation() {
+    window.Qiao351.update(currentDynasty.key,Number(yearSelect.value),readerLayout);
     const url=new URL(window.location.href);
     if(searchInput.value)url.searchParams.set('q',searchInput.value);else url.searchParams.delete('q');
     if(currentDynasty.key==='western-jin')url.searchParams.delete('dynasty');else url.searchParams.set('dynasty',currentDynasty.key);

@@ -1,0 +1,55 @@
+#mapPane.q351-active > :is(#researchMapPanel,#yearMapPanel), #qiao351[hidden], #qiao351 [hidden] { display:none }
+#qiao351 {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:10px;
+  height:max(540px,calc(100dvh - 24px)); padding:12px 14px;
+  background:var(--paper-2); border:1px solid var(--line); border-top:2px solid var(--accent);
+  font-size:.86rem; color:var(--ink);
+}
+.q351-tools,.q351-map header,.q351-map header div {display:flex; align-items:center; gap:8px}
+.q351-tools {flex-wrap:wrap}
+.q351-tools h2,.q351-map h3 {margin:0; padding:0; border:0; font:600 1.1rem/1.4 "Songti TC","Songti SC",serif; color:var(--accent)}
+.q351-tools h2 {margin-right:10px; letter-spacing:.12em}
+#qiao351 :is(input,select,button) {font:inherit; line-height:1.3; min-height:32px; color:inherit; border:1px solid var(--line); padding:5px 9px; border-radius:4px; background:var(--paper-2)}
+#qiao351 input {width:13em}
+#qiao351 select {min-width:12em; flex:1 1 15em; max-width:100%; text-overflow:ellipsis}
+#qiao351 button {cursor:pointer; color:var(--accent); white-space:nowrap}
+#qiao351 button:disabled {opacity:.4; cursor:default}
+#qiao351 button:hover:not(:disabled) {background:var(--theme-pale)}
+#qiao351 :focus-visible {outline:2px solid var(--accent); outline-offset:1px}
+.q351-pair,.q351-info {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; min-height:0}
+.q351-map {display:flex; flex-direction:column; min-width:0; min-height:0; border:1px solid var(--line)}
+.q351-map header {padding:6px 9px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:4px 10px}
+.q351-map header h3 {font-size:1rem}
+.q351-map header span {color:var(--muted); font-size:.8rem}
+.q351-map header div {margin-left:auto; gap:3px}
+#qiao351 .q351-map button {min-width:28px; min-height:26px; padding:2px 4px; font-variant-numeric:tabular-nums}
+#qiao351 button[data-zoom="fit"] {min-width:54px; font-size:.77rem}
+.q351-view {overflow:hidden; position:relative; flex:1 1 0; min-height:0; touch-action:none; user-select:none; -webkit-user-select:none; background:#f1eee5; cursor:zoom-in}
+.q351-sheet,.q351-sheet img,.q351-sheet > svg {position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; max-width:none; display:block}
+.q351-fitted path:last-child {stroke-dasharray:6 3}
+.q351-borrowed path:last-child {stroke:#663887; fill:#b892df}
+.q351-loading {position:absolute; top:45%; width:100%; text-align:center; color:var(--muted)}
+.q351-info p {margin:0; line-height:1.55; height:4.65em; overflow:auto; padding:0 8px; color:var(--muted)}
+.q351-info strong {display:block; font-size:.9rem; color:var(--ink); font-weight:650}
+.q351-info .q351-origin strong {color:#852039}
+body.q351-reading {overflow:hidden}
+body.q351-reading #mapPane {position:static; animation:none}
+#qiao351.q351-wide {position:fixed; inset:0; z-index:100; width:100vw; height:100dvh}
+@media(max-width:780px){
+  #qiao351 {gap:6px; padding:7px; font-size:.8rem; height:max(650px,calc(100dvh - 12px))}
+  .q351-tools {gap:5px}
+  .q351-tools h2 {display:none}
+  #qiao351 input {width:36%}
+  #qiao351 select {min-width:0; flex-basis:55%}
+  .q351-pair {grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:5px}
+  .q351-map header {padding:3px 6px; gap:4px}
+  .q351-map header h3 {font-size:.9rem}
+  .q351-map header span {font-size:.7rem}
+  .q351-info {gap:4px}
+  .q351-info p {height:6.2em; padding:0 3px}
+}
+#qiao351 button[data-zoom="cluster"] {font-size:.76rem; color:var(--accent); margin-right:5px}
+@media(max-width:480px){
+  #qiao351 .q351-map header span {display:none}
+  #qiao351 .q351-map button {min-width:24px; padding-inline:3px}
+}

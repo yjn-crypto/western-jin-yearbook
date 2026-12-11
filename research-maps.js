@@ -140,6 +140,17 @@
     } else {
       actions.append(yearbookLink);
     }
+    if (initialMap.dynasty === 'eastern-jin' && initialMap.year === 351) {
+      const compare = makeLink('僑置對照', 'index.html?dynasty=eastern-jin&year=351&layout=map');
+      if (inYearbook) compare.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (expanded.open) expanded.close();
+        if (document.fullscreenElement === viewer) document.exitFullscreen();
+        document.querySelector('[data-reader-layout="map"]').click();
+      });
+      actions.append(compare);
+    }
     function refreshChoices() {
       select.replaceChildren(...choices.map((map, index) => new Option(map.title, String(index))));
       select.hidden = choices.length < 2;
