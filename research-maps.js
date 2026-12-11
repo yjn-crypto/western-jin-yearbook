@@ -11,7 +11,7 @@
   let preferInteractive = false;
   let registeredViewport = null;
   let carryRegistration = false;
-  let pendingChenEntity = null;
+  let pendingEntity = null;
   const chenAnchorYears = new Set([559, 562, 572, 577, 588]);
 
   function fileName(map) {
@@ -44,6 +44,25 @@
     homePanel.hidden = false;
     mapPane.classList.add('research-active');
     homePanel.querySelector('.research-surface')?.focus({preventScroll: true});
+  }
+
+  // This independent plate has geographic unit keys, including separate Wei
+  // and Wu provinces of the same name. Never infer a county from its text.
+  async function area262(id,level,frame) {
+    const key = level === 'state' ? 'zhou' : 'jun_guo';
+    const response = await fetch('data/jin-maps/three-basemap-sources/tan262-' + key + '_territories.geojson.gz');
+    if (!response.ok) throw new Error('未能載入262年圖界');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const json = bytes[0] === 31 && bytes[1] === 139
+      ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+      : JSON.parse(new TextDecoder().decode(bytes));
+    const found = json.features.filter(f => f.properties.entity_key === id);
+    if (found.length !== 1 || /未閉界|未闭界|未标郡名/.test(id)) return null;
+    const tableName = Object.keys(window.THREE_KINGDOMS_MAP_LINKS).find(key => window.THREE_KINGDOMS_MAP_LINKS[key] === id);
+    const name = (tableName || id).split('|').join(' · ');
+    const entity = '262/' + encodeURIComponent(id);
+    const feature = {geometry:found[0].geometry,properties:{id:entity,name,level,role:'area',source:'262年原圖 · ' + id.split('|').join(' · ')}};
+    return window.RegisteredMapView.targetIndex([feature])(entity,level,frame);
   }
 
   function createViewer(panel, choices, initialMap, inYearbook) {
@@ -79,8 +98,14 @@
     const surface = find('.research-surface');
     const img = find('img');
     const plateMarker = find('.plate-location');
+    const overlay = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    overlay.setAttribute('class','plate-area');
+    overlay.setAttribute('aria-hidden','true');
+    overlay.setAttribute('preserveAspectRatio','none');
+    find('.research-graphic').append(overlay);
     const locationStatus = find('.research-location');
     const chen = inYearbook && initialMap.dynasty === 'chen';
+    const is262 = initialMap.year === 262 && fileName(initialMap) === 'three-kingdoms-262.svg';
     const status = find('.research-status');
     const title = document.createElement(inYearbook ? 'h2' : 'h1');
     find('.research-heading').append(title);
@@ -128,6 +153,8 @@
     let pendingCenter = null;
     let manualSelection = false;
     let focusRequest = 0;
+    let waitingForLayer = null;
+    let retryLayer = null;
 
     function rememberRegistration() {
       if (!selected.registration || !surface.clientWidth || !surface.clientHeight) return;
@@ -183,6 +210,9 @@
     function display(map) {
       rememberRegistration();
       focusRequest++;
+      waitingForLayer = null;
+      overlay.replaceChildren();
+      selected.registration?.focusEntity(null);
       pendingCenter = null;
       locationStatus.hidden = true;
       plateMarker.hidden = true;
@@ -205,7 +235,11 @@
       note.querySelector('p').textContent = map.note || '';
       if (!inYearbook) {
         document.title = map.title + ' · 歷年圖集';
-        yearbookLink.hidden = !map.dynasty;
+        yearbookLink.hidden = !map.dynasty && !is262;
+        if (is262) {
+          yearbookLink.href = 'three-kingdoms.html?year=262';
+          yearbookLink.textContent = '本年年表';
+        }
         if (map.dynasty) {
           yearbookLink.href = 'index.html?' + new URLSearchParams({dynasty: map.dynasty, year: map.year});
           yearbookLink.textContent = '本年年表';
@@ -229,47 +263,85 @@
       img.src = map.revision ? map.file + '?v=' + encodeURIComponent(map.revision) : map.file;
     }
 
-    async function focusChenEntity(id, label) {
+    async function focusEntity(id, level, label) {
       const request = ++focusRequest;
       const registration = selected.registration;
-      let point;
+      const annual = choices.find(choice => choice.registration);
+      const area = level === 'state' || level === 'prefecture';
+      waitingForLayer = null;
+      pendingCenter = null;
       plateMarker.hidden = true;
-      try {
-        point = registration ? registration.focusEntity(id) : await window.ChenPlateFocus.locate(selected.file, id);
-      } catch (error) {
-        if (request === focusRequest) {
-          locationStatus.hidden = false;
-          locationStatus.textContent = '圖上定位資料未能載入。請再點一次政區名稱。';
-        }
+      overlay.replaceChildren();
+      locationStatus.hidden = false;
+      if (!annual && !is262 && (area || !chen)) {
+        waitingForLayer = [id,level,label];
+        locationStatus.textContent = '正在載入本年政區資料…';
+        if (retryLayer) { const retry = retryLayer; retryLayer = null; retry(); }
         return;
       }
-      if (request !== focusRequest) return;
-      locationStatus.hidden = false;
-      if (!point) {
-        const note = registration ? registration.locationNote?.(id) : await window.ChenPlateFocus.locationNote(selected.file, id);
-        if (request !== focusRequest) return;
-        locationStatus.textContent = (label || '此政區') + '在本圖尚無可定位的位置。' + (note || '');
-        const annual = !registration && choices.find(choice => choice.registration);
-        if (annual) {
-          const link = document.createElement('button');
-          link.type = 'button';
-          link.textContent = '在本年配準圖查看';
-          link.onclick = () => { display(annual); focusChenEntity(id, label); };
-          locationStatus.append(' ', link);
+      let point, frame;
+      try {
+        if (is262) {
+          locationStatus.textContent = '正在載入262年州郡範圍…';
+          frame = window.AtlasPlateFrames.frameFor(selected.file);
+          point = await area262(id,level,frame);
+        } else if (registration) {
+          point = registration.focusEntity(id,level);
+          frame = registration;
+        } else if (chen && level === 'county') {
+          point = await window.ChenPlateFocus.locate(selected.file,id);
+          if (point?.level !== 'county' || point.role !== 'seat') point = null;
+        } else {
+          frame = chen ? await window.ChenPlateFocus.frameFor(selected.file) : window.AtlasPlateFrames.frameFor(selected.file);
+          if (request !== focusRequest) return;
+          if (!frame && annual) {
+            display(annual);
+            return focusEntity(id,level,label);
+          }
+          if (frame) point = annual.registration.targetFor(id,level,frame);
         }
+        if (request !== focusRequest) return;
+        if (!point) {
+          const note = !area && (registration ? registration.locationNote?.(id) :
+            chen && await window.ChenPlateFocus.locationNote(selected.file,id));
+          if (request !== focusRequest) return;
+          locationStatus.textContent = (label || '此政區') + (area
+            ? '在本圖尚無可單獨標示的範圍。' : '在本圖尚無可定位的縣治。') + (note || '');
+          if (!registration && annual) {
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.textContent = '在本年配準圖查看';
+            link.onclick = () => { display(annual); focusEntity(id,level,label); };
+            locationStatus.append(' ', link);
+          }
+          return;
+        }
+      } catch (error) {
+        if (request === focusRequest) locationStatus.textContent = '圖上定位資料未能載入。請再點一次政區名稱。';
         return;
       }
       const name = label || point.name;
-      const detail = [point.source, point.note].filter(Boolean).join(' · ');
-      const method = point.role === 'area' ? '政區範圍' : '治所';
+      const reference = point.status === 'reference' ?
+        (point.sourceYear ? point.sourceYear + '年' : '') + '參考' + (area ? '界' : '點') : '';
+      const detail = [reference,frame?.registrationNote,point.cropped && '僅顯示本圖可見部分',point.source,point.note].filter(Boolean).join(' · ');
+      const method = area ? (level === 'state' ? '州域' : '郡級政區範圍') : '縣治';
       locationStatus.textContent = name + ' · ' + method + (detail ? '　' + detail : '');
-      if (!registration) {
+      if (!registration && area) {
+        overlay.setAttribute('viewBox',[0,0,frame.width,frame.height].join(' '));
+        window.RegisteredMapView.paintArea(overlay,point);
+      } else if (!registration) {
         plateMarker.style.left = (100 * point.x) + '%';
         plateMarker.style.top = (100 * point.y) + '%';
         plateMarker.firstElementChild.textContent = name;
         plateMarker.hidden = false;
       }
-      setZoom(Math.max(zoom, point.level === 'county' ? 8 : point.level === 'prefecture' ? 3 : 2));
+      if (area) {
+        // Fit all islands and enclaves together, including after a close-up of a county.
+        const w = surface.clientWidth, h = surface.clientHeight;
+        const fit = Math.min(w / frame.width, h / frame.height);
+        const extent = Math.min(w / (frame.width * point.spanX), h / (frame.height * point.spanY));
+        setZoom(fit > 0 ? .77 * extent / fit : 1);
+      } else setZoom(Math.max(zoom,8));
       pendingCenter = point;
       sizeImage();
     }
@@ -338,6 +410,9 @@
       event.preventDefault();
       setZoom(zoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX, event.clientY);
     }, {passive: false});
+    surface.addEventListener('click', event => {
+      if (dragged) event.stopPropagation();
+    }, true);
     surface.addEventListener('pointerdown', event => {
       dragged = false;
       if (zoom === 1 || event.button || event.pointerType === 'touch') return;
@@ -345,7 +420,7 @@
       surface.classList.add('is-panning');
       // Let clicks on SVG features reach the feature. Capture only after a drag starts.
       drag.pointerId = event.pointerId;
-      if (!chen) surface.setPointerCapture(event.pointerId);
+      if (!chen && !selected.registration) surface.setPointerCapture(event.pointerId);
     });
     surface.addEventListener('pointermove', event => {
       if (!drag) return;
@@ -370,18 +445,25 @@
     resize.observe(surface);
     display(initialMap);
     return {
-      focusChenEntity,
+      focusEntity,
       close() {
         focusRequest++;
         rememberRegistration();
         resize.disconnect();
         return Boolean(selected.registration && (manualSelection || zoom > 1));
       },
+      failed(retry) {
+        retryLayer = retry;
+        if (waitingForLayer) locationStatus.textContent = '本年政區資料未能載入。請再點一次政區名稱重試。';
+      },
       add(map, activate) {
+        retryLayer = null;
         choices.push(map);
         refreshChoices();
         select.value = String(choices.indexOf(selected));
+        const pending = waitingForLayer;
         if (activate && !manualSelection) display(map);
+        if (pending) focusEntity(...pending);
       }
     };
   }
@@ -392,7 +474,7 @@
     const previousDynasty = currentYearKey.split('/')[0];
     currentYearKey = key;
     registrationRequest = null;
-    pendingChenEntity = null;
+    pendingEntity = null;
     const chen = dynasty === 'chen';
     if (chen) keepInteractive = false;
     preferInteractive = keepInteractive;
@@ -442,18 +524,16 @@
         homePanel.hidden = preferInteractive;
         mapPane.classList.toggle('research-active', !preferInteractive);
       }
-      if (chen) {
-        notice.remove();
-        if (pendingChenEntity) homeViewer.focusChenEntity(...pendingChenEntity);
-        pendingChenEntity = null;
-        return;
-      }
+      if (pendingEntity && !preferInteractive) homeViewer.focusEntity(...pendingEntity);
+      pendingEntity = null;
+      if (chen) { notice.remove(); return; }
       returnButton.hidden = false;
       returnButton.textContent = '本年編繪圖與配準圖';
       if (!maps.some(m => m.dynasty === dynasty && m.year === year)) returnButton.textContent = '查看本年配準圖';
     } catch (error) {
       if (registrationRequest !== request) return;
       notice.hidden = false;
+      homeViewer?.failed(() => registerYear(dynasty,year,snapshot,polity));
       if (chen) {
         notice.textContent = '本年配準圖未能載入。';
         const retry = document.createElement('button');
@@ -469,10 +549,12 @@
 
   window.ResearchMaps = {
     selectYear, registerYear, showInteractive, showResearch,
-    focusChenEntity(id, label) {
-      if (!currentYearKey.startsWith('chen/')) return;
-      if (homeViewer) homeViewer.focusChenEntity(id, label);
-      else pendingChenEntity = [id, label];
+    focusEntity(id, level, label) {
+      if (preferInteractive || !['state','prefecture','county'].includes(level)) return false;
+      if (homeViewer) homeViewer.focusEntity(id,level,label);
+      else if (registrationRequest) pendingEntity = [id,level,label];
+      else return false;
+      return true;
     },
     yearsFor: dynasty => new Set(maps.filter(map => map.dynasty === dynasty).map(map => Number(map.year)))
   };
@@ -488,7 +570,9 @@
     document.getElementById('atlasIndexLink').hidden = false;
     const panel = document.getElementById('atlasMap');
     panel.hidden = false;
-    createViewer(panel, matching, selected, false);
+    const viewer = createViewer(panel, matching, selected, false);
+    const unit = params.get('unit');
+    if (unit && selected.year === 262) viewer.focusEntity(unit,unit.split('|').length === 2 ? 'state' : 'prefecture');
   } else {
     if (params.has('year') || !maps.length) {
       const notice = document.getElementById('atlasNotice');

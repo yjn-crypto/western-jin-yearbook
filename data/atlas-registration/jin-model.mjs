@@ -62,7 +62,9 @@ export async function loadMap(slug, year) {
     if (!intervals.some(([start, end]) => start <= year && year <= end)) continue;
     if (!decoded.has(geometryId)) decoded.set(geometryId, decodeGeometry(packed[geometryId]));
     let geometry = decoded.get(geometryId);
-    if (role === "boundary" && geometry.type !== "Point") {
+    // Keep the rings of each province, including holes, for area selection.
+    // Its ordinary boundary is still rendered without a fill.
+    if (role === "boundary" && level !== "state" && geometry.type !== "Point") {
       const lines = geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat();
       geometry = {type: "MultiLineString", coordinates: lines};
     }

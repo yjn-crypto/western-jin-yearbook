@@ -102,6 +102,8 @@
     else if (dated && anchors.includes(year)) hint.append('本年另有原書斷代表，可展開下方兩表對讀。');
     else if (source) hint.append('第三編第四章原表。改看逐年表可查同年沿革條目的異文。');
     else if (!dated) hint.append('按州屬、郡名及治所分段。選擇起年或迄年，可回到當年全表。');
+    if ((dated || source) && (year === 262 || parallel))
+      hint.append(' 262 年帶下劃線的州、郡國名可在原圖查看轄境。');
     hint.hidden = !hint.textContent;
     const all = dated ? annual(year) : source ? reference(parallel ? 'all' : year) : rows;
     choices(power,'全部政權',all.map(r=>r.power),initial ? params.get('power') : power.value);
@@ -112,6 +114,19 @@
     differences('collation',dated && anchors.includes(year) && reference(year),filters,'原書斷表與逐年表對讀');
     const needle = normalize(query.value);
     const label = s => element(needle && normalize(s).includes(needle) ? 'mark':'span',s);
+    function regionLabel(row, isState) {
+      const name = isState ? row.state : row.name;
+      const text = label(name);
+      if (row.year !== 262) return text;
+      const key = isState ? [row.power,row.state] : [row.power,row.state,row.name];
+      const unit = window.THREE_KINGDOMS_MAP_LINKS[key.join('|')];
+      if (!unit) return text;
+      const link = element('a',null,'region-link');
+      link.href = 'research-maps.html?' + new URLSearchParams({year:262,unit});
+      link.title = '在262年原圖高亮' + key.join(' · ') + '範圍';
+      link.append(text);
+      return link;
+    }
     results.replaceChildren();
     const groups = new Map();
     for (const r of visible) {
@@ -125,7 +140,7 @@
       if (g.year) h.append(element('span',g.year+' 年'));
       h.append(element('b',[g.power,g.era].filter(Boolean).join(' ')));
       if (g.state) {
-        h.append(label(g.state));
+        h.append(regionLabel(g,true));
         if (g.year) {
           const office = element('small','州治 ');
           office.append(label(displaySeat(g.seat)));
@@ -140,7 +155,7 @@
       const body = table.createTBody();
       for (const r of list) {
         const tr = body.insertRow(), name = tr.insertCell(), center = tr.insertCell(), cell = tr.insertCell();
-        name.append(label(r.name));
+        name.append(regionLabel(r,false));
         const meta = element('small');
         if (source) meta.append('第 '+r.seq+' 條 · ');
         else if (dated) meta.append(span(r)+' · ');
