@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="reader.css?v=20261212a">
   <link rel="stylesheet" href="qiao-351.css?v=20261212c">
   <link rel="stylesheet" href="research-maps.css?v=20261212b">
+  <link rel="stylesheet" href="five-histories.css?v=20261212d">
 </head>
 <body data-theme="metal" data-layout="split" data-map-downloads="paused">
   <header class="site-header">
@@ -61,6 +62,7 @@
           <button type="button" data-reader-layout="text" aria-pressed="false" aria-controls="mapPane textPane"><span aria-hidden="true">☰</span> 專覽年表</button>
         </div>
         <button id="readerFocus" class="reader-focus-toggle" type="button" aria-controls="readerWorkspace">⛶ 沉浸閱覽</button>
+        <a class="research-index-link" href="five-histories.html">五史聯檢</a>
         <a class="research-index-link" href="research-maps.html">歷年圖集</a>
         <a class="research-index-link" id="wuConcurrent" hidden></a>
         <div class="year-stepper" role="group" aria-label="逐年瀏覽">
@@ -168,6 +170,7 @@
       <div id="changeList"></div></details>
     </section>
 
+    <details id="fiveHistories" class="five-histories" hidden></details>
     <p id="liuSongBoundaryNotice" class="liu-song-boundary-notice" role="note" hidden></p>
     <p id="southernQiBoundaryNotice" class="southern-qi-boundary-notice" role="note" hidden></p>
     <details id="researchNotes" class="research-notes" hidden><summary>本朝整理進度與待考資料</summary>
@@ -337,6 +340,9 @@
   <script src="data/tongshi-chen.js?v=20261212"></script>
   <script src="data/annual-places.js?v=20261212a"></script>
   <script src="qiao-351.js?v=20261212c"></script>
-  <script src="app.js?v=20261212c"></script>
+  <script src="data/five-histories/catalog.js?v=20261212d"></script>
+  <script src="five-histories-data.js?v=20261212d"></script>
+  <script src="five-histories.js?v=20261212d"></script>
+  <script src="app.js?v=20261212d"></script>
 </body>
 </html>

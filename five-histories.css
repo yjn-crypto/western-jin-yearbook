@@ -1,0 +1,47 @@
+#fiveHistories {
+  --fh-accent:var(--accent,var(--pine,#22564c));
+  color:var(--ink); background:var(--paper-2,#fffef9);
+  border:1px solid var(--line); border-inline-start:3px solid var(--fh-accent);
+  border-radius:3px; margin:0 0 14px; min-width:0; scroll-margin-top:12px;
+  font-size:.91rem; line-height:1.65; overflow-wrap:anywhere;
+}
+#fiveHistories[hidden]{display:none}
+#fiveHistories summary{cursor:pointer;color:var(--fh-accent)}
+#fiveHistories > summary{padding:10px 13px}
+#fiveHistories .fh-counts{display:inline-block;margin-left:12px;color:var(--muted);font-size:.81rem;font-variant-numeric:tabular-nums}
+#fiveHistories .fh-content{padding:0 13px 10px}
+#fiveHistories :is(.fh-modes,.fh-filters,.fh-line,.fh-links){display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#fiveHistories .fh-modes{font-size:.84rem;gap:7px 10px}
+#fiveHistories a{color:var(--fh-accent);text-decoration:underline;text-underline-offset:3px}
+#fiveHistories :is(input,select,button){
+  margin:0;min-width:0;max-width:100%;width:auto;height:auto;min-height:35px;
+  font:inherit;font-size:.85rem;line-height:1.4;padding:6px 9px;
+  background:var(--paper-2,#fffef9);color:var(--ink);border:1px solid var(--line);border-radius:4px
+}
+#fiveHistories button{cursor:pointer;color:var(--fh-accent)}
+#fiveHistories button:hover{border-color:var(--fh-accent)}
+#fiveHistories button[aria-pressed=true]{background:var(--fh-accent);border-color:var(--fh-accent);color:white}
+#fiveHistories :focus-visible{outline:2px solid var(--fh-accent);outline-offset:2px}
+#fiveHistories .fh-filters{margin-top:10px}
+#fiveHistories input{flex:2 1 13rem}
+#fiveHistories select{flex:1 1 6rem}
+#fiveHistories p{margin:5px 0;width:auto}
+#fiveHistories :is(.fh-message,.fh-foot,.fh-source,.fh-empty,.fh-why,small){font-size:.82rem;color:var(--muted)}
+#fiveHistories :is(.fh-message,.fh-foot){margin:9px 0 0}
+#fiveHistories .fh-foot a{white-space:nowrap}
+#fiveHistories .fh-item{border-top:1px solid var(--line);padding:13px 0;margin:8px 0 0}
+#fiveHistories .fh-target{background:#faf0d9;padding:13px}
+#fiveHistories .fh-kind{font-size:.76rem;color:var(--fh-accent);border:1px solid var(--line);border-radius:3px;padding:0 5px}
+#fiveHistories :is(.fh-flag,.fh-compare){font-size:.84rem;color:#873b21}
+#fiveHistories blockquote{margin:7px 0;font:1.03rem/1.88 var(--serif,'Songti SC',serif);color:var(--ink);letter-spacing:.035em}
+#fiveHistories .fh-detail{font-size:.87rem;margin:4px 0 0}
+#fiveHistories .fh-detail > div{margin:6px 0;padding:8px 12px;border-left:2px solid var(--line);background:var(--paper,#f6f3e9)}
+#fiveHistories .fh-whole{line-height:1.9;white-space:pre-wrap}
+#fiveHistories .fh-whole mark{background:#f5de9f;color:inherit}
+#fiveHistories .fh-links{gap:14px}
+#fiveHistories .fh-more{display:block;width:100%;margin:0 auto}
+@media(max-width:570px){
+  #fiveHistories .fh-counts{display:block;margin-left:1rem}
+  #fiveHistories input{flex-basis:100%}
+  #fiveHistories :is(button,input,select){min-height:40px;font-size:.92rem}
+}

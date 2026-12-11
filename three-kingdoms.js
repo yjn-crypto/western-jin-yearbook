@@ -110,6 +110,7 @@
     choices(province,'全部州部',all.filter(r=>!power.value||r.power===power.value).map(r=>r.state),initial ? params.get('state') : province.value);
     const filters = {power:power.value,state:province.value,q:query.value};
     visible = filter(all,filters);
+    window.FiveHistories.show(dated || (source && !parallel) ? year : null);
     differences('differences',dated && year>220 && annual(year-1).filter(r=>year!==266||r.power==='孫吳'),filters,year===266?'與上年對讀（僅孫吳）':'與上年對讀');
     differences('collation',dated && anchors.includes(year) && reference(year),filters,'原書斷表與逐年表對讀');
     const needle = normalize(query.value);
@@ -191,7 +192,9 @@
     $('era').textContent = mode==='periods' ? '各段分計，同名異地分列' : key==='all' ? '三年合計，同名分列' :
       [...new Set(visible.filter(r=>r.era).map(r=>r.power+' '+r.era))].join(' · ');
     const url = new URL(location.href);
-    url.search = new URLSearchParams(Object.entries({year:key,view:dated?'':mode,...filters}).filter(([,v])=>v));
+    const sources = url.searchParams.get('sources');
+    const record = url.searchParams.get('year') === key ? url.searchParams.get('record') : null;
+    url.search = new URLSearchParams(Object.entries({year:key,view:dated?'':mode,...filters,sources,record}).filter(([,v])=>v));
     if(location.protocol!=='file:') history.replaceState(null,'',url);
   }
   function selectYear(y) {

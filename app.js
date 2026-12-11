@@ -2952,6 +2952,7 @@
     const current=buildSnapshot(year), baseline=year===currentDynasty.years[0]||chenAdministrativeBaseline, previous=baseline?current:buildSnapshot(year-1), compared=compareSnapshots(current,previous,year);
     const visible=renderResults(compared.states,compared.virtualFiefs,compared.extraGovernorStates,compared.detachedLocalOfficers,year,compared.pendingCountyAssignments), removed=filterRemoved(compared.removedChanges);
     renderSummary(visible,removed);renderChangePanel(visible,removed);
+    window.FiveHistories.show(year);
     renderYearMap(year,current);
     window.ResearchMaps.registerYear(currentDynasty.key, year, current, currentDynasty.label);
     $('statusText').textContent=currentDynasty.key==='chen'&&year===557
@@ -3062,6 +3063,7 @@
     if(searchInput.value)url.searchParams.set('q',searchInput.value);else url.searchParams.delete('q');
     if(currentDynasty.key==='western-jin')url.searchParams.delete('dynasty');else url.searchParams.set('dynasty',currentDynasty.key);
     if(['western-jin','eastern-jin','liu-song','southern-qi','southern-liang','chen'].includes(currentDynasty.key)){
+      if(url.searchParams.get('year')!==String(yearSelect.value))url.searchParams.delete('record');
       url.searchParams.set('year',String(yearSelect.value));
       const selected=stateSelect.selectedOptions[0];
       if(stateSelect.value&&selected)url.searchParams.set('state',selected.textContent);else url.searchParams.delete('state');

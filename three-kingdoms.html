@@ -48,10 +48,11 @@ td:last-child .dating{font:normal .76rem/1.4 system-ui;color:var(--muted);margin
 .region-link{color:inherit;text-decoration-thickness:1px;text-decoration-color:#8eaa9b}
 .region-link:hover,.region-link:focus-visible{color:var(--red);text-decoration-color:currentColor}
 </style>
+<link rel="stylesheet" href="five-histories.css?v=20261212d">
 </head>
 <body>
 <main>
-<nav><a id="back" href="index.html">← 漢魏六朝年度州郡縣表</a><a href="research-maps.html?year=262">景元三年（262）圖 ↗</a></nav>
+<nav><a id="back" href="index.html">← 漢魏六朝年度州郡縣表</a><a href="five-histories.html">五史聯檢</a><a href="research-maps.html?year=262">景元三年（262）圖 ↗</a></nav>
 <header><div><h1>三國逐年州郡縣表</h1><p class="sub">曹魏 220—265　蜀漢 221—263　孫吳 220—279　附公孫氏 220—237</p></div></header>
 <div class="modes" role="group" aria-label="查閱方式">
 <button data-mode="annual">逐年表</button><button data-mode="periods">歷年沿革</button><button data-mode="source">原書斷代表</button>
@@ -77,6 +78,7 @@ td:last-child .dating{font:normal .76rem/1.4 system-ui;color:var(--muted);margin
 <div class="count"><div class="total"><span id="stats" role="status"></span><button class="small-button" id="export">匯出本表 CSV</button><button class="small-button" id="allCsv">下載全部 60 年 CSV</button></div><span id="era"></span></div>
 <details id="differences" hidden><summary></summary><ul></ul></details>
 <details id="collation" hidden><summary></summary><ul></ul></details>
+<details id="fiveHistories" class="five-histories" hidden></details>
 <details><summary>表例與校記</summary>
 <p>逐年表依《中國行政區劃通史》第三編第一至三章的題年與按語。起訖包含所書之年，沿用原書折算，不再依月份移年。年號以當年最後一個本朝年號簡標。220 年未列蜀漢，263 年列蜀漢末年，264 年起查曹魏梁、益二州。266 年起本頁僅列孫吳，西晉另表。</p>
 <p>郡級兼列尹、國、屬國及單列的校尉、都尉，縣級包括原列屯田、典農等官署。政區建置與實際控制分記。點開「沿革依據」可查時段、推定及異文。縣名下的點線表示有專註。所列始末可能只是材料的可見範圍，不一定是置廢之年。</p>
@@ -90,6 +92,9 @@ td:last-child .dating{font:normal .76rem/1.4 system-ui;color:var(--muted);margin
 <script src="data/three-kingdoms-periods.js?v=20261212a"></script>
 <script src="three-kingdoms-model.js?v=20261212a"></script>
 <script src="data/atlas-registration/three-kingdoms-links.js?v=20261212b"></script>
-<script src="three-kingdoms.js?v=20261212b"></script>
+<script src="data/five-histories/catalog.js?v=20261212d"></script>
+<script src="five-histories-data.js?v=20261212d"></script>
+<script src="five-histories.js?v=20261212d"></script>
+<script src="three-kingdoms.js?v=20261212d"></script>
 </body>
 </html>
