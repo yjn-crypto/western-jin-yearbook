@@ -53,6 +53,7 @@ function getPackage(slug) {
 
 export async function loadMap(slug, year) {
   const {table, packed, decoded} = await getPackage(slug);
+  if (slug === "western-jin") globalThis.TONGSHI_JIN_SEATS?.(table);
   const dates = Object.keys(anchors[slug]).map(Number);
   const nearest = dates.reduce((a, b) => Math.abs(year - a) <= Math.abs(year - b) ? a : b);
   if (!Object.hasOwn(table.sources, year)) throw new Error(`${year} 年超出本朝年表範圍`);

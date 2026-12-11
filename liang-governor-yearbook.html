@@ -47,6 +47,13 @@
       <button id="resetYearbook" class="yearbook-reset" type="button">重設</button>
     </section>
 
+    <details class="notice" id="commandNotes">
+      <summary style="cursor:pointer">《通史》都督區考釋</summary>
+      <p>據《中國行政區劃通史·三國兩晉南朝卷》第二編第五章。分州郡舉例，各條所繫年代見正文。原表仍按工作簿編排。</p>
+      <label>州郡與所督區域 <select id="commandArea"></select></label>
+      <div id="commandReading" aria-live="polite"></div>
+    </details>
+
     <section id="yearbookStatus" class="notice yearbook-status" aria-live="polite"></section>
 
     <section class="yearbook-key" aria-label="人物色彩圖例">
@@ -88,6 +95,7 @@
   <script src="data/liang-person-evidence.js?v=20260927.1"></script>
   <script src="liang-fief-rules.js?v=20260927.1"></script>
   <script src="liang-person-formats.js?v=20261001.1"></script>
-  <script src="liang-governor-yearbook-app.js?v=20261001.1"></script>
+  <script src="data/tongshi-governors.js?v=20261212"></script>
+  <script src="liang-governor-yearbook-app.js?v=20261212"></script>
 </body>
 </html>

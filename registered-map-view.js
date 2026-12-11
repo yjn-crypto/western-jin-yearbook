@@ -21,7 +21,7 @@
     if (!Object.hasOwn(extents, dynasty)) return Promise.resolve(null);
     if (!providers.has(dynasty)) {
       const script = document.createElement('script');
-      script.src = 'data/atlas-registration/' + dynasty + '.js' + (dynasty === 'chen' ? '?v=20261207c' : '');
+      script.src = 'data/atlas-registration/' + dynasty + '.js' + '?v=20261212';
       const request = new Promise((resolve, reject) => {
         script.onload = () => {
           const provider = window.ATLAS_REGISTRATIONS?.[dynasty];
@@ -255,6 +255,14 @@
     if (!p || year < p.start || year > p.end) return null;
     const data = await p.load(year, snapshot);
     if (!data || data.year !== year || !Array.isArray(data.features)) return null;
+    if (dynasty !== 'western-jin') {
+      const amend = {
+        'eastern-jin':window.TONGSHI_EASTERN_JIN_MAP, 'liu-song':window.TONGSHI_SONG_MAP,
+        'southern-qi':window.TONGSHI_QI_MAP, 'southern-liang':window.TONGSHI_LIANG_MAP,
+        chen:window.TONGSHI_CHEN_MAP
+      }[dynasty];
+      amend?.(data, snapshot);
+    }
     return draw(dynasty, data);
   }
   window.RegisteredMapView = {load};

@@ -174,6 +174,38 @@
     return stateSelect.value.trim();
   }
 
+  // 概述按州郡選讀。跨年官銜不作所選年度的任官紀錄。
+  const areas = window.TONGSHI_GOVERNORS.filter(row => row.dynastyScope.includes(isLiang ? '梁' : '陳'));
+  const choice = $('commandArea');
+  choice.add(new Option('選擇州郡', ''));
+  areas.forEach((r,i) => choice.add(new Option(r.kind.split(' · ').at(-1).split('（')[0], String(i))));
+  function showArea() {
+    const box = $('commandReading');
+    const entry = areas[choice.value];
+    box.replaceChildren();
+    if (!entry) return;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = entry.text;
+    const source = document.createElement('small');
+    source.textContent = entry.kind + '　';
+    const link = document.createElement('a');
+    link.href = 'https://yjn-crypto.github.io/liang-officials/?q=' + encodeURIComponent(entry.subjects[0]);
+    link.textContent = '對讀「' + entry.subjects[0] + '」官制與史料 ↗';
+    source.append(link);
+    box.append(paragraph, source);
+  }
+  choice.addEventListener('change', showArea);
+  let previousArea;
+  function matchArea(state) {
+    if (state === previousArea) return;
+    previousArea = state;
+    const aliases = aliasesFor(state);
+    const index = areas.findIndex(r => r.subjects.some(s =>
+      aliases.includes(s.replace(/刺史$|都督$/, '')) || s === '會稽太守' && aliases.includes('東揚州')));
+    choice.value = index >= 0 ? String(index) : '';
+    showArea();
+  }
+
   function updateUrls() {
     const url = new URL(window.location.href);
     const year = selectedYear();
@@ -189,6 +221,7 @@
     if (year) back.searchParams.set('year', String(year));
     if (state && state !== '附錄') back.searchParams.set('state', state);
     $('mainYearbookLink').href = back.href;
+    matchArea(state);
   }
 
   function buildHeader(targetStateIndex, focusAppendix) {

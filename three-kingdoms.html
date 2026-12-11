@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三國州郡縣表 · 漢魏六朝年度州郡縣表</title>
+<style>
+:root{--ink:#263c37;--red:#91432d;--line:#d9d2c1;--pine:#22564c;--page:#faf8f1;--muted:#645f52;font:16px/1.65 system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body{margin:0;border-top:5px solid var(--pine)}
+main{max-width:1180px;padding:0 34px 60px;margin:auto}nav,header,.fields,.years,.count,h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header,.count{justify-content:space-between}nav{padding:18px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+a{color:var(--pine);text-underline-offset:4px}header{margin:28px 0 16px}h1,h2,.years button,td,th{font-family:'Songti TC','Songti SC','Noto Serif CJK TC',serif}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.45rem);letter-spacing:.09em;line-height:1.35}
+p{margin:6px 0}.sub,details,.count,small{font-size:.9rem;color:var(--muted)}
+button,input,select{font:inherit;border:1px solid #bab8a9;color:var(--ink);padding:7px 12px;border-radius:4px;background:#fffef9;min-height:42px}button,select,summary{cursor:pointer}
+.years{gap:5px}.years button{font-weight:600;font-size:1.06rem}.years [aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.fields{align-items:end;margin:14px 0 10px}.fields label{flex:1;min-width:120px;color:var(--muted);font-size:.84rem}.fields input,.fields select{width:100%;font-size:1rem;margin-top:3px}.fields .query{flex:2}
+#reset{color:var(--pine)}.count{padding:6px 0 13px;border-bottom:1px solid var(--line)}#stats{font-weight:600;color:var(--ink)}details{margin:14px 0}details p{max-width:78ch}
+h2{border-bottom:2px solid var(--pine);padding:8px 0;font-size:1.24rem;margin:22px 0 0;color:var(--pine)}h2 small{font:normal .9rem system-ui}h2 span{color:var(--red);font-size:1rem}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px 12px}th{background:#efeee4;font-weight:600;font-size:.94rem;color:var(--muted)}td{font-size:1.06rem;line-height:1.9}th:first-child{width:18%}th:nth-child(2){width:15%}td:first-child{font-weight:bold}td small{display:block;line-height:1.45;font:normal .78rem system-ui}td:last-child span{display:inline-block}mark{background:#f6dfae;color:#633717}tr:hover td{background:#f3f0e7}.note{font-size:.88rem;color:var(--red)}footer{margin:32px 0;color:var(--muted);font-size:.88rem}
+@media(max-width:640px){main{padding:0 14px 36px}nav{font-size:.8rem}header{margin:19px 0}.fields{gap:7px}.fields label{min-width:42%}.fields .query{min-width:69%}.years{width:100%}.years button{flex:1;padding:7px 3px;font-size:1rem}h2{gap:7px}td,th{padding:8px 5px;font-size:.96rem}th:first-child{width:24%}th:nth-child(2){width:20%}}
+@media print{nav,.fields,.years,#map,details{display:none}h2{break-after:avoid}tr{break-inside:avoid}body{border:none}td{font-size:11pt}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← 漢魏六朝年度州郡縣表</a><a href="research-maps.html?year=262">景元三年圖 ↗</a></nav>
+<header><div><h1>三國州郡縣表</h1><p class="sub">曹魏、蜀漢、孫吳三次斷代，附公孫氏政區</p></div>
+<div class="years" role="group" aria-label="選擇斷代"><button data-year="221">221 年</button><button data-year="239">239 年</button><button data-year="262">262 年</button><button data-year="all">並覽</button></div></header>
+<div class="fields">
+<label>政權<select id="power"></select></label>
+<label>州部<select id="state"></select></label>
+<label class="query">地名與治所<input id="query" type="search" placeholder="例如建業、壽春、漢中" autocomplete="off"></label>
+<button id="reset">清除篩選</button>
+</div>
+<div class="count"><span id="stats" role="status"></span><span id="era"></span></div>
+<details><summary>表例與校記</summary>
+<p>依《中國行政區劃通史》三國兩晉南朝卷第三編第四章第一至三節。郡級欄兼列尹、國、屬國及書中單列的校尉、都尉。縣級欄保留原列的屯田、典農等官署。各條按書次排列，同名異地分列。並覽按年累計。</p>
+<p>州治、郡治依斷代表。部分治所由原書據前代首縣或地圖推考，原書明記乏考者仍闕。檢索時保留命中郡的全部縣目，數字按所列整行計算。</p>
+<p>冀州巨鹿郡的南欒，依第三編第一章巨鹿郡第三縣按語寫作通行字，魏時所屬仍屬推定。平原郡第五縣依書中嵌字以「⿱𠮛⿵冂羊」表其字形，可用「鬲」查找，兩者之別見平原郡第五縣注。鄡縣統一省去縣字。陰平、廣武依原書兩縣分列。</p></details>
+<div id="results"></div>
+<footer>胡阿祥、孔祥軍、徐成著，周振鶴主編《中國行政區劃通史·三國兩晉南朝卷》，復旦大學出版社。<a href="https://github.com/yjn-crypto/western-jin-yearbook/blob/main/reports/tongshi-20261212.md">本次校訂記錄</a></footer>
+</main>
+<script src="data/three-kingdoms.js?v=20261212"></script>
+<script src="three-kingdoms.js?v=20261212"></script>
+</body>
+</html>

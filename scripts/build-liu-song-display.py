@@ -373,6 +373,7 @@ def write_loader(meta):
     ]).then(([shared, pool]) => {
       rows = pool.rows;
       Object.assign(api, shared);
+      window.TongshiSongShared?.(api, rows);
       return api;
     }).catch(error => { sharedPending = null; throw error; });
     return sharedPending;
@@ -396,6 +397,7 @@ def write_loader(meta):
         undated_refs: packed.undated_refs.map(id => Object.assign({}, rows[id]))
       });
       delete annual.format;
+      window.TongshiSongYear?.(annual, api);
       api.annual[year] = annual;
       pendingYears.delete(year);
       return annual;

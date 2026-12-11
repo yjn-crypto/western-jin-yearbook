@@ -23,7 +23,11 @@
     if (!entry) return null;
     const [x, y, method] = entry;
     const [level, name, evidence, note] = index.entities[filename.match(/\d{3}/)[0]][id];
-    return {id, name, x:x / plate.size[0], y:y / plate.size[1], level,
+    const data = {year:Number(filename.match(/\d{3}/)[0]),
+      features:[{properties:{id, level, name, role:method === 'area' ? 'area' : 'seat'}}]};
+    window.TONGSHI_CHEN_MAP?.(data);
+    if (!data.features.length) return null;
+    return {id, name:data.features[0].properties.name, x:x / plate.size[0], y:y / plate.size[1], level,
       role:method === 'area' ? 'area' : 'seat', source:[methods[method], evidence].filter(Boolean).join(' · '), note};
   }
 

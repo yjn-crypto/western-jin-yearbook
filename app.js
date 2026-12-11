@@ -168,6 +168,8 @@
   function normalizeName(value) {
     return String(value || '')
       .replace(/[\s·`?？※、，,。；;（）()\[\]]/g, '')
+      .replace(/叔安/g, '𱰹安')
+      .replace(/羸縷/g, '羸𨻻')
       .replace(/錢唐/g, '錢塘')
       .replace(/[鍾鐘]/g, '鍾')
       .replace(/脩/g, '修')
@@ -2889,6 +2891,11 @@
   }
 
   async function switchDynasty() {
+    if (dynastySelect.value === 'three-kingdoms') {
+      dynastySelect.value = currentDynasty.key;
+      location.assign('three-kingdoms.html');
+      return;
+    }
     const selectionRequest=++annualLoadRequest;
     currentDynasty=DYNASTIES[dynastySelect.value]||DYNASTIES['western-jin'];document.body.dataset.theme=currentDynasty.theme;document.body.dataset.dynasty=currentDynasty.key;
     if($('jinMapSourceNote'))$('jinMapSourceNote').hidden=currentDynasty.key!=='western-jin';
